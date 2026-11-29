@@ -1,0 +1,24 @@
+# Local/tooling — not part of the published snapshot
+_work/
+node_modules/
+runs/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.cache/
+.mypy_cache/
+.playwright/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+*.pem
+*.key

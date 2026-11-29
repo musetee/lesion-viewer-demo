@@ -1,0 +1,14 @@
+{
+  "name": "lesion-change-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SYNTHETIC DEMO - offline browser viewer for longitudinal lesion change (niivue)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build_viewer.mjs"
+  },
+  "dependencies": {
+    "@niivue/niivue": "^0.69.0",
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesion Change Viewer — SYNTHETIC DEMO</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div id="banner" role="alert">
+  <span class="dot"></span>
+  <b data-i18n="banner.main">Synthetic demo data (public MNI ICBM152 template + script-generated lesions). Not for clinical use.</b>
+  <span class="sub" data-i18n="banner.sub"></span>
+</div>
+<header>
+  <div class="brand"><span class="logo">◉</span><div><h1 data-i18n="app.title">Lesion Change Viewer</h1>
+  <div class="case"><span data-i18n="hdr.case">Case</span> <b id="caseId">–</b> · t0 → t1 · <span class="intv"><span data-i18n="hdr.interval"></span> <b id="interval"></b></span> · <span data-i18n="hdr.flair"></span></div></div></div>
+  <nav id="modes">
+    <button data-mode="side" class="on" data-i18n="mode.side"></button>
+    <button data-mode="overlay" data-i18n="mode.overlay" data-i18n-title="mode.overlay.title"></button>
+    <button data-mode="flicker" data-i18n="mode.flicker"></button>
+    <button data-mode="swipe" data-i18n="mode.swipe"></button>
+    <button data-mode="3d" data-i18n="mode.3d"></button>
+  </nav>
+  <button id="helpBtn" class="mini" data-i18n-title="hdr.shortcuts.title">⌨ <span data-i18n="hdr.shortcuts"></span> <b>?</b></button>
+  <div class="timer" data-i18n-title="hdr.time.title">⏱ <span id="timerTop">00:00</span></div>
+  <div id="langSw" role="group" data-i18n-aria-label="lang.title" data-i18n-title="lang.title">
+    <button data-lang="en" lang="en">EN</button><button data-lang="de" lang="de">DE</button><button data-lang="zh" lang="zh">中文</button>
+  </div>
+</header>
+<main>
+  <section id="viewer">
+    <div id="toolbar">
+      <div class="grp" id="grpView"><label data-i18n="tb.view"></label>
+        <div class="seg" id="viewSeg"><button data-v="axial" class="on" data-i18n="view.axial"></button><button data-v="multi" data-i18n="view.multi"></button><button data-v="coronal" data-i18n="view.coronal"></button><button data-v="sagittal" data-i18n="view.sagittal"></button></div>
+        <button id="convBtn" class="mini" data-i18n-title="conv.title"></button></div>
+      <div class="grp" id="grpZoom"><button id="zoomBtn" class="mini on" data-i18n-title="tb.focus.title">⌕ <span data-i18n="tb.focus"></span> <i>Z</i></button><button id="zoomReset" class="mini" data-i18n="tb.zoomreset"></button></div>
+      <div class="grp" id="grpWL"><label><span data-i18n="tb.wl"></span> <b id="wlVal">135 / 67</b></label><button id="wlReset" class="mini" data-i18n="tb.reset" data-i18n-title="tb.reset.title"></button><button id="wlFlair" class="mini" data-i18n="tb.flair"></button></div>
+      <div class="grp" id="grpFlicker" hidden><label><span data-i18n="tb.flicker.rate"></span> <b id="flickVal">2.0</b> Hz</label>
+        <input type="range" id="flickRate" min="0.5" max="8" step="0.5" value="2"><button id="flickPlay" class="mini">⏸</button></div>
+      <div class="grp" id="grpSwipe" hidden><label><span data-i18n="tb.swipe.pos"></span> <b id="swipeVal">50</b>%</label>
+        <input type="range" id="swipePos" min="0" max="100" step="1" value="50"></div>
+      <div class="grp" id="grpDiff" hidden><label data-i18n="tb.diffop"></label>
+        <input type="range" id="diffOp" min="0" max="1" step="0.05" value="0.8"></div>
+      <div class="grp" id="grp3d" hidden>
+        <label data-i18n="tb.timepoint"></label><div class="seg" id="tpSeg"><button data-t="t0">t0</button><button data-t="t1">t1</button><button data-t="both" class="on">t0+t1</button></div>
+        <label data-i18n="tb.brain"></label><div class="seg" id="brainSeg"><button data-b="glass" class="on" data-i18n="brain.glass"></button><button data-b="off" data-i18n="brain.off"></button></div>
+        <button id="spin" class="mini">⟳ <span data-i18n="tb.spin"></span></button><button id="reset3d" class="mini" data-i18n="tb.reset"></button></div>
+      <div class="grp right"><label data-i18n="tb.source"></label>
+        <div class="seg" id="srcSeg"><button data-s="ai" class="on" data-i18n="src.ai"></button><button data-s="gt" data-i18n="src.gt"></button><button data-s="none" data-i18n="src.off"></button></div>
+        <div class="seg" id="styleSeg" data-i18n-title="style.title"><button data-st="outline" class="on" data-i18n="style.outline"></button><button data-st="fill" data-i18n="style.fill"></button></div>
+        <label><span data-i18n="tb.opacity"></span> <b id="labOpVal">0.85</b></label><input type="range" id="labOp" min="0.1" max="1" step="0.05" value="0.85"></div>
+    </div>
+    <div id="stageWrap">
+      <div id="stage" class="side">
+        <div class="pane" id="paneA"><canvas id="cvA"></canvas><span class="tag" id="tagA"></span></div>
+        <div class="pane" id="paneB"><canvas id="cvB"></canvas><span class="tag" id="tagB"></span></div>
+      <div id="swipeLine"><span>⇄</span></div>
+      </div>
+      <div id="stage3" hidden><canvas id="cv3"></canvas><span class="tag" data-i18n="tag.3d"></span></div>
+      <canvas id="ov"></canvas>
+      <div id="convTag"></div>
+      <div id="wm" data-i18n="wm">SYNTHETIC DEMO</div>
+      <div id="loading" data-i18n="loading">Loading…</div>
+    </div>
+    <div id="status"><span id="stPos"></span><span id="stVal"></span><span id="stHint" data-i18n="st.hint"></span></div>
+    <div id="legend"></div>
+  </section>
+  <aside id="side">
+    <div class="tabs"><button data-tab="table" class="on" data-i18n="tab.lesions"></button><button data-tab="fb"><span data-i18n="tab.feedback"></span> <span id="fbBadge" class="badge">0</span></button></div>
+    <div id="tabTable" class="tabpane">
+      <div class="thr"><div class="row"><label data-i18n="thr.label"></label><b id="thrVal">0.50</b></div>
+        <input type="range" id="thr" min="0" max="1" step="0.01" value="0.5">
+        <div id="thrSummary" class="hint"></div></div>
+      <div class="nav"><button id="prevL" class="mini">◀ <span data-i18n="nav.prev"></span> <i>P ↑</i></button><button id="nextL" class="mini"><span data-i18n="nav.next"></span> ▶ <i>N ↓</i></button><button id="nextU" class="mini primary"><span data-i18n="nav.nextu"></span> ⏭ <i>U</i></button><span id="navPos" class="hint"></span></div>
+      <div id="chips"></div>
+      <div class="tblwrap"><table id="tbl"><thead><tr>
+        <th>ID</th><th data-i18n="th.type"></th><th>t0<br><i>mm³</i></th><th>t1<br><i>mm³</i></th><th>Δ%</th><th data-i18n="th.ai"></th><th data-i18n="th.review"></th></tr></thead><tbody></tbody></table></div>
+      <div class="hint" data-i18n="tbl.hint"></div>
+    </div>
+    <div id="tabFb" class="tabpane" hidden>
+      <div class="card"><div class="row2"><label data-i18n="fb.readerid"></label><input id="readerId" data-i18n-placeholder="fb.readerid.ph" maxlength="32"></div>
+        <div class="row2"><label data-i18n="fb.time"></label><b id="timer" class="mono">00:00</b></div>
+        <div class="row2"><label data-i18n="fb.case"></label><b id="caseId2" class="mono">–</b></div></div>
+      <div class="card" id="selCard"><h3 data-i18n="fb.sel"></h3><div id="selInfo" class="hint"></div>
+        <div class="vbtns"><button id="vAgree" class="ok" disabled>✓ <span data-i18n="fb.agree"></span></button><button id="vDis" class="bad" disabled>✗ <span data-i18n="fb.disagree"></span></button><button id="vClear" class="mini" disabled data-i18n="fb.clear"></button></div>
+        <div class="row2"><label data-i18n="fb.rtype"></label><select id="rType" disabled><option value="" data-i18n="fb.rtype.none"></option><option value="new" data-i18n="type.new"></option><option value="enlarged" data-i18n="type.enlarged"></option><option value="shrunk" data-i18n="type.shrunk"></option><option value="vanished" data-i18n="type.vanished"></option><option value="stable" data-i18n="type.stable"></option><option value="not_a_lesion" data-i18n="type.not_a_lesion"></option></select></div>
+        <textarea id="lesComment" rows="2" data-i18n-placeholder="fb.lescomment.ph" disabled></textarea></div>
+      <div class="card"><h3 data-i18n="fb.missed"></h3>
+        <div class="vbtns"><button id="armMiss" class="warn"></button><button id="addHere" class="mini" data-i18n="fb.addhere"></button></div>
+        <div id="missList" class="misslist"></div></div>
+      <div class="card"><h3 data-i18n="fb.overall"></h3><textarea id="overall" rows="3" data-i18n-placeholder="fb.overall.ph"></textarea></div>
+      <div class="card"><div class="vbtns"><button id="exportBtn" class="primary">⇩ <span data-i18n="fb.export"></span></button><button id="importBtn">⇧ <span data-i18n="fb.import"></span></button><input type="file" id="importFile" accept="application/json,.json" hidden></div>
+        <div id="fbStatus" class="hint"></div></div>
+    </div>
+  </aside>
+</main>
+<footer id="foot" role="contentinfo">
+  <a href="DATA_LICENSE.html" target="_blank" rel="noopener" data-i18n="foot.lic">Data licence &amp; citations</a>
+  <span class="fnote" data-i18n="foot.note">Background: MNI ICBM152 / McGill — see licence</span>
+</footer>
+<div id="toast" hidden></div>
+<div id="help" hidden><div class="helpbox"><h2 data-i18n="help.title"></h2>
+<table id="helpTbl"></table><div class="hint" data-i18n="help.mouse"></div></div></div>
+<script>
+/*__DATA__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>

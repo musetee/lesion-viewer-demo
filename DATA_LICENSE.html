@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data licence &amp; citations — Lesion Change Viewer (SYNTHETIC DEMO)</title>
+<style>
+body{margin:0;background:#0f151d;color:#dbe4ee;font:15px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:20px 20px 60px}
+a{color:#8cc4ff}h1,h2,h3{line-height:1.3}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #2b3b50;padding:6px 10px;text-align:left;vertical-align:top}
+pre{background:#0a0f15;border:1px solid #2b3b50;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+code{background:#0a0f15;padding:1px 4px;border-radius:3px}
+blockquote{margin:12px 0;padding:6px 14px;border-left:4px solid #ff9f1a;background:#2a1a08}
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">&larr; Back to viewer / 返回查看器</a></p>
+<h1>数据来源与许可 / Data licence</h1>
+<blockquote><b>本仓库所有影像与病灶均为 SYNTHETIC DEMO（合成演示数据），不含任何患者或机构数据，不可用于临床。</b></blockquote>
+<h2>1. 背景脑模板（公开数据）</h2>
+<table>
+<tr><th>项目</th><th>内容</th></tr>
+<tr><td>模板</td><td><b>ICBM 152 Nonlinear Asymmetric 2009c</b> (<code>MNI152NLin2009cAsym</code>)，1 mm 版本</td></tr>
+<tr><td>使用的文件</td><td><code>T2w</code>、<code>desc-brain_mask</code>、<code>label-WM/GM/CSF_probseg</code>（经 <a href="https://www.templateflow.org">TemplateFlow</a> 下载）</td></tr>
+<tr><td>加工</td><td>重采样到 1.5 mm、裁剪到脑范围；用 T2w 并抑制 CSF 信号合成“类 FLAIR”对比度；仅保留脑内（去颅骨）。<b>不是真实 FLAIR 扫描。</b></td></tr>
+<tr><td>来源</td><td><a href="https://www.templateflow.org/browse/">https://www.templateflow.org/browse/</a> ；NIST/MNI：<a href="http://nist.mni.mcgill.ca/?p=904">http://nist.mni.mcgill.ca/?p=904</a></td></tr>
+<tr><td>许可</td><td>MNI/McGill 的宽松许可（见下方原文）：允许为任何目的免费使用、复制、修改和分发，条件是在所有副本中保留版权声明；软件/数据按“原样”提供，不作任何担保。TemplateFlow 的该模板元数据写明 <code>License: See LICENSE file</code>。</td></tr>
+</table>
+<p>模板 LICENSE 原文（TemplateFlow 随模板分发的 <code>LICENSE</code> 文件）：</p>
+<pre>Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.
+Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is
+hereby granted, provided that the above copyright notice appear in all copies. The authors and McGill University make
+no representations about the suitability of this software for any purpose. It is provided “as is” without express or
+implied warranty. The authors are not responsible for any data loss, equipment damage, property loss, or injury to
+subjects or patients resulting from the use or misuse of this software package.</pre>
+<h3>引用 / Citations</h3>
+<ul>
+<li>Fonov VS, Evans AC, McKinstry RC, Almli CR, Collins DL. <i>Unbiased nonlinear average age-appropriate brain templates from birth to adulthood.</i> NeuroImage 47, Supplement 1, S102 (2009). <a href="https://doi.org/10.1016/S1053-8119(09)70884-5">https://doi.org/10.1016/S1053-8119(09)70884-5</a></li>
+<li>Fonov VS, Evans AC, Botteron K, Almli CR, McKinstry RC, Collins DL, BDCG. <i>Unbiased average age-appropriate atlases for pediatric studies.</i> NeuroImage 54(1), 313–327 (2011). <a href="https://doi.org/10.1016/j.neuroimage.2010.07.033">https://doi.org/10.1016/j.neuroimage.2010.07.033</a></li>
+<li>Ciric R, Thompson WH, Lorenz R, et al. <i>TemplateFlow: FAIR-sharing of multi-scale, multi-species brain models.</i> Nature Methods 19, 1568–1571 (2022). <a href="https://doi.org/10.1038/s41592-022-01681-2">https://doi.org/10.1038/s41592-022-01681-2</a></li>
+</ul>
+<h2>2. 程序合成的部分（本项目生成，无外部许可限制）</h2>
+<ul>
+<li>白质病灶（噪声椭球）、新发/增大/缩小/消失/稳定/对比度变化的设定、t1 的刚性错位与重新配准、偏置场、Rician 噪声；</li>
+<li>GT 变化标签、病灶清单、“模型预测”概率图（GT + 扰动，含假阳性/漏检/类型错误）。</li>
+</ul>
+<p>均由 <code>scripts/make_synthetic_pair.py</code> 在固定随机种子（默认 <code>20260101</code>）下生成，可完全复现。这些合成数据以与代码相同的方式随项目提供；模板衍生部分请同时遵守上面的版权声明与引用要求。</p>
+<h2>3. 软件依赖许可</h2>
+<ul>
+<li><code>@niivue/niivue</code>（BSD-2-Clause）：已打包进 <code>assets/app.js</code> 与 <code>viewer_standalone.html</code>。</li>
+<li><code>esbuild</code>（MIT，仅构建期）；Python：numpy / scipy / nibabel / scikit-image / templateflow / playwright / pillow（各自开源许可）。</li>
+</ul>
+<h2>4. 回退方案</h2>
+<p>若模板下载失败，<code>make_synthetic_pair.py</code> 自动退回<b>纯程序生成的椭球脑 phantom</b>，并在 <code>lesions.json</code> 的 <code>background</code> 字段与查看器数据中标明 <code>PROCEDURAL PHANTOM</code>（也可用 <code>--phantom</code> 强制）。本次交付使用的是 MNI ICBM152 2009c 模板（下载成功）。</p>
+<p><a href="index.html">&larr; Back to viewer / 返回查看器</a></p>
+</main>
+</body>
+</html>

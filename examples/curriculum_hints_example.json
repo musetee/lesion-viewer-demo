@@ -1,0 +1,82 @@
+{
+ "cases": [
+  "SYNTH-001"
+ ],
+ "sample_weights": {
+  "SYNTH-001/L01": 1.0,
+  "SYNTH-001/L02": 1.0,
+  "SYNTH-001/L03": 1.0,
+  "SYNTH-001/L04": 1.0,
+  "SYNTH-001/L05": 1.0,
+  "SYNTH-001/L06": 1.0,
+  "SYNTH-001/L07": 1.0,
+  "SYNTH-001/L08": 1.0,
+  "SYNTH-001/L09": 1.0,
+  "SYNTH-001/L10": 1.0,
+  "SYNTH-001/L11": 1.0,
+  "SYNTH-001/L12": 1.0,
+  "SYNTH-001/L13": 1.0,
+  "SYNTH-001/L14": 2.0,
+  "SYNTH-001/L15": 1.0,
+  "SYNTH-001/L16": 1.0,
+  "SYNTH-001/L17": 1.0,
+  "SYNTH-001/L18": 1.0,
+  "SYNTH-001/L19": 1.0,
+  "SYNTH-001/L20": 2.0
+ },
+ "extra_positives": [
+  {
+   "case_id": "SYNTH-001",
+   "reader": "R01-demo",
+   "centroid_vox": [
+    43,
+    72,
+    25
+   ],
+   "centroid_mm": [
+    -12.9,
+    -6.7,
+    -40.5
+   ],
+   "comment": "possible missed juxtacortical lesion"
+  },
+  {
+   "case_id": "SYNTH-001",
+   "reader": "R01-demo",
+   "centroid_vox": [
+    43,
+    72,
+    25
+   ],
+   "centroid_mm": [
+    -12.9,
+    -6.7,
+    -40.5
+   ],
+   "comment": ""
+  }
+ ],
+ "hard_negatives": [
+  {
+   "case_id": "SYNTH-001",
+   "id": "FP1",
+   "centroid_vox": [
+    38.4,
+    91.8,
+    54.1
+   ],
+   "centroid_mm": [
+    -20.4,
+    23.6,
+    3.1
+   ],
+   "comment": ""
+  }
+ ],
+ "type_confusion": {},
+ "generator_hint": {
+  "enlarged": 2,
+  "shrunk": 2,
+  "missed_detection_extra_lesions": 2
+ }
+}
