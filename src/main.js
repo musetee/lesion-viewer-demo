@@ -645,17 +645,16 @@ function toggleHelp() { helpOpen() ? closeHelp() : openHelp() }
 const isTyping = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range' && e.target.type !== 'radio' && e.target.type !== 'checkbox'
 function onKeyUp(e) { if (e.code === 'Space') setHold(false) }
 function onKey(e) {
-  if (e.ctrlKey || e.metaKey || e.altKey) return
   const k = e.key, isHelpKey = k === '?' || (k === '/' && e.shiftKey)
-  if (helpOpen()) {
-    if (k === 'Tab') {
-      e.preventDefault()
-      const close = $('#helpClose')
-      close.focus()
-      close.scrollIntoView({ block: 'nearest' })
-    } else if (isHelpKey || k === 'Escape') closeHelp()
+  if (helpOpen() && k === 'Tab') {
+    e.preventDefault()
+    const close = $('#helpClose')
+    close.focus()
+    close.scrollIntoView({ block: 'nearest' })
     return
   }
+  if (e.ctrlKey || e.metaKey || e.altKey) return
+  if (helpOpen()) { if (isHelpKey || k === 'Escape') closeHelp(); return }
   if (k === 'Escape') { if (state.corr) { state.corr = null; renderTable() } return }
   if (isTyping(e)) return
   const lower = k.toLowerCase()

@@ -21,6 +21,7 @@ function loadKeyHandler() {
   }
   const elements = {
     '#help': { hidden: true },
+    '#helpClose': { focus() { calls.push(['helpClose.focus']) }, scrollIntoView() {} },
     '#thr': thrEl,
     '#flickPlay': { click() { calls.push(['flickPlay.click']) } }
   }
@@ -150,4 +151,15 @@ test('Escape and ? close the open shortcuts dialog and run no other shortcut', (
   elements['#help'].hidden = false
   onKey(makeEvent('n'))
   assert.deepEqual(calls, [['closeHelp'], ['closeHelp']])
+})
+
+test('Tab with any modifier keeps focus in the open shortcuts dialog (Safari Option-Tab)', () => {
+  const { onKey, calls, elements } = loadKeyHandler()
+  elements['#help'].hidden = false
+  for (const mod of [{}, { altKey: true }, { shiftKey: true }]) {
+    const ev = makeEvent('Tab', { tagName: 'BUTTON' }, mod)
+    onKey(ev)
+    assert.equal(ev.defaultPrevented, true, `Tab ${JSON.stringify(mod)} must not move focus out of the dialog`)
+  }
+  assert.deepEqual(calls, [['helpClose.focus'], ['helpClose.focus'], ['helpClose.focus']])
 })
