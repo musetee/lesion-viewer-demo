@@ -733,7 +733,7 @@ async function main() {
   rebuildLabels()
   $('#loading').remove()
   requestAnimationFrame(ovLoop)
-  select(pickRepresentative()) // open on a representative changing lesion
+  select(pickRepresentative(), { scroll: getComputedStyle($('main')).flexDirection === 'row' }) // open on a representative changing lesion
   window.__lcv = { state, nvA, nvB, get nv3() { return nv3 }, setMode, select, rebuildLabels, rowsAll, buildFeedback, importFeedback, i18n: { t, setLang: (l) => { setLang(l); applyI18n() }, getLang, DICTS, warnings: i18nWarnings, LANGS }, setView, showFrame, step, nextUnreviewed, displayRows, setStyle, setHold, applyFocus, setWL, xhairInfo: () => xh, rep: pickRepresentative, ready: true }
 }
 // ---------------------------------------------------------------- i18n application

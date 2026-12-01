@@ -170,6 +170,26 @@ def check_help_focus(pg):
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch(args=ARGS)
+        phone = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        mobile = open_viewer(phone)
+        check("390px phone: viewer opens at the top of the page", ev(mobile, "scrollY === 0"))
+        for mode in ("side", "3d"):
+            if mode == "3d":
+                mobile.locator('[data-mode="3d"]').tap()
+            layout = ev(mobile, """() => {
+                const {width, height} = document.querySelector('#stageWrap').getBoundingClientRect();
+                const offscreen = [...document.querySelectorAll('header button, #toolbar button')]
+                    .filter(b => b.offsetWidth)
+                    .filter(b => { const r = b.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth; })
+                    .map(b => b.textContent.trim());
+                return {scrollWidth: document.documentElement.scrollWidth, width, height, offscreen};
+            }""")
+            check(f"390px phone: viewer and controls fit in {mode} mode",
+                  layout["scrollWidth"] == 390 and layout["width"] >= 320 and layout["height"] >= 240
+                  and not layout["offscreen"], str(layout))
+            if layout["offscreen"]:
+                break
+        phone.close()
         ctx = b.new_context(viewport={"width": 1680, "height": 960}, accept_downloads=True)
         pg = open_viewer(ctx)
         gl = pg.evaluate("(()=>{const c=document.createElement('canvas');const g=c.getContext('webgl2');return g?g.getParameter(g.VERSION):null})()")
