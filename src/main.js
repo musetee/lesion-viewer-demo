@@ -535,11 +535,12 @@ function wire() {
   $('#prevL').onclick = () => step(-1); $('#nextL').onclick = () => step(1); $('#nextU').onclick = nextUnreviewed
   const help = $('#help')
   $('#helpBtn').onclick = (e) => { e.currentTarget.focus(); toggleHelp() }
-  $('#helpClose').onclick = () => help.close()
+  $('#helpClose').onclick = closeHelp
+  $('#helpBackdrop').onclick = closeHelp
   help.onclick = (e) => {
     if (e.target !== help) return
     const { top, right, bottom, left } = help.getBoundingClientRect()
-    if (e.clientX < left || e.clientX >= right || e.clientY < top || e.clientY >= bottom) help.close()
+    if (e.clientX < left || e.clientX >= right || e.clientY < top || e.clientY >= bottom) closeHelp()
   }
   window.addEventListener('keydown', onKey); window.addEventListener('keyup', onKeyUp); window.addEventListener('blur', () => setHold(false))
   $('#diffOp').oninput = (e) => nvB.setOpacity(2, +e.target.value)
@@ -620,21 +621,40 @@ function updateStatus() {
   $('#stPos').innerHTML = `vox <b>(${v.join(', ')})</b> · mm <b>(${[0, 1, 2].map((i) => mm[i].toFixed(1)).join(', ')})</b>`
   $('#stVal').innerHTML = in_ ? `FLAIR t0 <b>${nvA.volumes[0].img[idx]}</b> · t1 <b>${nvB.volumes[0].img[idx]}</b>${lid ? ` · ${t('st.inlesion')} <b>L${String(lid).padStart(2, '0')}</b>` : ''}` : ''
 }
-function toggleHelp() { const help = $('#help'); help.open ? help.close() : help.showModal() }
+// Safari < 15.4 has no HTMLDialogElement: emulate the modal with a backdrop and manual focus return.
+const hasShowModal = (d) => typeof d.showModal === 'function'
+const helpOpen = () => $('#help').hasAttribute('open')
+let helpReturnFocus = null
+function openHelp() {
+  const help = $('#help')
+  if (hasShowModal(help)) return help.showModal()
+  helpReturnFocus = document.activeElement
+  help.setAttribute('open', '')
+  $('#helpBackdrop').hidden = false
+  $('#helpClose').focus()
+}
+function closeHelp() {
+  const help = $('#help')
+  if (hasShowModal(help)) return help.close()
+  help.removeAttribute('open')
+  $('#helpBackdrop').hidden = true
+  helpReturnFocus?.focus()
+  helpReturnFocus = null
+}
+function toggleHelp() { helpOpen() ? closeHelp() : openHelp() }
 const isTyping = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range' && e.target.type !== 'radio' && e.target.type !== 'checkbox'
 function onKeyUp(e) { if (e.code === 'Space') setHold(false) }
 function onKey(e) {
-  if (e.ctrlKey || e.metaKey || e.altKey) return
   const k = e.key, isHelpKey = k === '?' || (k === '/' && e.shiftKey)
-  if ($('#help').open) {
-    if (k === 'Tab') {
-      e.preventDefault()
-      const close = $('#helpClose')
-      close.focus()
-      close.scrollIntoView({ block: 'nearest' })
-    } else if (isHelpKey) toggleHelp()
+  if (helpOpen() && k === 'Tab') {
+    e.preventDefault()
+    const close = $('#helpClose')
+    close.focus()
+    close.scrollIntoView({ block: 'nearest' })
     return
   }
+  if (e.ctrlKey || e.metaKey || e.altKey) return
+  if (helpOpen()) { if (isHelpKey || k === 'Escape') closeHelp(); return }
   if (k === 'Escape') { if (state.corr) { state.corr = null; renderTable() } return }
   if (isTyping(e)) return
   const lower = k.toLowerCase()

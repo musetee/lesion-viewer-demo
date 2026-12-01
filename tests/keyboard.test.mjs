@@ -21,6 +21,7 @@ function loadKeyHandler() {
   }
   const elements = {
     '#help': { hidden: true },
+    '#helpClose': { focus() { calls.push(['helpClose.focus']) }, scrollIntoView() {} },
     '#thr': thrEl,
     '#flickPlay': { click() { calls.push(['flickPlay.click']) } }
   }
@@ -30,6 +31,8 @@ function loadKeyHandler() {
     $: (sel) => elements[sel],
     state,
     toggleHelp: (on) => { elements['#help'].hidden = on === undefined ? !elements['#help'].hidden : !on; calls.push(['toggleHelp', on]) },
+    helpOpen: () => !elements['#help'].hidden,
+    closeHelp: () => { elements['#help'].hidden = true; calls.push(['closeHelp']) },
     setHold: (on) => calls.push(['setHold', on]),
     renderTable: () => calls.push(['renderTable']),
     finishCorrection: () => calls.push(['finishCorrection']),
@@ -136,4 +139,27 @@ test('text inputs, textareas, and selects still suppress all shortcuts', () => {
     onKey(makeEvent('n', target))
   }
   assert.deepEqual(calls, [])
+})
+
+test('Escape and ? close the open shortcuts dialog and run no other shortcut', () => {
+  const { onKey, calls, elements } = loadKeyHandler()
+  for (const key of ['Escape', '?']) {
+    elements['#help'].hidden = false
+    onKey(makeEvent(key))
+    assert.equal(elements['#help'].hidden, true, `${key} must close the shortcuts dialog`)
+  }
+  elements['#help'].hidden = false
+  onKey(makeEvent('n'))
+  assert.deepEqual(calls, [['closeHelp'], ['closeHelp']])
+})
+
+test('Tab with any modifier keeps focus in the open shortcuts dialog (Safari Option-Tab)', () => {
+  const { onKey, calls, elements } = loadKeyHandler()
+  elements['#help'].hidden = false
+  for (const mod of [{}, { altKey: true }, { shiftKey: true }]) {
+    const ev = makeEvent('Tab', { tagName: 'BUTTON' }, mod)
+    onKey(ev)
+    assert.equal(ev.defaultPrevented, true, `Tab ${JSON.stringify(mod)} must not move focus out of the dialog`)
+  }
+  assert.deepEqual(calls, [['helpClose.focus'], ['helpClose.focus'], ['helpClose.focus']])
 })
