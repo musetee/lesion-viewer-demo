@@ -110,6 +110,25 @@ def check_flicker_pause(pg):
         pg.locator("#flickPlay").dispatch_event("click")
 
 
+def check_reference_gt_toggles(pg):
+    masks = []
+    for source in ("gt", "none", "gt", "ai", "gt"):
+        pg.click(f'#srcSeg [data-s="{source}"]')
+        masks.append(ev(pg, """[window.__lcv.nvA, window.__lcv.nvB].map(nv => {
+            const img = nv.volumes[1].img, labels = []
+            for (let i = 0; i < img.length; i++) {
+                if (img[i] >= 1 && img[i] <= 5) labels.push([i, img[i]])
+            }
+            return labels
+        })"""))
+    gt, off, after_off, _, after_ai = masks
+    counts = [list(map(len, pair)) for pair in (gt, off, after_off, after_ai)]
+    check("Reference GT class labels survive Off and AI toggles in both panes",
+          all(gt) and not any(off) and gt == after_off == after_ai,
+          f"GT, Off, GT after Off, GT after AI (baseline/follow-up voxel counts): {counts}")
+    pg.click('#srcSeg [data-s="ai"]')
+
+
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch(args=ARGS)
@@ -141,6 +160,8 @@ def main():
         orient = pg.inner_text("#convTag"); r0 = ev(pg, "window.__lcv.nvA.opts.isRadiologicalConvention")
         check("radiological convention tag + niivue convention flag (UX #8)", "Radiological" in orient and r0 is True, orient[:40])
         shot(pg, "01_side_by_side.png")
+
+        check_reference_gt_toggles(pg)
 
         # ---- 2. outline / fill / hold-Space (UX #2)
         n_out = ev(pg, "window.__lcv.nvB.volumes[1].img.reduce((a,v)=>a+(v>0),0)")

@@ -78,7 +78,7 @@ async function initViewers() {
   const h = nvA.volumes[0].hdr
   dims = [h.dims[1], h.dims[2], h.dims[3]]; N = dims[0] * dims[1] * dims[2]
   // data arrays for client-side composition
-  arrs.gt = nvA.volumes[1].img; arrs.lid = (await loadVol('lid')).img
+  arrs.gt = nvA.volumes[1].img.slice(); arrs.lid = (await loadVol('lid')).img
   arrs.prob = (await loadVol('prob')).img; arrs.pid = (await loadVol('pid')).img
   nvB.onLocationChange = onLoc; nvA.onLocationChange = onLoc
   setView(state.view)
