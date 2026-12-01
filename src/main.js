@@ -182,6 +182,7 @@ function startFlicker() {
 }
 function stopFlicker() {
   clearInterval(flickTimer); flickTimer = null
+  if (state.mode === 'flicker') return showFrame(state.flickerPhase)
   $('#paneB').style.visibility = ''; $('#tagA').style.display = ''; $('#tagB').style.display = ''
 }
 function applySwipe() { $('#stage').style.setProperty('--sw', $('#swipePos').value + '%'); $('#swipeVal').textContent = $('#swipePos').value }

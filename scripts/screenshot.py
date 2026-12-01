@@ -86,6 +86,30 @@ def open_viewer(ctx, page=PAGE, query=""):
     return pg
 
 
+def check_flicker_pause(pg):
+    for phase in (0, 1):
+        before, after = pg.wait_for_function("""phase => {
+          if (window.__lcv.state.flickerPhase !== phase) return null
+          const $ = id => document.getElementById(id)
+          const visibleFrame = () => {
+            const stage = $('stage').getBoundingClientRect()
+            const image = document.elementFromPoint(stage.x + stage.width / 2, stage.y + stage.height / 2)
+            const tags = ['tagA', 'tagB'].filter(id => {
+              const style = getComputedStyle($(id))
+              return style.visibility === 'visible' && style.display !== 'none'
+            })
+            return [image?.id, ...tags]
+          }
+          const before = visibleFrame()
+          $('flickPlay').click()
+          return [before, visibleFrame()]
+        }""", arg=phase, timeout=10000).json_value()
+        expected = ["cvA", "tagA"] if phase == 0 else ["cvB", "tagB"]
+        check(f"pausing flicker on t{phase} preserves the visible canvas and label",
+              before == after == expected, f"{before} -> {after}")
+        pg.locator("#flickPlay").dispatch_event("click")
+
+
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch(args=ARGS)
@@ -204,6 +228,7 @@ def main():
         seen = ev(pg, """()=>new Promise(r=>{const s=new Set();const t=setInterval(()=>s.add(document.querySelector('#paneB').style.visibility),40);
           setTimeout(()=>{clearInterval(t);r([...s])},1500)})""")
         check("flicker alternates t0/t1 (pane visibility toggles)", "hidden" in seen and "visible" in seen, str(seen))
+        check_flicker_pause(pg)
         pg.click("#flickPlay")
         frames = []
         for ph in (0, 1):
