@@ -627,8 +627,12 @@ function onKey(e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return
   const k = e.key, isHelpKey = k === '?' || (k === '/' && e.shiftKey)
   if ($('#help').open) {
-    if (k === 'Tab') { e.preventDefault(); $('#helpClose').focus() }
-    else if (isHelpKey) toggleHelp()
+    if (k === 'Tab') {
+      e.preventDefault()
+      const close = $('#helpClose')
+      close.focus()
+      close.scrollIntoView({ block: 'nearest' })
+    } else if (isHelpKey) toggleHelp()
     return
   }
   if (k === 'Escape') { if (state.corr) { state.corr = null; renderTable() } return }

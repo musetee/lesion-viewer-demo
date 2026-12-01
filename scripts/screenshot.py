@@ -151,6 +151,21 @@ def check_help_focus(pg):
     check("'?' opens and closes shortcuts dialog and restores the previous focus",
           keyboard_opened and not pg.locator("#help").is_visible() and opener.evaluate("(el) => el === document.activeElement"))
 
+    pg.click("#helpBtn")
+    dialog = pg.locator("#help")
+    dialog.evaluate("(el) => el.style.maxHeight = '150px'")
+    for key in ("Tab", "Shift+Tab"):
+        scrolled = dialog.evaluate("(el) => { el.scrollTop = el.scrollHeight; return el.scrollTop > 150 }")
+        pg.keyboard.press(key)
+        visible = dialog.evaluate("""(el) => {
+            const close = el.querySelector('#helpClose').getBoundingClientRect()
+            const dialog = el.getBoundingClientRect()
+            return close.top >= dialog.top && close.bottom <= dialog.bottom
+        }""")
+        check(f"{key} scrolls the focused Close button back into view", scrolled and visible and focus_in_help())
+    dialog.evaluate("(el) => el.style.removeProperty('max-height')")
+    pg.keyboard.press("Escape")
+
 
 def main():
     with sync_playwright() as p:
