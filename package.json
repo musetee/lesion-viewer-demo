@@ -5,7 +5,8 @@
   "description": "SYNTHETIC DEMO - offline browser viewer for longitudinal lesion change (niivue)",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build_viewer.mjs"
+    "build": "node scripts/build_viewer.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "@niivue/niivue": "^0.69.0",

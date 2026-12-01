@@ -628,8 +628,9 @@ function onKey(e) {
   if (k === 'Enter' && state.corr) { finishCorrection(); return }
   const modes = { 1: 'side', 2: 'overlay', 3: 'flicker', 4: 'swipe', 5: '3d' }
   if (modes[k]) { setMode(modes[k]); return }
-  if (k === 'ArrowDown' || lower === 'n') { e.preventDefault(); step(1) }
-  else if (k === 'ArrowUp' || lower === 'p') { e.preventDefault(); step(-1) }
+  const isArrowInput = e.target?.tagName === 'INPUT' && (e.target.type === 'range' || e.target.type === 'radio')
+  if ((!isArrowInput && k === 'ArrowDown') || lower === 'n') { e.preventDefault(); step(1) }
+  else if ((!isArrowInput && k === 'ArrowUp') || lower === 'p') { e.preventDefault(); step(-1) }
   else if (lower === 'u') nextUnreviewed()
   else if (lower === 'a' && state.selected) setVerdict(state.selected, 'agree', { auto: true })
   else if (lower === 'd' && state.selected) setVerdict(state.selected, 'disagree', {})
