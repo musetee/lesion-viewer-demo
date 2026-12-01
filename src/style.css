@@ -159,7 +159,7 @@ kbd{background:#1c2a3d;border:1px solid #34465f;border-bottom-width:2px;border-r
   #toolbar .grp.right{margin-left:0}
   #toolbar button,#helpBtn{min-height:32px}
   #toolbar .seg button{padding-inline:7px}
-  #stageWrap{min-height:clamp(280px,42svh,480px)}
+  #stageWrap{min-height:clamp(280px,42vh,480px);min-height:clamp(280px,42svh,480px)}
   #convTag{bottom:30px;max-width:calc(100% - 20px)}
   #status{flex-wrap:wrap;gap:4px 12px;padding-inline:8px}
   #status #stHint{margin-left:0}
