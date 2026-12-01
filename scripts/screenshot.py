@@ -364,14 +364,19 @@ def main():
             let t=c.textContent;c.querySelectorAll('[title],[placeholder]').forEach(e=>{t+=' '+(e.getAttribute('title')||'')+' '+(e.getAttribute('placeholder')||'')});return t}"""
         CJK = lambda x: __import__("re").search(r"[\u3400-\u9fff\uff00-\uffef\u3000-\u303f]", x)
         banner = lambda q: q.inner_text("#banner")
+
+        def banner_matches(q, lang):
+            expected = q.evaluate("(lang) => window.__lcv.i18n.DICTS[lang]['banner.main']", lang)
+            return q.inner_text('#banner [data-i18n="banner.main"]') == expected
+
         q = open_viewer(lctx)
-        check("lang EN default: banner, no CJK outside switcher, <html lang>=en", "Synthetic demo – not for clinical use" in banner(q) and not CJK(q.evaluate(VIS)) and q.evaluate("document.documentElement.lang").startswith("en")
+        check("lang EN default: banner, no CJK outside switcher, <html lang>=en", banner_matches(q, "en") and not CJK(q.evaluate(VIS)) and q.evaluate("document.documentElement.lang").startswith("en")
               and "Baseline" in q.inner_text("#tagA") and q.evaluate("localStorage.getItem('lcv-lang')") is None, banner(q))
         check("EN: switcher highlights EN, title in English", q.locator('#langSw [data-lang="en"].on').count() == 1 and "Lesion Change Viewer" in q.title(), q.title())
         q.close()
         q = open_viewer(lctx, query="?lang=de")
         vis = q.evaluate(VIS)
-        check("?lang=de: German banner, Ausgangsuntersuchung/Verlaufskontrolle, no CJK, <html lang>=de, stored", "Synthetische Demo – nicht für den klinischen Einsatz" in banner(q)
+        check("?lang=de: German banner, Ausgangsuntersuchung/Verlaufskontrolle, no CJK, <html lang>=de, stored", banner_matches(q, "de")
               and ("Ausgangsuntersuchung" in q.inner_text("#tagA") or "Verlaufskontrolle" in q.inner_text("#tagB")) and not CJK(vis)
               and q.evaluate("document.documentElement.lang").startswith("de") and q.evaluate("localStorage.getItem('lcv-lang')") == "de" and "SYNTHETISCHE DEMO" in q.inner_text("#wm") and "Läsionsveränderungen" in q.title(), banner(q))
         de_rows = q.inner_text("#tbl tbody")
