@@ -127,9 +127,10 @@ tr.corr td{background:#101f31;border-top:0;padding:6px 8px}
 .corrbox button{background:var(--p2);border:1px solid var(--acc);color:#fff;border-radius:6px;padding:4px 12px;cursor:pointer;font:inherit}
 tbody tr.rev td:first-child::after{content:" ●";color:var(--ok);font-size:9px}
 #toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%);background:#0e2a3a;border:1px solid var(--acc);color:#fff;padding:7px 16px;border-radius:18px;z-index:50;box-shadow:0 4px 20px #000a}
-#help{position:fixed;inset:0;background:#000a;z-index:60;display:flex;align-items:center;justify-content:center}
-.helpbox{background:var(--p1);border:1px solid var(--acc);border-radius:12px;padding:16px 22px;min-width:560px;box-shadow:0 0 40px #19d3da40}
-.helpbox h2{margin:0 0 10px;font-size:16px}.helpbox table td{padding:4px 12px 4px 0;border:0;white-space:normal}.helpbox td:first-child{white-space:nowrap}
+#help{position:fixed;inset:0;margin:auto;width:max-content;min-width:min(560px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow:auto;overflow-wrap:anywhere;background:var(--p1);color:var(--tx);border:1px solid var(--acc);border-radius:12px;padding:16px 22px;box-shadow:0 0 40px #19d3da40}
+#help::backdrop{background:#000a}
+#helpClose{float:right;margin-left:8px}#help h2{margin:0 0 10px;font-size:16px}
+#helpTbl td{border:0;white-space:normal}#helpTbl td:first-child{white-space:nowrap}
 kbd{background:#1c2a3d;border:1px solid #34465f;border-bottom-width:2px;border-radius:4px;padding:1px 6px;font:12px ui-monospace,Menlo,monospace;color:var(--acc)}
 /* ---- language switcher ---- */
 #langSw{display:flex;padding:2px;gap:2px;background:var(--p1);border:1px solid var(--line);border-radius:9px}

@@ -533,8 +533,14 @@ function wire() {
   $('#wlReset').onclick = () => setWL(0, 135)
   $('#wlFlair').onclick = () => setWL(22, 112)
   $('#prevL').onclick = () => step(-1); $('#nextL').onclick = () => step(1); $('#nextU').onclick = nextUnreviewed
-  $('#helpBtn').onclick = () => toggleHelp()
-  $('#help').onclick = (e) => { if (e.target.id === 'help') toggleHelp(false) }
+  const help = $('#help')
+  $('#helpBtn').onclick = (e) => { e.currentTarget.focus(); toggleHelp() }
+  $('#helpClose').onclick = () => help.close()
+  help.onclick = (e) => {
+    if (e.target !== help) return
+    const { top, right, bottom, left } = help.getBoundingClientRect()
+    if (e.clientX < left || e.clientX >= right || e.clientY < top || e.clientY >= bottom) help.close()
+  }
   window.addEventListener('keydown', onKey); window.addEventListener('keyup', onKeyUp); window.addEventListener('blur', () => setHold(false))
   $('#diffOp').oninput = (e) => nvB.setOpacity(2, +e.target.value)
   $('#flickRate').oninput = (e) => { $('#flickVal').textContent = (+e.target.value).toFixed(1); if (state.mode === 'flicker') startFlicker() }
@@ -614,17 +620,22 @@ function updateStatus() {
   $('#stPos').innerHTML = `vox <b>(${v.join(', ')})</b> · mm <b>(${[0, 1, 2].map((i) => mm[i].toFixed(1)).join(', ')})</b>`
   $('#stVal').innerHTML = in_ ? `FLAIR t0 <b>${nvA.volumes[0].img[idx]}</b> · t1 <b>${nvB.volumes[0].img[idx]}</b>${lid ? ` · ${t('st.inlesion')} <b>L${String(lid).padStart(2, '0')}</b>` : ''}` : ''
 }
-function toggleHelp(on) { const h = $('#help'); h.hidden = on === undefined ? !h.hidden : !on }
+function toggleHelp() { const help = $('#help'); help.open ? help.close() : help.showModal() }
 const isTyping = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range' && e.target.type !== 'radio' && e.target.type !== 'checkbox'
 function onKeyUp(e) { if (e.code === 'Space') setHold(false) }
 function onKey(e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return
-  if (e.key === 'Escape') { if (!$('#help').hidden) toggleHelp(false); else if (state.corr) { state.corr = null; renderTable() } return }
+  const k = e.key, isHelpKey = k === '?' || (k === '/' && e.shiftKey)
+  if ($('#help').open) {
+    if (k === 'Tab') { e.preventDefault(); $('#helpClose').focus() }
+    else if (isHelpKey) toggleHelp()
+    return
+  }
+  if (k === 'Escape') { if (state.corr) { state.corr = null; renderTable() } return }
   if (isTyping(e)) return
-  const k = e.key, lower = k.toLowerCase()
+  const lower = k.toLowerCase()
   if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) setHold(true); return }
-  if (k === '?' || (k === '/' && e.shiftKey)) { toggleHelp(); return }
-  if (!$('#help').hidden) return
+  if (isHelpKey) { toggleHelp(); return }
   if (k === 'Enter' && state.corr) { finishCorrection(); return }
   const modes = { 1: 'side', 2: 'overlay', 3: 'flicker', 4: 'swipe', 5: '3d' }
   if (modes[k]) { setMode(modes[k]); return }

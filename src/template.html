@@ -24,7 +24,7 @@
     <button data-mode="swipe" data-i18n="mode.swipe"></button>
     <button data-mode="3d" data-i18n="mode.3d"></button>
   </nav>
-  <button id="helpBtn" class="mini" data-i18n-title="hdr.shortcuts.title">⌨ <span data-i18n="hdr.shortcuts"></span> <b>?</b></button>
+  <button id="helpBtn" class="mini" aria-haspopup="dialog" data-i18n-title="hdr.shortcuts.title">⌨ <span data-i18n="hdr.shortcuts"></span> <b>?</b></button>
   <div class="timer" data-i18n-title="hdr.time.title">⏱ <span id="timerTop">00:00</span></div>
   <div id="langSw" role="group" data-i18n-aria-label="lang.title" data-i18n-title="lang.title">
     <button data-lang="en" lang="en">EN</button><button data-lang="de" lang="de">DE</button><button data-lang="zh" lang="zh">中文</button>
@@ -102,8 +102,9 @@
   <span class="fnote" data-i18n="foot.note">Background: MNI ICBM152 / McGill — see licence</span>
 </footer>
 <div id="toast" hidden></div>
-<div id="help" hidden><div class="helpbox"><h2 data-i18n="help.title"></h2>
-<table id="helpTbl"></table><div class="hint" data-i18n="help.mouse"></div></div></div>
+<dialog id="help" aria-labelledby="helpTitle">
+<button id="helpClose" class="mini" autofocus data-i18n="help.close"></button><h2 id="helpTitle" data-i18n="help.title"></h2>
+<table id="helpTbl"></table><div class="hint" data-i18n="help.mouse"></div></dialog>
 <script>
 /*__DATA__*/
 </script>

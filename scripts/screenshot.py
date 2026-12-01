@@ -129,6 +129,29 @@ def check_reference_gt_toggles(pg):
     pg.click('#srcSeg [data-s="ai"]')
 
 
+def check_help_focus(pg):
+    def focus_in_help():
+        return ev(pg, "document.querySelector('#help').contains(document.activeElement)")
+
+    pg.click("#helpBtn")
+    check("shortcuts dialog takes focus on open", focus_in_help())
+    for key in ("Tab", "Shift+Tab"):
+        pg.keyboard.press(key)
+        focused = ev(pg, "document.activeElement.tagName + '#' + document.activeElement.id")
+        check(f"{key} keeps focus inside the shortcuts dialog", focus_in_help(), focused)
+    pg.keyboard.press("Escape")
+    check("Escape closes shortcuts dialog and restores focus to its button",
+          not pg.locator("#help").is_visible() and pg.locator("#helpBtn").evaluate("(el) => el === document.activeElement"))
+
+    opener = pg.locator("#nextL")
+    opener.focus()
+    pg.keyboard.press("?")
+    keyboard_opened = focus_in_help()
+    pg.keyboard.press("?")
+    check("'?' opens and closes shortcuts dialog and restores the previous focus",
+          keyboard_opened and not pg.locator("#help").is_visible() and opener.evaluate("(el) => el === document.activeElement"))
+
+
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch(args=ARGS)
@@ -222,6 +245,7 @@ def main():
         vis = pg.locator("#help").is_visible(); shot(pg, "09_help_shortcuts.png")
         pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
         check("'?' opens shortcut help, Esc closes it", vis and not pg.locator("#help").is_visible())
+        check_help_focus(pg)
         for k, mname in (("2", "overlay"), ("3", "flicker"), ("4", "swipe"), ("5", "3d"), ("1", "side")):
             pg.keyboard.press(k); pg.wait_for_timeout(500)
             if k != "5": pass
