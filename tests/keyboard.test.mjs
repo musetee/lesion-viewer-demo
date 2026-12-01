@@ -30,6 +30,8 @@ function loadKeyHandler() {
     $: (sel) => elements[sel],
     state,
     toggleHelp: (on) => { elements['#help'].hidden = on === undefined ? !elements['#help'].hidden : !on; calls.push(['toggleHelp', on]) },
+    helpOpen: () => !elements['#help'].hidden,
+    closeHelp: () => { elements['#help'].hidden = true; calls.push(['closeHelp']) },
     setHold: (on) => calls.push(['setHold', on]),
     renderTable: () => calls.push(['renderTable']),
     finishCorrection: () => calls.push(['finishCorrection']),
@@ -136,4 +138,16 @@ test('text inputs, textareas, and selects still suppress all shortcuts', () => {
     onKey(makeEvent('n', target))
   }
   assert.deepEqual(calls, [])
+})
+
+test('Escape and ? close the open shortcuts dialog and run no other shortcut', () => {
+  const { onKey, calls, elements } = loadKeyHandler()
+  for (const key of ['Escape', '?']) {
+    elements['#help'].hidden = false
+    onKey(makeEvent(key))
+    assert.equal(elements['#help'].hidden, true, `${key} must close the shortcuts dialog`)
+  }
+  elements['#help'].hidden = false
+  onKey(makeEvent('n'))
+  assert.deepEqual(calls, [['closeHelp'], ['closeHelp']])
 })

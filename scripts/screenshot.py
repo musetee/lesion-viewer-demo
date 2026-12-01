@@ -167,6 +167,38 @@ def check_help_focus(pg):
     pg.keyboard.press("Escape")
 
 
+def check_help_without_show_modal(b):
+    """Safari < 15.4 has no HTMLDialogElement: no showModal/close/open and no UA rule hiding a closed <dialog>."""
+    ctx = b.new_context(viewport={"width": 1680, "height": 960})
+    ctx.add_init_script("""for (const k of ['show', 'showModal', 'close', 'open']) delete HTMLDialogElement.prototype[k]""")
+    pg = open_viewer(ctx)
+    pg.add_style_tag(content="dialog:not([open]) { display: block }")
+    help_visible = lambda: pg.locator("#help").is_visible()
+    focus_in_help = lambda: ev(pg, "document.querySelector('#help').contains(document.activeElement)")
+    check("no showModal: closed shortcuts dialog stays hidden", ev(pg, "typeof HTMLDialogElement.prototype.showModal") == "undefined" and not help_visible())
+    pg.click("#helpBtn")
+    check("no showModal: button opens shortcuts dialog and focuses it", help_visible() and focus_in_help())
+    shot(pg, "09c_help_no_showmodal.png")
+    pg.keyboard.press("Tab")
+    check("no showModal: Tab keeps focus inside the shortcuts dialog", focus_in_help())
+    pg.keyboard.press("Escape")
+    check("no showModal: Escape closes and restores focus to its button",
+          not help_visible() and pg.locator("#helpBtn").evaluate("(el) => el === document.activeElement"))
+    opener = pg.locator("#nextL")
+    opener.focus()
+    pg.keyboard.press("?")
+    opened = help_visible() and focus_in_help()
+    pg.keyboard.press("?")
+    check("no showModal: '?' opens and closes and restores the previous focus",
+          opened and not help_visible() and opener.evaluate("(el) => el === document.activeElement"))
+    sel = ev(pg, "window.__lcv.state.selected")
+    pg.click("#helpBtn")
+    pg.mouse.click(5, 300)
+    check("no showModal: clicking outside closes the dialog without touching the page",
+          not help_visible() and ev(pg, "window.__lcv.state.selected") == sel)
+    pg.close(); ctx.close()
+
+
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch(args=ARGS)
@@ -281,6 +313,7 @@ def main():
         pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
         check("'?' opens shortcut help, Esc closes it", vis and not pg.locator("#help").is_visible())
         check_help_focus(pg)
+        check_help_without_show_modal(b)
         for k, mname in (("2", "overlay"), ("3", "flicker"), ("4", "swipe"), ("5", "3d"), ("1", "side")):
             pg.keyboard.press(k); pg.wait_for_timeout(500)
             if k != "5": pass
