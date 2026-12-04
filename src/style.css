@@ -142,6 +142,18 @@ kbd{background:#1c2a3d;border:1px solid #34465f;border-bottom-width:2px;border-r
 #langSw button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 .nav{flex-wrap:wrap}
 #helpTbl td{padding:4px 12px 4px 0}
+/* ---- local NIfTI loader ---- */
+#banner.local{background:linear-gradient(90deg,#0b3948,#0f5266 40%,#0b3948);color:#d7f6ff;border-bottom-color:var(--acc)}
+#banner.local .dot{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+#localDlg{position:fixed;inset:0;margin:auto;width:min(540px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--p1);color:var(--tx);border:1px solid var(--acc);border-radius:12px;padding:16px 22px;box-shadow:0 0 40px #19d3da40;z-index:101}
+#localDlg:not([open]){display:none}
+#localDlg::backdrop,#localBackdrop{background:#000a}
+#localBackdrop{position:fixed;inset:0;z-index:100}
+#localClose{float:right;margin-left:8px}#localDlg h2{margin:0 0 8px;font-size:16px}
+.loc-priv{margin:0 0 12px;padding:7px 10px;border-radius:8px;background:#0a2634;border:1px solid #1b5c72;color:#b8eefc;font-size:12px}
+.loc-grid{display:grid;grid-template-columns:150px 1fr;gap:8px 10px;align-items:center;margin-bottom:8px}
+.loc-grid input[type=file]{font-size:12px;color:var(--tx);min-width:0}
+.loc-err{margin:6px 0;padding:6px 10px;border-radius:7px;background:#3a121b;border:1px solid var(--bad);color:#ffd5da;font-size:12px}
 
 @media (max-width:900px){
   html,body{height:auto;overflow:visible}

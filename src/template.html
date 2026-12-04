@@ -24,6 +24,7 @@
     <button data-mode="swipe" data-i18n="mode.swipe"></button>
     <button data-mode="3d" data-i18n="mode.3d"></button>
   </nav>
+  <button id="localBtn" class="mini" aria-haspopup="dialog" data-i18n-title="local.btn.title">📂 <span data-i18n="local.btn"></span></button>
   <button id="helpBtn" class="mini" aria-haspopup="dialog" data-i18n-title="hdr.shortcuts.title">⌨ <span data-i18n="hdr.shortcuts"></span> <b>?</b></button>
   <div class="timer" data-i18n-title="hdr.time.title">⏱ <span id="timerTop">00:00</span></div>
   <div id="langSw" role="group" data-i18n-aria-label="lang.title" data-i18n-title="lang.title">
@@ -106,6 +107,30 @@
 <dialog id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
 <button id="helpClose" class="mini" autofocus data-i18n="help.close"></button><h2 id="helpTitle" data-i18n="help.title"></h2>
 <table id="helpTbl"></table><div class="hint" data-i18n="help.mouse"></div></dialog>
+<div id="localBackdrop" hidden></div>
+<dialog id="localDlg" role="dialog" aria-modal="true" aria-labelledby="localTitle">
+  <button id="localClose" class="mini" data-i18n="help.close"></button>
+  <h2 id="localTitle" data-i18n="local.title"></h2>
+  <p class="loc-priv" data-i18n="local.privacy"></p>
+  <div class="loc-grid">
+    <label for="locCaseId" data-i18n="local.caseid"></label>
+    <input id="locCaseId" type="text" maxlength="48" data-i18n-placeholder="local.caseid.ph">
+    <label for="locT0" data-i18n="local.t0"></label>
+    <input id="locT0" type="file" accept=".nii,.nii.gz,.gz">
+    <label for="locT1" data-i18n="local.t1"></label>
+    <input id="locT1" type="file" accept=".nii,.nii.gz,.gz">
+    <label for="locExpert" data-i18n="local.expert"></label>
+    <input id="locExpert" type="file" accept=".nii,.nii.gz,.gz">
+    <label for="locAi" data-i18n="local.ai"></label>
+    <input id="locAi" type="file" accept=".nii,.nii.gz,.gz">
+  </div>
+  <p class="hint" data-i18n="local.hint"></p>
+  <div id="locErr" class="loc-err" hidden></div>
+  <div class="vbtns" style="margin-top:10px;justify-content:flex-end">
+    <button id="locResetBtn" class="mini" data-i18n="local.reset"></button>
+    <button id="locApplyBtn" class="primary" data-i18n="local.apply"></button>
+  </div>
+</dialog>
 <script>
 /*__DATA__*/
 </script>
