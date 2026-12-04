@@ -1,11 +1,12 @@
 // Lesion Change Viewer - SYNTHETIC DEMO. All data is synthetic / public template. Not for clinical use.
 import { t, initLang, setLang, getLang, LANGS, DICTS, HTML_LANG, i18nWarnings } from './i18n.js'
+import { wireLocalLoader } from './local_loader.js'
 import { Niivue, NVImage, NVMesh, SLICE_TYPE, MULTIPLANAR_TYPE, SHOW_RENDER, cmapper } from '@niivue/niivue'
 
-const APP_VERSION = '1.1.0'
+const APP_VERSION = '1.2.0'
 const FEEDBACK_SCHEMA = 'lesion-change-feedback/1.0'
 const D = window.__LCV_DATA__
-const M = D.manifest
+let M = D.manifest
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => [...document.querySelectorAll(s)]
 
@@ -37,9 +38,10 @@ function labelLUT() {
 }
 
 // ---------------------------------------------------------------- state
-const lesions = M.lesions
-const fps = M.ai_false_positives
-const rowsAll = [...lesions.map((l) => ({ ...l, kind: 'gt' })), ...fps.map((f) => ({ ...f, kind: 'fp' }))]
+let lesions = M.lesions
+let fps = M.ai_false_positives
+let rowsAll = [...lesions.map((l) => ({ ...l, kind: 'gt' })), ...fps.map((f) => ({ ...f, kind: 'fp' }))]
+let wlDefault = [0, 135], wlFlairPreset = [22, 112], localMode = false
 const state = {
   mode: 'side', view: 'axial', source: 'ai', style: 'outline', labOp: 0.85, thr: 0.5, selected: null,
   filter: 'all', corr: null, zoomOn: true, zoom: 2, hold: false, radiological: true,
@@ -86,7 +88,69 @@ async function initViewers() {
 
 // ---------------------------------------------------------------- label composition
 const aiTypeByIndex = new Uint8Array(256)
-rowsAll.forEach((r) => { aiTypeByIndex[r.index] = r.ai.pred_type_code || 0 })
+function refreshAiTypeMap() {
+  aiTypeByIndex.fill(0)
+  rowsAll.forEach((r) => { aiTypeByIndex[r.index] = r.ai.pred_type_code || 0 })
+}
+refreshAiTypeMap()
+
+async function applyLocalCase({ img0, img1, wl, diffArr, dataset, hasExpert, hasAi }) {
+  localMode = true
+  M = dataset.manifest
+  lesions = M.lesions
+  fps = M.ai_false_positives
+  rowsAll = [...lesions.map((l) => ({ ...l, kind: 'gt' })), ...fps.map((f) => ({ ...f, kind: 'fp' }))]
+  refreshAiTypeMap()
+  wlDefault = [wl.min, wl.max]
+  wlFlairPreset = [wl.flairMin, wl.flairMax]
+
+  while (nvA.volumes.length) nvA.removeVolumeByIndex(0)
+  while (nvB.volumes.length) nvB.removeVolumeByIndex(0)
+
+  const labA = NVImage.zerosLike(img0, 'uint8')
+  labA.setColormapLabel(labelLUT()); labA.opacity = state.labOp
+  const labB = NVImage.zerosLike(img0, 'uint8')
+  labB.setColormapLabel(labelLUT()); labB.opacity = state.labOp
+  const diffVol = NVImage.zerosLike(img0, 'float32')
+  diffVol.img.set(diffArr)
+  diffVol.colormap = 'warm'; diffVol.colormapNegative = 'winter'
+  diffVol.cal_min = 28; diffVol.cal_max = 70; diffVol.cal_minNeg = -70; diffVol.cal_maxNeg = -28
+  diffVol.trustCalMinMax = true; diffVol.opacity = state.mode === 'overlay' ? +$('#diffOp').value : 0
+
+  img0.colormap = 'gray'; img0.cal_min = wl.min; img0.cal_max = wl.max; img0.trustCalMinMax = true
+  img1.colormap = 'gray'; img1.cal_min = wl.min; img1.cal_max = wl.max; img1.trustCalMinMax = true
+
+  nvA.addVolume(img0); nvA.addVolume(labA)
+  nvB.addVolume(img1); nvB.addVolume(labB); nvB.addVolume(diffVol)
+
+  const h = nvA.volumes[0].hdr
+  dims = [h.dims[1], h.dims[2], h.dims[3]]; N = dims[0] * dims[1] * dims[2]
+  arrs = dataset.arrs
+
+  state.selected = null; state.corr = null; state.filter = 'all'; state.verdicts = {}; state.missed = []; state.imported = false
+  state.source = hasAi ? 'ai' : (hasExpert ? 'gt' : 'none')
+  $$('#srcSeg button').forEach((b) => b.classList.toggle('on', b.dataset.s === state.source))
+  if (state.mode === '3d') setMode('side')
+
+  $('#caseId').textContent = M.case_id; $('#caseId2').textContent = M.case_id
+  $('#banner').classList.add('local')
+  applyLocalStrings()
+  setWL(wlDefault[0], wlDefault[1]); applyLabOp()
+  rebuildLabels(); renderTable(); renderSel(); renderMissed(); updateBadge()
+  if (rowsAll.length) select(rowsAll[0].id)
+  else { state.zoomOn = false; applyFocus() }
+  toast(t('local.toast.loaded', { id: M.case_id, n: rowsAll.length }))
+}
+
+function applyLocalStrings() {
+  if (!localMode) return
+  $('#banner b').textContent = t('local.banner.main')
+  $('#banner .sub').textContent = t('local.banner.sub')
+  $('#wm').textContent = t('local.wm')
+  $('#interval').textContent = t('local.interval')
+  const flairEl = $('.case [data-i18n="hdr.flair"]')
+  if (flairEl) flairEl.textContent = t('local.flair')
+}
 
 function sphere(out, vox, r, val) {
   const [nx, ny, nz] = dims
@@ -165,7 +229,10 @@ function setMode(mode) {
   updateTags()
   stopFlicker(); if (mode === 'flicker') startFlicker()
   if (mode === 'swipe') applySwipe()
-  if (is3d) { ensure3D().then(() => { resizeAll(); rebuild3D() }) }
+  if (is3d) {
+    if (localMode) { toast(t('local.toast.no3d')); setMode('side'); return }
+    ensure3D().then(() => { resizeAll(); rebuild3D() })
+  }
   requestAnimationFrame(() => { resizeAll(); nvA.drawScene(); nvB.drawScene() })
 }
 
@@ -425,7 +492,7 @@ function buildFeedback() {
     }
   })
   return {
-    schema: FEEDBACK_SCHEMA, app_version: APP_VERSION, synthetic_demo: true,
+    schema: FEEDBACK_SCHEMA, app_version: APP_VERSION, synthetic_demo: !localMode && !!M.SYNTHETIC_DEMO, local_files: localMode,
     exported_at: new Date().toISOString(), case_id: M.case_id,
     data_version: { generator: M.generator, generator_version: M.generator_version, seed: M.seed, shape: M.shape, voxel_size_mm: M.voxel_size_mm, background: M.background },
     reader: { id: state.readerId || $('#readerId').value || 'anonymous', session_started_at: state.sessionStart.toISOString(), reading_time_s: Math.round(elapsed()) },
@@ -530,8 +597,8 @@ function wire() {
   $('#zoomBtn').onclick = () => { state.zoomOn = !state.zoomOn; applyFocus() }
   $('#zoomReset').onclick = () => { state.zoomOn = false; applyFocus() }
   $('#convBtn').onclick = () => setConvention(!state.radiological)
-  $('#wlReset').onclick = () => setWL(0, 135)
-  $('#wlFlair').onclick = () => setWL(22, 112)
+  $('#wlReset').onclick = () => setWL(wlDefault[0], wlDefault[1])
+  $('#wlFlair').onclick = () => setWL(wlFlairPreset[0], wlFlairPreset[1])
   $('#prevL').onclick = () => step(-1); $('#nextL').onclick = () => step(1); $('#nextU').onclick = nextUnreviewed
   const help = $('#help')
   $('#helpBtn').onclick = (e) => { e.currentTarget.focus(); toggleHelp() }
@@ -740,6 +807,7 @@ function draw3dLabels(ctx, cv) { // project lesion centroids with niivue's own M
 }
 function ovLoop() { try { drawOv() } catch (e) { /* tiles not ready yet */ } requestAnimationFrame(ovLoop) }
 function pickRepresentative() { // large, clearly enlarged lesion that the AI got right (type + confidence)
+  if (!lesions.length) return null
   const cand = lesions.filter((l) => l.type === 'enlarged' && l.ai.detected && l.ai.pred_type === 'enlarged' && l.ai.confidence >= 0.8)
   cand.sort((a, b) => b.t1_volume_mm3 - a.t1_volume_mm3)
   return (cand[0] || lesions.find((l) => l.type_code !== 5) || lesions[0]).id
@@ -748,13 +816,15 @@ function pickRepresentative() { // large, clearly enlarged lesion that the AI go
 async function main() {
   $('#caseId').textContent = M.case_id; $('#caseId2').textContent = M.case_id
   wire(); wireLang(); applyI18n()
+  wireLocalLoader({ $, t, NVImage, onLoadLocal: applyLocalCase, onResetDemo: () => location.reload() })
   await initViewers()
-  setConvention(true); setWL(0, 135); applyLabOp()
+  setConvention(true); setWL(wlDefault[0], wlDefault[1]); applyLabOp()
   rebuildLabels()
   $('#loading').remove()
   requestAnimationFrame(ovLoop)
-  select(pickRepresentative(), { scroll: getComputedStyle($('main')).flexDirection === 'row' }) // open on a representative changing lesion
-  window.__lcv = { state, nvA, nvB, get nv3() { return nv3 }, setMode, select, rebuildLabels, rowsAll, buildFeedback, importFeedback, i18n: { t, setLang: (l) => { setLang(l); applyI18n() }, getLang, DICTS, warnings: i18nWarnings, LANGS }, setView, showFrame, step, nextUnreviewed, displayRows, setStyle, setHold, applyFocus, setWL, xhairInfo: () => xh, rep: pickRepresentative, ready: true }
+  const repId = pickRepresentative()
+  if (repId) select(repId, { scroll: getComputedStyle($('main')).flexDirection === 'row' }) // open on a representative changing lesion
+  window.__lcv = { state, nvA, nvB, get nv3() { return nv3 }, setMode, select, rebuildLabels, get rowsAll() { return rowsAll }, buildFeedback, importFeedback, i18n: { t, setLang: (l) => { setLang(l); applyI18n() }, getLang, DICTS, warnings: i18nWarnings, LANGS }, setView, showFrame, step, nextUnreviewed, displayRows, setStyle, setHold, applyFocus, setWL, xhairInfo: () => xh, rep: pickRepresentative, ready: true }
 }
 // ---------------------------------------------------------------- i18n application
 function renderHelp() {
@@ -774,7 +844,8 @@ function applyI18n() {
   for (const [attr, dattr] of [['title', 'i18nTitle'], ['placeholder', 'i18nPlaceholder'], ['aria-label', 'i18nAriaLabel']])
     $$(`[data-i18n-${attr}]`).forEach((el) => el.setAttribute(attr, t(el.dataset[dattr])))
   $$('#langSw button').forEach((b) => { const on = b.dataset.lang === lang; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) })
-  $('#interval').textContent = t('interval.value', { n: M.followup_interval_months })
+  $('#interval').textContent = localMode ? t('local.interval') : t('interval.value', { n: M.followup_interval_months })
+  applyLocalStrings()
   updateTags(); updateConvText(); renderHelp(); legend(); renderTable(); renderSel(); renderMissed(); updateBadge(); setArmed(state.armed)
 }
 function wireLang() {
