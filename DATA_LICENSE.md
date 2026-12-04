@@ -1,8 +1,18 @@
 # 数据来源与许可 / Data licence
 
-> **本仓库所有影像与病灶均为 SYNTHETIC DEMO（合成演示数据），不含任何患者或机构数据，不可用于临床。**
+> **本查看器当前内置演示数据基于公开 CC BY 4.0 数据集 `MSLesSeg` 的原生 1 mm 3D FLAIR 影像与 `DoseMatte-VAEOnly` 局域反事实编辑生成，仅供研究与界面演示，不可用于临床。**
 
-## 1. 背景脑模板（公开数据）
+## 1. 当前演示数据来源（公开 CC BY 4.0）
+
+| 项目 | 内容 |
+|---|---|
+| 数据集 | **MSLesSeg**（Multiple Sclerosis Lesion Segmentation Dataset，公开开发集样例，不含官方测试留出集） |
+| 模态与分辨率 | 原生 1 mm 等向 3D FLAIR（去颅骨，MNI152 1 mm 空间） |
+| 编辑方式 | `DoseMatte-VAEOnly` 局域 2 mm 过渡环反事实编辑（病灶 + 2 mm 过渡环外健康脑组织逐体素锁死，0 背景模糊；包含稳定、新发、增大与部分缩小 4 类典型变化，不含不符临床的大病灶完全消失） |
+| 许可 | **CC BY 4.0**（Creative Commons Attribution 4.0 International）— 允许在署名来源前提下复制、修改与再分发 |
+| 引用 | Guarnera F, et al. *MSLesSeg: Multiple Sclerosis Lesion Segmentation Dataset.* Scientific Data (2025), PMC12126551. |
+
+## 2. 旧版程序合成脚本背景模板（`scripts/make_synthetic_pair.py`）
 
 | 项目 | 内容 |
 |---|---|

@@ -1,37 +1,37 @@
 {
  "SYNTHETIC_DEMO": true,
- "notice": "SYNTHETIC DEMO - lesions are procedurally generated; not for clinical use",
- "case_id": "SYNTH-001",
+ "notice": "Research demo: public CC BY 4.0 MSLesSeg 1mm 3D FLAIR + DoseMatte-VAEOnly local counterfactual edits. Not for clinical use.",
+ "case_id": "DOSEMATTE-FLAIR-01",
  "followup_interval_months": 12,
- "interval_note": "synthetic (fictitious) follow-up interval",
- "generator": "make_synthetic_pair.py",
- "generator_version": "1.0.0",
- "seed": 20260101,
- "background": "MNI152NLin2009cAsym (ICBM 152 2009c) via TemplateFlow",
- "voxel_size_mm": 1.5,
+ "interval_note": "counterfactual longitudinal demo",
+ "generator": "export_dosematte_case.py",
+ "generator_version": "2.0.0-dosematte",
+ "seed": null,
+ "background": "MSLesSeg (CC BY 4.0, Guarnera et al., Sci Data 2025) + DoseMatte-VAEOnly 1mm 3D FLAIR",
+ "voxel_size_mm": 1.0,
  "shape": [
-  105,
-  130,
-  112
+  182,
+  218,
+  180
  ],
  "affine": [
   [
-   1.5,
+   1.0,
    0.0,
    0.0,
-   -78.0
+   -91.0
   ],
   [
    0.0,
-   1.5,
+   1.0,
    0.0,
-   -114.0
+   -126.0
   ],
   [
    0.0,
    0.0,
-   1.5,
-   -78.0
+   1.0,
+   -72.0
   ],
   [
    0.0,
@@ -51,52 +51,36 @@
   "enlarged_pct": 25.0,
   "shrunk_pct": -25.0
  },
- "registration": {
-  "true_rigid_deg_mm": [
-   2.2,
-   -1.6,
-   2.8,
-   2.4,
-   -1.8,
-   1.5
-  ],
-  "estimated_rigid_deg_mm": [
-   -2.269,
-   1.572,
-   -2.84,
-   -2.235,
-   1.782,
-   -1.466
-  ],
-  "residual_mean_mm": 0.162,
-  "residual_max_mm": 0.256
+ "exterior_zero_blur_check": {
+  "exterior_voxels": 3281286,
+  "exterior_max_abs_diff": 0,
+  "exterior_mean_abs_diff": 0.0,
+  "exterior_laplacian_var_ratio": 1.0
  },
  "lesions": [
   {
    "id": "L01",
    "index": 1,
-   "region": "periventricular",
+   "region": "",
    "type": "enlarged",
    "type_code": 2,
-   "planned_type": "enlarged",
-   "contrast_change": false,
-   "t0_volume_mm3": 648.0,
-   "t1_volume_mm3": 1832.6,
-   "delta_pct": 182.8,
+   "t0_volume_mm3": 400.0,
+   "t1_volume_mm3": 1289.0,
+   "delta_pct": 222.2,
    "centroid_vox": [
-    65.7,
-    49.5,
-    69.0
+    66.1,
+    96.0,
+    112.0
    ],
    "centroid_mm": [
-    20.5,
-    -39.7,
-    25.4
+    -24.9,
+    -30.0,
+    40.0
    ],
-   "mean_flair_t0": 159.02083333333334,
-   "mean_flair_t1": 161.38305709023942,
+   "mean_flair_t0": 162.9325,
+   "mean_flair_t1": 190.55081458494956,
    "ai": {
-    "confidence": 0.997,
+    "confidence": 0.95,
     "pred_type": "enlarged",
     "pred_type_code": 2,
     "detected": true
@@ -105,178 +89,166 @@
   {
    "id": "L02",
    "index": 2,
-   "region": "periventricular",
-   "type": "vanished",
-   "type_code": 4,
-   "planned_type": "vanished",
-   "contrast_change": false,
-   "t0_volume_mm3": 371.2,
-   "t1_volume_mm3": 0.0,
-   "delta_pct": -100.0,
+   "region": "",
+   "type": "shrunk",
+   "type_code": 3,
+   "t0_volume_mm3": 1279.0,
+   "t1_volume_mm3": 1279.0,
+   "delta_pct": 0.0,
    "centroid_vox": [
-    40.8,
-    92.4,
-    62.9
+    118.7,
+    89.3,
+    108.5
    ],
    "centroid_mm": [
-    -16.8,
-    24.5,
-    16.3
+    27.7,
+    -36.7,
+    36.5
    ],
-   "mean_flair_t0": 157.97272727272727,
-   "mean_flair_t1": null,
+   "mean_flair_t0": 181.21344800625488,
+   "mean_flair_t1": 118.2134480062549,
    "ai": {
-    "confidence": 0.929,
-    "pred_type": "vanished",
-    "pred_type_code": 4,
+    "confidence": 0.95,
+    "pred_type": "shrunk",
+    "pred_type_code": 3,
     "detected": true
    }
   },
   {
    "id": "L03",
    "index": 3,
-   "region": "periventricular",
-   "type": "vanished",
-   "type_code": 4,
-   "planned_type": "vanished",
-   "contrast_change": false,
-   "t0_volume_mm3": 347.6,
-   "t1_volume_mm3": 0.0,
-   "delta_pct": -100.0,
-   "centroid_vox": [
-    62.4,
-    62.0,
-    74.1
-   ],
-   "centroid_mm": [
-    15.6,
-    -20.9,
-    33.1
-   ],
-   "mean_flair_t0": 157.95145631067962,
-   "mean_flair_t1": null,
-   "ai": {
-    "confidence": 0.705,
-    "pred_type": "vanished",
-    "pred_type_code": 4,
-    "detected": true
-   }
-  },
-  {
-   "id": "L04",
-   "index": 4,
-   "region": "periventricular",
-   "type": "vanished",
-   "type_code": 4,
-   "planned_type": "vanished",
-   "contrast_change": false,
-   "t0_volume_mm3": 651.4,
-   "t1_volume_mm3": 0.0,
-   "delta_pct": -100.0,
-   "centroid_vox": [
-    51.1,
-    88.3,
-    63.9
-   ],
-   "centroid_mm": [
-    -1.4,
-    18.4,
-    17.9
-   ],
-   "mean_flair_t0": 144.24352331606218,
-   "mean_flair_t1": null,
-   "ai": {
-    "confidence": 0.842,
-    "pred_type": "vanished",
-    "pred_type_code": 4,
-    "detected": true
-   }
-  },
-  {
-   "id": "L05",
-   "index": 5,
-   "region": "periventricular",
+   "region": "",
    "type": "new",
    "type_code": 1,
-   "planned_type": "new",
-   "contrast_change": false,
    "t0_volume_mm3": 0.0,
-   "t1_volume_mm3": 118.1,
+   "t1_volume_mm3": 350.0,
    "delta_pct": null,
    "centroid_vox": [
-    54.0,
-    93.8,
-    50.8
+    66.0,
+    77.0,
+    105.4
    ],
    "centroid_mm": [
-    3.0,
-    26.7,
-    -1.8
+    -25.0,
+    -49.0,
+    33.4
    ],
    "mean_flair_t0": null,
-   "mean_flair_t1": 111.68571428571428,
+   "mean_flair_t1": 163.83428571428573,
    "ai": {
-    "confidence": 0.902,
+    "confidence": 0.95,
     "pred_type": "new",
     "pred_type_code": 1,
     "detected": true
    }
   },
   {
-   "id": "L06",
-   "index": 6,
-   "region": "periventricular",
-   "type": "enlarged",
-   "type_code": 2,
-   "planned_type": "enlarged",
-   "contrast_change": false,
-   "t0_volume_mm3": 509.6,
-   "t1_volume_mm3": 1576.1,
-   "delta_pct": 209.3,
+   "id": "L04",
+   "index": 4,
+   "region": "",
+   "type": "new",
+   "type_code": 1,
+   "t0_volume_mm3": 0.0,
+   "t1_volume_mm3": 288.0,
+   "delta_pct": null,
    "centroid_vox": [
-    41.7,
-    50.2,
-    68.1
+    49.1,
+    110.3,
+    62.5
    ],
    "centroid_mm": [
-    -15.4,
-    -38.7,
-    24.1
+    -41.9,
+    -15.7,
+    -9.5
    ],
-   "mean_flair_t0": 141.2185430463576,
-   "mean_flair_t1": 139.89293361884367,
+   "mean_flair_t0": null,
+   "mean_flair_t1": 170.90972222222223,
    "ai": {
-    "confidence": 0.956,
-    "pred_type": "enlarged",
-    "pred_type_code": 2,
+    "confidence": 0.95,
+    "pred_type": "new",
+    "pred_type_code": 1,
+    "detected": true
+   }
+  },
+  {
+   "id": "L05",
+   "index": 5,
+   "region": "",
+   "type": "stable",
+   "type_code": 5,
+   "t0_volume_mm3": 253.0,
+   "t1_volume_mm3": 253.0,
+   "delta_pct": 0.0,
+   "centroid_vox": [
+    124.4,
+    115.1,
+    115.8
+   ],
+   "centroid_mm": [
+    33.4,
+    -10.9,
+    43.8
+   ],
+   "mean_flair_t0": 125.21739130434783,
+   "mean_flair_t1": 125.21739130434783,
+   "ai": {
+    "confidence": 0.95,
+    "pred_type": "stable",
+    "pred_type_code": 5,
+    "detected": true
+   }
+  },
+  {
+   "id": "L06",
+   "index": 6,
+   "region": "",
+   "type": "stable",
+   "type_code": 5,
+   "t0_volume_mm3": 208.0,
+   "t1_volume_mm3": 208.0,
+   "delta_pct": 0.0,
+   "centroid_vox": [
+    154.1,
+    113.6,
+    101.2
+   ],
+   "centroid_mm": [
+    63.1,
+    -12.4,
+    29.2
+   ],
+   "mean_flair_t0": 134.85096153846155,
+   "mean_flair_t1": 134.85096153846155,
+   "ai": {
+    "confidence": 0.95,
+    "pred_type": "stable",
+    "pred_type_code": 5,
     "detected": true
    }
   },
   {
    "id": "L07",
    "index": 7,
-   "region": "periventricular",
+   "region": "",
    "type": "stable",
    "type_code": 5,
-   "planned_type": "stable",
-   "contrast_change": false,
-   "t0_volume_mm3": 162.0,
-   "t1_volume_mm3": 162.0,
+   "t0_volume_mm3": 169.0,
+   "t1_volume_mm3": 169.0,
    "delta_pct": 0.0,
    "centroid_vox": [
-    62.5,
-    60.8,
-    43.2
+    145.7,
+    124.3,
+    45.6
    ],
    "centroid_mm": [
-    15.8,
-    -22.8,
-    -13.2
+    54.7,
+    -1.7,
+    -26.4
    ],
-   "mean_flair_t0": 142.20833333333334,
-   "mean_flair_t1": 137.54166666666666,
+   "mean_flair_t0": 148.23668639053255,
+   "mean_flair_t1": 148.23668639053255,
    "ai": {
-    "confidence": 0.912,
+    "confidence": 0.95,
     "pred_type": "stable",
     "pred_type_code": 5,
     "detected": true
@@ -285,28 +257,26 @@
   {
    "id": "L08",
    "index": 8,
-   "region": "periventricular",
+   "region": "",
    "type": "stable",
    "type_code": 5,
-   "planned_type": "stable",
-   "contrast_change": false,
-   "t0_volume_mm3": 175.5,
-   "t1_volume_mm3": 148.5,
-   "delta_pct": -15.4,
+   "t0_volume_mm3": 52.0,
+   "t1_volume_mm3": 52.0,
+   "delta_pct": 0.0,
    "centroid_vox": [
-    50.5,
-    49.0,
-    58.4
+    72.1,
+    119.4,
+    89.5
    ],
    "centroid_mm": [
-    -2.2,
-    -40.5,
-    9.6
+    -18.9,
+    -6.6,
+    17.5
    ],
-   "mean_flair_t0": 124.11538461538461,
-   "mean_flair_t1": 114.22727272727273,
+   "mean_flair_t0": 136.1153846153846,
+   "mean_flair_t1": 136.1153846153846,
    "ai": {
-    "confidence": 0.439,
+    "confidence": 0.95,
     "pred_type": "stable",
     "pred_type_code": 5,
     "detected": true
@@ -315,28 +285,26 @@
   {
    "id": "L09",
    "index": 9,
-   "region": "periventricular",
+   "region": "",
    "type": "stable",
    "type_code": 5,
-   "planned_type": "stable",
-   "contrast_change": false,
-   "t0_volume_mm3": 199.1,
-   "t1_volume_mm3": 216.0,
-   "delta_pct": 8.5,
+   "t0_volume_mm3": 46.0,
+   "t1_volume_mm3": 46.0,
+   "delta_pct": 0.0,
    "centroid_vox": [
-    57.8,
-    56.2,
-    66.6
+    53.1,
+    145.7,
+    116.2
    ],
    "centroid_mm": [
-    8.6,
-    -29.8,
-    21.9
+    -37.9,
+    19.7,
+    44.2
    ],
-   "mean_flair_t0": 139.8135593220339,
-   "mean_flair_t1": 132.3125,
+   "mean_flair_t0": 130.47826086956522,
+   "mean_flair_t1": 130.47826086956522,
    "ai": {
-    "confidence": 1.0,
+    "confidence": 0.95,
     "pred_type": "stable",
     "pred_type_code": 5,
     "detected": true
@@ -345,380 +313,61 @@
   {
    "id": "L10",
    "index": 10,
-   "region": "juxtacortical",
-   "type": "new",
-   "type_code": 1,
-   "planned_type": "new",
-   "contrast_change": false,
-   "t0_volume_mm3": 0.0,
-   "t1_volume_mm3": 280.1,
-   "delta_pct": null,
+   "region": "",
+   "type": "stable",
+   "type_code": 5,
+   "t0_volume_mm3": 34.0,
+   "t1_volume_mm3": 34.0,
+   "delta_pct": 0.0,
    "centroid_vox": [
-    26.6,
-    40.1,
-    78.3
+    107.8,
+    112.6,
+    111.4
    ],
    "centroid_mm": [
-    -38.1,
-    -53.9,
-    39.5
+    16.8,
+    -13.4,
+    39.4
    ],
-   "mean_flair_t0": null,
-   "mean_flair_t1": 141.73493975903614,
+   "mean_flair_t0": 140.7941176470588,
+   "mean_flair_t1": 140.7941176470588,
    "ai": {
-    "confidence": 0.86,
-    "pred_type": "new",
-    "pred_type_code": 1,
+    "confidence": 0.95,
+    "pred_type": "stable",
+    "pred_type_code": 5,
     "detected": true
    }
   },
   {
    "id": "L11",
    "index": 11,
-   "region": "juxtacortical",
-   "type": "shrunk",
-   "type_code": 3,
-   "planned_type": "shrunk",
-   "contrast_change": false,
-   "t0_volume_mm3": 212.6,
-   "t1_volume_mm3": 37.1,
-   "delta_pct": -82.5,
-   "centroid_vox": [
-    77.2,
-    30.1,
-    28.7
-   ],
-   "centroid_mm": [
-    37.8,
-    -68.8,
-    -34.9
-   ],
-   "mean_flair_t0": 133.06349206349208,
-   "mean_flair_t1": 111.36363636363636,
-   "ai": {
-    "confidence": 0.794,
-    "pred_type": "shrunk",
-    "pred_type_code": 3,
-    "detected": true
-   }
-  },
-  {
-   "id": "L12",
-   "index": 12,
-   "region": "juxtacortical",
-   "type": "new",
-   "type_code": 1,
-   "planned_type": "new",
-   "contrast_change": false,
-   "t0_volume_mm3": 0.0,
-   "t1_volume_mm3": 175.5,
-   "delta_pct": null,
-   "centroid_vox": [
-    32.2,
-    63.8,
-    96.9
-   ],
-   "centroid_mm": [
-    -29.7,
-    -18.3,
-    67.4
-   ],
-   "mean_flair_t0": null,
-   "mean_flair_t1": 132.25,
-   "ai": {
-    "confidence": 0.832,
-    "pred_type": "new",
-    "pred_type_code": 1,
-    "detected": true
-   }
-  },
-  {
-   "id": "L13",
-   "index": 13,
-   "region": "juxtacortical",
-   "type": "enlarged",
-   "type_code": 2,
-   "planned_type": "enlarged",
-   "contrast_change": false,
-   "t0_volume_mm3": 324.0,
-   "t1_volume_mm3": 1002.4,
-   "delta_pct": 209.4,
-   "centroid_vox": [
-    85.9,
-    93.9,
-    62.2
-   ],
-   "centroid_mm": [
-    50.8,
-    26.8,
-    15.2
-   ],
-   "mean_flair_t0": 129.64583333333334,
-   "mean_flair_t1": 148.993265993266,
-   "ai": {
-    "confidence": 0.863,
-    "pred_type": "enlarged",
-    "pred_type_code": 2,
-    "detected": true
-   }
-  },
-  {
-   "id": "L14",
-   "index": 14,
-   "region": "juxtacortical",
-   "type": "enlarged",
-   "type_code": 2,
-   "planned_type": "enlarged",
-   "contrast_change": false,
-   "t0_volume_mm3": 148.5,
-   "t1_volume_mm3": 614.2,
-   "delta_pct": 313.6,
-   "centroid_vox": [
-    19.1,
-    72.0,
-    79.0
-   ],
-   "centroid_mm": [
-    -49.4,
-    -6.0,
-    40.5
-   ],
-   "mean_flair_t0": 143.27272727272728,
-   "mean_flair_t1": 144.43406593406593,
-   "ai": {
-    "confidence": 0.599,
-    "pred_type": "stable",
-    "pred_type_code": 5,
-    "detected": true
-   }
-  },
-  {
-   "id": "L15",
-   "index": 15,
-   "region": "juxtacortical",
+   "region": "",
    "type": "stable",
    "type_code": 5,
-   "planned_type": "stable",
-   "contrast_change": false,
-   "t0_volume_mm3": 108.0,
-   "t1_volume_mm3": 91.1,
-   "delta_pct": -15.6,
-   "centroid_vox": [
-    81.6,
-    26.8,
-    44.0
-   ],
-   "centroid_mm": [
-    44.3,
-    -73.8,
-    -12.0
-   ],
-   "mean_flair_t0": 131.28125,
-   "mean_flair_t1": 124.22222222222223,
-   "ai": {
-    "confidence": 0.825,
-    "pred_type": "stable",
-    "pred_type_code": 5,
-    "detected": true
-   }
-  },
-  {
-   "id": "L16",
-   "index": 16,
-   "region": "juxtacortical",
-   "type": "stable",
-   "type_code": 5,
-   "planned_type": "contrast",
-   "contrast_change": true,
-   "t0_volume_mm3": 266.6,
-   "t1_volume_mm3": 266.6,
+   "t0_volume_mm3": 2.0,
+   "t1_volume_mm3": 2.0,
    "delta_pct": 0.0,
    "centroid_vox": [
-    17.5,
-    64.3,
-    30.6
+    60.0,
+    75.5,
+    98.0
    ],
    "centroid_mm": [
-    -51.7,
-    -17.6,
-    -32.1
+    -31.0,
+    -50.5,
+    26.0
    ],
-   "mean_flair_t0": 155.22784810126583,
-   "mean_flair_t1": 99.70886075949367,
+   "mean_flair_t0": 160.0,
+   "mean_flair_t1": 160.0,
    "ai": {
-    "confidence": 0.809,
+    "confidence": 0.95,
     "pred_type": "stable",
     "pred_type_code": 5,
     "detected": true
    }
-  },
-  {
-   "id": "L17",
-   "index": 17,
-   "region": "deep_white_matter",
-   "type": "shrunk",
-   "type_code": 3,
-   "planned_type": "shrunk",
-   "contrast_change": false,
-   "t0_volume_mm3": 60.8,
-   "t1_volume_mm3": 3.4,
-   "delta_pct": -94.4,
-   "centroid_vox": [
-    73.8,
-    43.1,
-    70.9
-   ],
-   "centroid_mm": [
-    32.8,
-    -49.3,
-    28.3
-   ],
-   "mean_flair_t0": 122.11111111111111,
-   "mean_flair_t1": 90.0,
-   "ai": {
-    "confidence": 0.679,
-    "pred_type": "shrunk",
-    "pred_type_code": 3,
-    "detected": true
-   }
-  },
-  {
-   "id": "L18",
-   "index": 18,
-   "region": "deep_white_matter",
-   "type": "stable",
-   "type_code": 5,
-   "planned_type": "stable",
-   "contrast_change": false,
-   "t0_volume_mm3": 226.1,
-   "t1_volume_mm3": 253.1,
-   "delta_pct": 11.9,
-   "centroid_vox": [
-    39.8,
-    68.8,
-    51.1
-   ],
-   "centroid_mm": [
-    -18.3,
-    -10.8,
-    -1.3
-   ],
-   "mean_flair_t0": 132.0,
-   "mean_flair_t1": 119.78666666666666,
-   "ai": {
-    "confidence": 0.926,
-    "pred_type": "stable",
-    "pred_type_code": 5,
-    "detected": true
-   }
-  },
-  {
-   "id": "L19",
-   "index": 19,
-   "region": "deep_white_matter",
-   "type": "new",
-   "type_code": 1,
-   "planned_type": "new",
-   "contrast_change": false,
-   "t0_volume_mm3": 0.0,
-   "t1_volume_mm3": 135.0,
-   "delta_pct": null,
-   "centroid_vox": [
-    73.2,
-    68.7,
-    68.8
-   ],
-   "centroid_mm": [
-    31.7,
-    -11.0,
-    25.2
-   ],
-   "mean_flair_t0": null,
-   "mean_flair_t1": 129.125,
-   "ai": {
-    "confidence": 1.0,
-    "pred_type": "new",
-    "pred_type_code": 1,
-    "detected": true
-   }
-  },
-  {
-   "id": "L20",
-   "index": 20,
-   "region": "deep_white_matter",
-   "type": "shrunk",
-   "type_code": 3,
-   "planned_type": "shrunk",
-   "contrast_change": false,
-   "t0_volume_mm3": 283.5,
-   "t1_volume_mm3": 70.9,
-   "delta_pct": -75.0,
-   "centroid_vox": [
-    45.4,
-    55.2,
-    25.0
-   ],
-   "centroid_mm": [
-    -9.9,
-    -31.2,
-    -40.5
-   ],
-   "mean_flair_t0": 131.58333333333334,
-   "mean_flair_t1": 105.52380952380952,
-   "ai": {
-    "confidence": 0.0,
-    "pred_type": null,
-    "pred_type_code": 0,
-    "detected": false
-   }
   }
  ],
- "ai_false_positives": [
-  {
-   "id": "FP1",
-   "index": 21,
-   "volume_mm3": 97.9,
-   "centroid_vox": [
-    38.4,
-    91.8,
-    54.1
-   ],
-   "centroid_mm": [
-    -20.4,
-    23.6,
-    3.1
-   ],
-   "ai": {
-    "confidence": 0.737,
-    "pred_type": "new",
-    "pred_type_code": 1,
-    "detected": true
-   }
-  },
-  {
-   "id": "FP2",
-   "index": 22,
-   "volume_mm3": 138.4,
-   "centroid_vox": [
-    76.1,
-    36.2,
-    49.6
-   ],
-   "centroid_mm": [
-    36.2,
-    -59.7,
-    -3.7
-   ],
-   "ai": {
-    "confidence": 0.36,
-    "pred_type": "enlarged",
-    "pred_type_code": 2,
-    "detected": true
-   }
-  }
- ],
- "ai_missed_ids": [
-  "L20"
- ],
- "ai_note": "Simulated model output: GT + perturbation, 1 missed lesion, 2 false positives, 1 type error"
+ "ai_false_positives": [],
+ "ai_missed_ids": [],
+ "ai_note": "Reference counterfactual change labels"
 }
