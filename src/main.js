@@ -25,17 +25,19 @@ const MARK = 7, HI = 8
 const rgb = (c) => `rgb(${c[0]},${c[1]},${c[2]})`
 const hex = (c) => '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('')
 
-function labelLUT() {
-  // niivue ColorMap form (R,G,B,A,I arrays); index 0 is fully transparent background
+function labelColorMap() {
+  // Raw niivue ColorMap (R,G,B,A,I arrays) expected by NVImage.setColormapLabel() and cmapper.makeLabelLut();
+  // index 0 is fully transparent background.
   const cols = { 0: [0, 0, 0], 6: [0, 0, 0], [MARK]: [255, 77, 240], [HI]: [255, 230, 109] }
   for (const [c, t] of Object.entries(TYPE)) cols[+c] = t.color
   const I = [0, 1, 2, 3, 4, 5, 7, 8]
-  return cmapper.makeLabelLut({
+  return {
     R: I.map((i) => cols[i][0]), G: I.map((i) => cols[i][1]), B: I.map((i) => cols[i][2]),
     A: I.map((i) => (i === 0 ? 0 : 255)), I,
     labels: ['bg', 'new', 'enlarged', 'shrunk', 'vanished', 'stable', 'marker', 'highlight']
-  })
+  }
 }
+function labelLUT() { return cmapper.makeLabelLut(labelColorMap()) }
 
 // ---------------------------------------------------------------- state
 let lesions = M.lesions
@@ -108,9 +110,9 @@ async function applyLocalCase({ img0, img1, wl, diffArr, dataset, hasExpert, has
   while (nvB.volumes.length) nvB.removeVolumeByIndex(0)
 
   const labA = NVImage.zerosLike(img0, 'uint8')
-  labA.setColormapLabel(labelLUT()); labA.opacity = state.labOp
+  labA.setColormapLabel(labelColorMap()); labA.opacity = state.labOp
   const labB = NVImage.zerosLike(img0, 'uint8')
-  labB.setColormapLabel(labelLUT()); labB.opacity = state.labOp
+  labB.setColormapLabel(labelColorMap()); labB.opacity = state.labOp
   const diffVol = NVImage.zerosLike(img0, 'float32')
   diffVol.img.set(diffArr)
   diffVol.colormap = 'warm'; diffVol.colormapNegative = 'winter'
@@ -183,7 +185,7 @@ function rebuildLabels() {
   const { gt, lid, prob, pid } = arrs
   if (state.source === 'gt') for (let i = 0; i < N; i++) out[i] = gt[i]
   else if (state.source === 'ai') for (let i = 0; i < N; i++) { const p = pid[i]; if (p && prob[i] >= thr && prob[i] > 0) out[i] = aiTypeByIndex[p] }
-  if (selRow) {
+  if (selRow && state.source !== 'none') {
     const sel = selRow.index
     if (selRow.kind === 'gt') { for (let i = 0; i < N; i++) if (lid[i] === sel) out[i] = HI }
     else for (let i = 0; i < N; i++) if (pid[i] === sel && prob[i] >= thr) out[i] = HI
@@ -754,7 +756,8 @@ function drawOv() {
   if (!nvB || !nvB.volumes.length) return
   const panes = state.mode === 'side' ? [[nvA, '#cvA']] .concat([[nvB, '#cvB']]) : [[nvB, '#cvB']]
   const targets = state.missed.map((m) => ({ text: m.id, mm: m.centroid_mm, col: '#ff4df0' }))
-  const sel = rowsAll.find((r) => r.id === state.selected); if (sel) targets.push({ text: sel.id, mm: sel.centroid_mm, col: '#ffe66d', sel: true })
+  const sel = state.source !== 'none' ? rowsAll.find((r) => r.id === state.selected) : null
+  if (sel) targets.push({ text: sel.id, mm: sel.centroid_mm, col: '#ffe66d', sel: true })
   ctx.font = '600 12px -apple-system, "Segoe UI", sans-serif'; ctx.textBaseline = 'middle'
   for (const [nv, id] of panes) {
     const c = $(id), r = c.getBoundingClientRect(); if (r.width < 10 || !c.width) continue
