@@ -53,4 +53,4 @@ subjects or patients resulting from the use or misuse of this software package.
 
 ## 4. 回退方案
 
-若模板下载失败，`make_synthetic_pair.py` 自动退回**纯程序生成的椭球脑 phantom**，并在 `lesions.json` 的 `background` 字段与查看器数据中标明 `PROCEDURAL PHANTOM`（也可用 `--phantom` 强制）。本次交付使用的是 MNI ICBM152 2009c 模板（下载成功）。
+若离线脚本 `make_synthetic_pair.py` 下载模板失败，会自动退回**纯程序生成的椭球脑 phantom**，并在 `lesions.json` 的 `background` 字段中标明 `PROCEDURAL PHANTOM`。当前线上与离线交付默认使用第 1 节所述的公开 CC BY 4.0 `MSLesSeg` 1 mm 3D FLAIR 与 `DoseMatte` 局部编辑数据。

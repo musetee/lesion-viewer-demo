@@ -62,7 +62,7 @@ subjects or patients resulting from the use or misuse of this software package.<
 <li><code>esbuild</code>（MIT，仅构建期）；Python：numpy / scipy / nibabel / scikit-image / templateflow / playwright / pillow（各自开源许可）。</li>
 </ul>
 <h2>4. 回退方案</h2>
-<p>若模板下载失败，<code>make_synthetic_pair.py</code> 自动退回<b>纯程序生成的椭球脑 phantom</b>，并在 <code>lesions.json</code> 的 <code>background</code> 字段与查看器数据中标明 <code>PROCEDURAL PHANTOM</code>（也可用 <code>--phantom</code> 强制）。本次交付使用的是 MNI ICBM152 2009c 模板（下载成功）。</p>
+<p>若模板下载失败，<code>make_synthetic_pair.py</code> 自动退回<b>纯程序生成的椭球脑 phantom</b>，并在 <code>lesions.json</code> 的 <code>background</code> 字段与查看器数据中标明 <code>PROCEDURAL PHANTOM</code>（也可用 <code>--phantom</code> 强制）。当前在线与离线版默认内置 <code>MSLesSeg</code>（CC BY 4.0）3D FLAIR + <code>DoseMatte-VAEOnly</code> 局域编辑演示数据（见第 1 节）。</p>
 <p><a href="index.html">&larr; Back to viewer / 返回查看器</a></p>
 </main>
 </body>
