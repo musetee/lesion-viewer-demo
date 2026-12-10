@@ -14,9 +14,32 @@ export function voxVolOfHdr(hdr) {
   return dx * dy * dz
 }
 
-export function validateSameGrid(hdrA, hdrB) {
-  const a = shapeOfHdr(hdrA), b = shapeOfHdr(hdrB)
+function sameShape(a, b) {
   return a[0] === b[0] && a[1] === b[1] && a[2] === b[2]
+}
+
+export function validateSameGrid(hdrA, hdrB) {
+  const dims = shapeOfHdr(hdrA)
+  if (!sameShape(dims, shapeOfHdr(hdrB))) return false
+
+  // Niivue resolves hdr.affine when loading each file; compare the transforms the viewer actually uses.
+  const a = hdrA.affine, b = hdrB.affine
+  const unitsA = (hdrA.xyzt_units & 7) || 2, unitsB = (hdrB.xyzt_units & 7) || 2
+  if (unitsA !== unitsB) return false
+  const mmPerUnit = unitsA === 1 ? 1000 : unitsA === 3 ? 0.001 : 1
+
+  // Allow 0.001 mm of rounding at the grid corners without allowing small coefficient errors to accumulate.
+  const delta = [0, 1, 2].map((row) => [0, 1, 2, 3].map((col) => a?.[row]?.[col] - b?.[row]?.[col]))
+  const [x, y, z] = dims.map((size) => Math.max(1, size - 1))
+  for (const i of [0, x]) {
+    for (const j of [0, y]) {
+      for (const k of [0, z]) {
+        const dist = Math.hypot(...delta.map(([dx, dy, dz, offset]) => dx * i + dy * j + dz * k + offset))
+        if (!(dist * mmPerUnit <= 1e-3)) return false
+      }
+    }
+  }
+  return true
 }
 
 export function robustWindowLevel(img) {
@@ -235,6 +258,17 @@ export function wireLocalLoader({ $, t, NVImage, onLoadLocal, onResetDemo }) {
   const isOpen = () => dlg.hasAttribute('open')
   const setErr = (msg) => { const el = $('#locErr'); el.textContent = msg || ''; el.hidden = !msg }
 
+  function rejectsGrid(reference, candidate, file, isMask) {
+    if (validateSameGrid(reference, candidate)) return false
+    const a = shapeOfHdr(reference), b = shapeOfHdr(candidate)
+    if (sameShape(a, b)) {
+      setErr(t(isMask ? 'local.err.mask_affine' : 'local.err.affine', { file: file.name }))
+    } else {
+      setErr(t(isMask ? 'local.err.mask_grid' : 'local.err.grid', { a: a.join('×'), b: b.join('×') }))
+    }
+    return true
+  }
+
   function open() {
     setErr('')
     if (hasShowModal) dlg.showModal()
@@ -268,24 +302,15 @@ export function wireLocalLoader({ $, t, NVImage, onLoadLocal, onResetDemo }) {
     try {
       const img0 = await NVImage.loadFromFile({ file: f0 })
       const img1 = await NVImage.loadFromFile({ file: f1 })
-      if (!validateSameGrid(img0.hdr, img1.hdr)) {
-        setErr(t('local.err.grid', { a: shapeOfHdr(img0.hdr).join('×'), b: shapeOfHdr(img1.hdr).join('×') }))
-        return
-      }
+      if (rejectsGrid(img0.hdr, img1.hdr, f1, false)) return
       let imgExp = null, imgAi = null
       if (fExp) {
         imgExp = await NVImage.loadFromFile({ file: fExp })
-        if (!validateSameGrid(img0.hdr, imgExp.hdr)) {
-          setErr(t('local.err.mask_grid', { a: shapeOfHdr(img0.hdr).join('×'), b: shapeOfHdr(imgExp.hdr).join('×') }))
-          return
-        }
+        if (rejectsGrid(img0.hdr, imgExp.hdr, fExp, true)) return
       }
       if (fAi) {
         imgAi = await NVImage.loadFromFile({ file: fAi })
-        if (!validateSameGrid(img0.hdr, imgAi.hdr)) {
-          setErr(t('local.err.mask_grid', { a: shapeOfHdr(img0.hdr).join('×'), b: shapeOfHdr(imgAi.hdr).join('×') }))
-          return
-        }
+        if (rejectsGrid(img0.hdr, imgAi.hdr, fAi, true)) return
       }
       const caseId = ($('#locCaseId').value || '').trim() || f0.name.replace(/\.nii(\.gz)?$/i, '')
       const wl = robustWindowLevel(img0.img)

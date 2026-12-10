@@ -176,6 +176,8 @@ const en = {
   'local.err.need_pair': 'Please select both Baseline t0 and Follow-up t1 NIfTI files.',
   'local.err.grid': 'Grid mismatch: t0 is {a}, t1 is {b}. Please co-register t1 to t0 first.',
   'local.err.mask_grid': 'Mask grid mismatch: image is {a}, mask is {b}.',
+  'local.err.affine': 'Grid mismatch: the voxel-to-world transform (affine) of t1 does not match t0. Please co-register t1 to t0 first.',
+  'local.err.mask_affine': 'Mask grid mismatch: the voxel-to-world transform (affine) of “{file}” does not match t0. Please resample the mask onto the t0 grid.',
   'local.err.read': 'Could not read NIfTI file: {msg}'
 }
 
@@ -348,6 +350,8 @@ const de = {
   'local.err.need_pair': 'Bitte sowohl Ausgangsscan t0 als auch Verlaufsscan t1 auswählen.',
   'local.err.grid': 'Gitter stimmt nicht überein: t0 ist {a}, t1 ist {b}. Bitte t1 zuerst auf t0 koregistrieren.',
   'local.err.mask_grid': 'Maskengitter stimmt nicht überein: Bild ist {a}, Maske ist {b}.',
+  'local.err.affine': 'Gitter stimmt nicht überein: Die affine Transformation von Voxel- zu Weltkoordinaten von t1 entspricht nicht der von t0. Bitte t1 zuerst auf t0 koregistrieren.',
+  'local.err.mask_affine': 'Maskengitter stimmt nicht überein: Die affine Transformation von Voxel- zu Weltkoordinaten von „{file}“ entspricht nicht der von t0. Bitte die Maske auf das t0-Gitter umrechnen.',
   'local.err.read': 'NIfTI-Datei konnte nicht gelesen werden: {msg}'
 }
 
@@ -520,6 +524,8 @@ const zh = {
   'local.err.need_pair': '请同时选择基线 t0 和随访 t1 的 NIfTI 文件。',
   'local.err.grid': '体素网格不一致：t0 为 {a}，t1 为 {b}。请先将 t1 配准到 t0 空间。',
   'local.err.mask_grid': '掩膜网格与影像不一致：影像为 {a}，掩膜为 {b}。',
+  'local.err.affine': '体素网格不一致：t1 从体素坐标到世界坐标的仿射变换与 t0 不同。请先将 t1 配准到 t0 空间。',
+  'local.err.mask_affine': '掩膜网格不一致：“{file}”从体素坐标到世界坐标的仿射变换与 t0 不同。请将掩膜重新采样到 t0 的体素网格。',
   'local.err.read': '读取 NIfTI 文件失败：{msg}'
 }
 
