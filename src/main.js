@@ -834,7 +834,9 @@ function pickRepresentative() { // large, clearly enlarged lesion that the AI go
 
 async function main() {
   $('#caseId').textContent = M.case_id; $('#caseId2').textContent = M.case_id
-  $('#readerId').value = state.readerId = history.state?.readerId || ''
+  const { readerId, ...entryState } = history.state || {}
+  $('#readerId').value = state.readerId = readerId || ''
+  if (readerId !== undefined) history.replaceState(entryState, '')
   wire(); wireLang(); applyI18n()
   wireLocalLoader({ $, t, NVImage, onLoadLocal: applyLocalCase, onResetDemo: () => {
     history.replaceState({ ...history.state, readerId: $('#readerId').value }, '')

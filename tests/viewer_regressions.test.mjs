@@ -189,3 +189,34 @@ test('loading a local case clears the previous case feedback and starts a fresh 
   assert.equal($('#timer').textContent, '00:00')
   assert.equal($('#timerTop').textContent, '00:00')
 })
+
+test('returning to the demo restores the reader ID for one reload only', async () => {
+  const start = mainSrc.indexOf('async function main()')
+  const end = mainSrc.indexOf('// ---------------------------------------------------------------- i18n application', start)
+  const reader = { value: '' }
+  const history = {
+    state: { unrelated: true },
+    replaceState(value) { this.state = value }
+  }
+  const noop = () => {}
+  const ctx = {
+    M: { case_id: 'demo' }, state: {}, history, location: { reload: noop },
+    $: (selector) => selector === '#readerId' ? reader : {},
+    wire: noop, wireLang: noop, applyI18n: noop, applyLocalCase: noop, NVImage: {}, t: noop,
+    wireLocalLoader: ({ onResetDemo }) => { ctx.resetDemo = onResetDemo },
+    initViewers: async () => { throw new Error('skip viewer rendering') }
+  }
+  vm.runInNewContext(`${mainSrc.slice(start, end)}\nthis.startDemo = main`, ctx)
+  const openDemo = () => assert.rejects(ctx.startDemo(), /skip viewer rendering/)
+
+  await openDemo()
+  reader.value = 'test-reader'
+  ctx.resetDemo()
+  await openDemo()
+  assert.equal(reader.value, 'test-reader')
+  assert.equal(ctx.state.readerId, 'test-reader')
+  assert.equal(history.state.unrelated, true)
+  reader.value = ''
+  await openDemo()
+  assert.equal(reader.value, '', 'a subsequent refresh must not resurrect the previous reader ID')
+})
