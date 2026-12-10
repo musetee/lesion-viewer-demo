@@ -109,3 +109,83 @@ test('Mask Off (state.source === "none") hides both masks and selected lesion hi
   assert.equal(imgA[21], 8)
   assert.equal(imgB[21], 8)
 })
+
+test('loading a local case clears the previous case feedback and starts a fresh reading timer', async () => {
+  const state = {
+    mode: 'side', selected: 'L01', corr: 'L01', filter: 'all',
+    verdicts: { L01: { verdict: 'disagree', reader_type: 'shrunk', comment: 'Previous lesion note' } },
+    missed: [{ id: 'M3' }], missedSeq: 3, armed: true, imported: true,
+    elapsedBase: 120, sessionStart: new Date(0), readerId: 'test-reader'
+  }
+  const fields = new Map()
+  const $ = (selector) => {
+    if (!fields.has(selector)) {
+      const classes = new Set()
+      fields.set(selector, {
+        value: '', style: {},
+        classList: {
+          add: (key) => classes.add(key),
+          contains: (key) => classes.has(key),
+          toggle: (key, on) => on ? classes.add(key) : classes.delete(key)
+        }
+      })
+    }
+    return fields.get(selector)
+  }
+  $('#overall').value = 'Previous case comment'
+  $('#readerId').value = state.readerId
+  $('#rType').value = 'shrunk'
+  $('#lesComment').value = 'Previous lesion note'
+  $('#vDis').classList.add('on')
+  $('#armMiss').classList.add('on')
+  $('#cvA').style.cursor = 'copy'
+  const img = { hdr: { dims: [3, 2, 2, 2] } }
+  const makeNv = () => ({
+    volumes: [],
+    addVolume(vol) { this.volumes.push(vol) }
+  })
+  const noop = () => {}
+  const localCase = mainSrc.slice(mainSrc.indexOf('async function applyLocalCase('), mainSrc.indexOf('function sphere('))
+  const feedback = mainSrc.slice(mainSrc.indexOf('// ---------------------------------------------------------------- feedback'), mainSrc.indexOf('// ---------------------------------------------------------------- 3D'))
+  const ctx = {
+    state, $, $$: () => [], t: (key) => key,
+    APP_VERSION: 'test', FEEDBACK_SCHEMA: 'lesion-change-feedback/1.0',
+    localMode: false, M: {}, lesions: [], fps: [], rowsAll: [], arrs: {}, dims: [], N: 0,
+    wlDefault: [], wlFlairPreset: [], tStart: 0, performance: { now: () => 5000 },
+    document: { activeElement: $('#lesComment') }, window: {},
+    nvA: makeNv(), nvB: makeNv(), NVImage: { zerosLike: () => ({ setColormapLabel: noop, img: new Float32Array(8) }) },
+    labelColorMap: noop, refreshAiTypeMap: noop, setWL: noop, applyLabOp: noop,
+    rebuildLabels: noop, renderTable: noop, applyFocus: noop, toast: noop
+  }
+  vm.runInNewContext(`${localCase}\n${feedback}\nthis.__exported = { applyLocalCase, buildFeedback }`, ctx)
+  const { applyLocalCase, buildFeedback } = ctx.__exported
+  const previous = buildFeedback()
+  await applyLocalCase({
+    img0: img, img1: img, wl: {}, diffArr: new Float32Array(8),
+    dataset: { manifest: { case_id: 'local-test', lesions: [], ai_false_positives: [] } },
+    hasExpert: false, hasAi: false
+  })
+  const current = buildFeedback()
+
+  assert.equal(current.case_id, 'local-test')
+  assert.equal(current.overall_comment, '', 'export must not include the previous case comment')
+  assert.equal($('#overall').value, '')
+  assert.equal($('#rType').value, '')
+  assert.equal($('#lesComment').value, '')
+  assert.equal($('#vDis').classList.contains('on'), false)
+  assert.equal(Object.keys(state.verdicts).length, 0)
+  assert.equal(state.corr, null)
+  assert.equal(current.missed_lesions.length, 0)
+  assert.equal(state.missedSeq, 0)
+  assert.equal(state.armed, false)
+  assert.equal($('#armMiss').classList.contains('on'), false)
+  assert.equal($('#cvA').style.cursor, '')
+  assert.equal(state.imported, false)
+  assert.equal($('#fbBadge').textContent, 0)
+  assert.equal(current.reader.id, previous.reader.id)
+  assert.equal($('#readerId').value, 'test-reader')
+  assert.notEqual(current.reader.session_started_at, previous.reader.session_started_at)
+  assert.equal(current.reader.reading_time_s, 0)
+  assert.equal($('#timer').textContent, '00:00')
+  assert.equal($('#timerTop').textContent, '00:00')
+})
