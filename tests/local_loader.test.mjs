@@ -6,8 +6,10 @@ import {
   robustWindowLevel,
   computeNormalizedDiff,
   extractConnectedComponents,
-  buildLocalDataset
+  buildLocalDataset,
+  wireLocalLoader
 } from '../src/local_loader.js'
+import { DICTS, setLang, t } from '../src/i18n.js'
 
 function mockHdr(nx, ny, nz, vox = 1.0) {
   return {
@@ -26,6 +28,77 @@ test('validateSameGrid checks 3D dimensions strictly', () => {
   assert.equal(validateSameGrid(mockHdr(10, 12, 14), mockHdr(10, 12, 14)), true)
   assert.equal(validateSameGrid(mockHdr(10, 12, 14), mockHdr(10, 12, 15)), false)
   assert.deepEqual(shapeOfHdr(mockHdr(8, 9, 10)), [8, 9, 10])
+})
+
+test('validateSameGrid tolerates affine rounding but rejects accumulated drift and flipped axes', () => {
+  const baseline = mockHdr(256, 12, 14)
+  const rounded = mockHdr(256, 12, 14)
+  rounded.affine[0][3] = 0.0002
+  rounded.affine[0][0] += 0.000002
+  assert.equal(validateSameGrid(baseline, rounded), true)
+  rounded.affine[0][0] += 0.0001
+  assert.equal(validateSameGrid(baseline, rounded), false)
+
+  const flipped = mockHdr(256, 12, 14)
+  flipped.affine[0][0] = -1
+  assert.equal(validateSameGrid(baseline, flipped), false)
+})
+
+function localLoadFixture(shiftedInput) {
+  const elements = new Map()
+  const $ = (id) => {
+    if (!elements.has(id)) elements.set(id, {})
+    return elements.get(id)
+  }
+  const dialog = $('#localDlg')
+  dialog.showModal = () => { dialog.open = true }
+  dialog.close = () => { dialog.open = false }
+  dialog.hasAttribute = (attr) => attr === 'open' && dialog.open
+  for (const id of ['locT0', 'locT1', 'locExpert', 'locAi']) $(`#${id}`).files = [{ name: `${id}.nii`, id }]
+  const loads = []
+  const loader = wireLocalLoader({
+    $, t,
+    NVImage: { async loadFromFile({ file }) {
+      const hdr = mockHdr(2, 2, 2)
+      if (file.id === shiftedInput) hdr.affine[0][3] = 40
+      return { hdr, img: new Uint8Array(8) }
+    } },
+    onLoadLocal(caseData) { loads.push(caseData) }
+  })
+  $('#localBtn').onclick()
+  return { $, loader, loads }
+}
+
+test('local loader rejects a 40 mm X-origin mismatch in t1, expert mask, or AI mask', async (ctx) => {
+  for (const [input, key] of [['locT1', 'local.err.affine'], ['locExpert', 'local.err.mask_affine'], ['locAi', 'local.err.mask_affine']]) {
+    for (const lang of ['en', 'de', 'zh']) {
+      await ctx.test(`${input} (${lang})`, async () => {
+        const { $, loader, loads } = localLoadFixture(input)
+        setLang(lang)
+        try {
+          await $('#locApplyBtn').onclick()
+          assert.equal(loads.length, 0)
+          assert.equal(loader.isOpen(), true)
+          assert.equal($('#locErr').hidden, false)
+          assert.ok(DICTS[lang][key])
+          assert.equal($('#locErr').textContent, DICTS[lang][key].replace('{file}', `${input}.nii`))
+          assert.equal($('#locApplyBtn').disabled, false)
+        } finally {
+          setLang('en')
+        }
+      })
+    }
+  }
+})
+
+test('local loader accepts a co-registered pair and masks', async () => {
+  const { $, loader, loads } = localLoadFixture()
+  await $('#locApplyBtn').onclick()
+  assert.equal(loads.length, 1)
+  assert.equal(loads[0].hasExpert, true)
+  assert.equal(loads[0].hasAi, true)
+  assert.equal(loader.isOpen(), false)
+  assert.equal($('#locErr').hidden, true)
 })
 
 test('robustWindowLevel calibrates arbitrary float/int16 intensity ranges', () => {
