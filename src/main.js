@@ -49,7 +49,7 @@ const state = {
   filter: 'all', corr: null, zoomOn: true, zoom: 2, hold: false, radiological: true,
   tp3d: 'both', brain: 'glass', spin: false, armed: false, flickerOn: true, flickerPhase: 0,
   verdicts: {}, // id -> {verdict, reader_type, comment}
-  missed: [], overall: '', readerId: '', elapsedBase: 0, sessionStart: new Date()
+  missed: [], readerId: '', elapsedBase: 0, sessionStart: new Date()
 }
 let nvA, nvB, nv3, arrs = {}, N = 0, dims = [0, 0, 0], busyJump = false
 let tStart = performance.now()
@@ -106,6 +106,8 @@ async function applyLocalCase({ img0, img1, wl, diffArr, dataset, hasExpert, has
   wlDefault = [wl.min, wl.max]
   wlFlairPreset = [wl.flairMin, wl.flairMax]
 
+  state.selected = null; state.filter = 'all'
+  resetCaseFeedback()
   while (nvA.volumes.length) nvA.removeVolumeByIndex(0)
   while (nvB.volumes.length) nvB.removeVolumeByIndex(0)
 
@@ -129,7 +131,6 @@ async function applyLocalCase({ img0, img1, wl, diffArr, dataset, hasExpert, has
   dims = [h.dims[1], h.dims[2], h.dims[3]]; N = dims[0] * dims[1] * dims[2]
   arrs = dataset.arrs
 
-  state.selected = null; state.corr = null; state.filter = 'all'; state.verdicts = {}; state.missed = []; state.imported = false
   state.source = hasAi ? 'ai' : (hasExpert ? 'gt' : 'none')
   $$('#srcSeg button').forEach((b) => b.classList.toggle('on', b.dataset.s === state.source))
   if (state.mode === '3d') setMode('side')
@@ -425,6 +426,15 @@ function patchVerdict(id, k, val) { // silent update (no table re-render, keeps 
 }
 
 // ---------------------------------------------------------------- feedback
+function resetCaseFeedback() {
+  state.verdicts = {}; state.corr = null; state.missed = []; state.missedSeq = 0; state.imported = false
+  setArmed(false)
+  $('#overall').value = ''; $('#rType').value = ''; $('#lesComment').value = ''
+  $('#vAgree').classList.toggle('on', false); $('#vDis').classList.toggle('on', false)
+  state.elapsedBase = 0; state.sessionStart = new Date(); tStart = performance.now()
+  tickTimer()
+  delete window.__lastExport
+}
 function setVerdict(id, verdict, o = {}) {
   const v = state.verdicts[id] = state.verdicts[id] || {}
   const off = o.toggle && v.verdict === verdict
@@ -644,8 +654,14 @@ function wire() {
   $('#importBtn').onclick = () => $('#importFile').click()
   $('#importFile').onchange = async (e) => {
     const f = e.target.files[0]; if (!f) return
-    try { importFeedback(JSON.parse(await f.text())) } catch (err) { $('#fbStatus').textContent = t('fb.importfail', { msg: err.message }) }
     e.target.value = ''
+    const session = state.sessionStart
+    try {
+      const data = await f.text()
+      if (session === state.sessionStart) importFeedback(JSON.parse(data))
+    } catch (err) {
+      if (session === state.sessionStart) $('#fbStatus').textContent = t('fb.importfail', { msg: err.message })
+    }
   }
   window.addEventListener('resize', resizeAll)
   const ro = new ResizeObserver(() => { clearTimeout(window.__rt); window.__rt = setTimeout(() => { resizeAll(); if (nvA && nvA.volumes.length) { applyFocus(); nvA.drawScene(); nvB.drawScene() } }, 30) })
@@ -818,8 +834,14 @@ function pickRepresentative() { // large, clearly enlarged lesion that the AI go
 
 async function main() {
   $('#caseId').textContent = M.case_id; $('#caseId2').textContent = M.case_id
+  const { readerId, ...entryState } = history.state || {}
+  $('#readerId').value = state.readerId = readerId || ''
+  if (readerId !== undefined) history.replaceState(entryState, '')
   wire(); wireLang(); applyI18n()
-  wireLocalLoader({ $, t, NVImage, onLoadLocal: applyLocalCase, onResetDemo: () => location.reload() })
+  wireLocalLoader({ $, t, NVImage, onLoadLocal: applyLocalCase, onResetDemo: () => {
+    history.replaceState({ ...history.state, readerId: $('#readerId').value }, '')
+    location.reload()
+  } })
   await initViewers()
   setConvention(true); setWL(wlDefault[0], wlDefault[1]); applyLabOp()
   rebuildLabels()
