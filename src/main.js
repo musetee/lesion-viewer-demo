@@ -728,8 +728,11 @@ function closeHelp() {
 }
 function toggleHelp() { helpOpen() ? closeHelp() : openHelp() }
 const isTyping = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range' && e.target.type !== 'radio' && e.target.type !== 'checkbox'
+const otherModalOpen = () => $('dialog[open][aria-modal="true"]:not(#help)') ||
+  (CSS.supports('selector(:modal)') && $('dialog:modal:not(#help)'))
 function onKeyUp(e) { if (e.code === 'Space') setHold(false) }
 function onKey(e) {
+  if (otherModalOpen()) return
   const k = e.key, isHelpKey = k === '?' || (k === '/' && e.shiftKey)
   if (helpOpen() && k === 'Tab') {
     e.preventDefault()

@@ -25,10 +25,16 @@ function loadKeyHandler() {
     '#thr': thrEl,
     '#flickPlay': { click() { calls.push(['flickPlay.click']) } }
   }
+  const dialogs = { ariaModal: null, nativeModal: null, supportsNativeModal: true }
   const state = { corr: null, selected: 'L01', thr: 0.5, style: 'outline', zoomOn: false, mode: 'side' }
   const ctx = {
     Event: class { constructor(type) { this.type = type } },
-    $: (sel) => elements[sel],
+    $: (sel) => {
+      if (sel === 'dialog[open][aria-modal="true"]:not(#help)') return dialogs.ariaModal
+      if (sel === 'dialog:modal:not(#help)') return dialogs.nativeModal
+      return elements[sel]
+    },
+    CSS: { supports: (condition) => condition === 'selector(:modal)' && dialogs.supportsNativeModal },
     state,
     toggleHelp: (on) => { elements['#help'].hidden = on === undefined ? !elements['#help'].hidden : !on; calls.push(['toggleHelp', on]) },
     helpOpen: () => !elements['#help'].hidden,
@@ -47,7 +53,7 @@ function loadKeyHandler() {
     addMissed: (...a) => calls.push(['addMissed', ...a])
   }
   vm.runInNewContext(`${block}\nthis.__exported = { isTyping, onKey, onKeyUp }`, ctx)
-  return { ...ctx.__exported, calls, state, elements }
+  return { ...ctx.__exported, calls, state, elements, dialogs }
 }
 
 function makeEvent(key, target = { tagName: 'BODY' }, extra = {}) {
@@ -162,4 +168,35 @@ test('Tab with any modifier keeps focus in the open shortcuts dialog (Safari Opt
     assert.equal(ev.defaultPrevented, true, `Tab ${JSON.stringify(mod)} must not move focus out of the dialog`)
   }
   assert.deepEqual(calls, [['helpClose.focus'], ['helpClose.focus'], ['helpClose.focus']])
+})
+
+test('the local loader suppresses viewer shortcuts without canceling dialog controls', () => {
+  const { onKey, calls, state, dialogs } = loadKeyHandler()
+  dialogs.ariaModal = { id: 'localDlg' }
+  dialogs.supportsNativeModal = false
+  state.corr = { id: 'L01' }
+  const close = { tagName: 'BUTTON', id: 'localClose' }
+  const events = [
+    ...['2', 'n', '?', 'Escape', 'Tab', 'Enter'].map((key) => makeEvent(key, close)),
+    makeEvent(' ', close, { code: 'Space' }),
+    makeEvent('2', { tagName: 'INPUT', type: 'text', id: 'locCaseId' }),
+    makeEvent(' ', { tagName: 'INPUT', type: 'text', id: 'locCaseId' }, { code: 'Space' })
+  ]
+  for (const event of events) onKey(event)
+
+  assert.deepEqual(calls, [], 'modal key presses must not trigger viewer actions')
+  assert.equal(state.mode, 'side')
+  assert.deepEqual(state.corr, { id: 'L01' })
+  assert.ok(events.every((event) => !event.defaultPrevented), 'modal key presses must keep their native behavior')
+})
+
+test('a native modal without aria-modal blocks shortcuts even when the key target is outside it', () => {
+  const { onKey, calls, dialogs } = loadKeyHandler()
+  dialogs.nativeModal = {}
+  onKey(makeEvent('2'))
+  assert.deepEqual(calls, [])
+
+  dialogs.nativeModal = null
+  onKey(makeEvent('2'))
+  assert.deepEqual(calls, [['setMode', 'overlay']])
 })
