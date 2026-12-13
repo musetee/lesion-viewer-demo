@@ -5,9 +5,50 @@ import path from 'node:path'
 import vm from 'node:vm'
 import { fileURLToPath } from 'node:url'
 import { cmapper } from '@niivue/niivue'
+import { setLang, t } from '../src/i18n.js'
+import { buildLocalDataset } from '../src/local_loader.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const mainSrc = fs.readFileSync(path.join(root, 'src/main.js'), 'utf8')
+
+test('lesion table shows only the measured mask volume locally and keeps demo volumes and delta', () => {
+  const hdr = { dims: [3, 1289, 1, 1], pixDims: [1, 1, 1, 1] }
+  const expertImg = new Uint8Array(1289).fill(2)
+  const local = buildLocalDataset({ hdr, expertImg }).manifest.lesions[0]
+  const demo = JSON.parse(fs.readFileSync(path.join(root, 'data/lesions.json'), 'utf8')).lesions.find((r) => r.id === 'L01')
+  const formatters = mainSrc.slice(mainSrc.indexOf('const fmtDelta'), mainSrc.indexOf('// default order:'))
+  const renderer = mainSrc.slice(mainSrc.indexOf('const navText'), mainSrc.indexOf('function select('))
+  const renderVolumes = (lesion, localMode) => {
+    const rowsAll = [{ ...lesion, kind: 'gt' }]
+    const row = { dataset: {} }
+    const tb = { appendChild() {} }
+    vm.runInNewContext(formatters + renderer + '\nrenderTable()', {
+      localMode, rowsAll, lesions: rowsAll, t,
+      state: { selected: lesion.id, verdicts: {}, thr: 0.5 },
+      $: (s) => s === '#tbl tbody' ? tb : {},
+      $$: () => [],
+      document: { createElement: () => row },
+      displayRows: () => rowsAll,
+      aiCall: () => ({ status: 'match', html: '' }),
+      regionName: () => '',
+      typeChip: () => '',
+      renderChips() {},
+      isReviewed: () => false
+    })
+    return [...row.innerHTML.matchAll(/<td class="num">([^<]*)<\/td>/g)].map((m) => m[1])
+  }
+  try {
+    for (const lang of ['en', 'de', 'zh']) {
+      setLang(lang)
+      assert.deepEqual(renderVolumes(local, true), ['1289 mm³'], `local volume (${lang})`)
+      assert.deepEqual(renderVolumes(demo, false), ['400', '1289', '+222%'], `demo volumes (${lang})`)
+    }
+  } finally {
+    setLang('en')
+  }
+  assert.equal(local.volume_mm3, 1289)
+  assert.equal('t0_volume_mm3' in local || 't1_volume_mm3' in local || 'delta_pct' in local, false)
+})
 
 function loadColorHelpers() {
   const start = mainSrc.indexOf('const TYPE = {')

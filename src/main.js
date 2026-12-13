@@ -358,6 +358,9 @@ function renderChips() {
 
 const navText = (pos, n) => t('nav.pos', { pos: pos + 1 || '–', n, u: rowsAll.filter((r) => !isReviewed(r.id)).length })
 function renderTable() {
+  $('#maskVolHead').hidden = !localMode
+  $$('#tbl [data-timepoint-volume]').forEach((th) => { th.hidden = localMode })
+  const columnCount = localMode ? 5 : 7
   const tb = $('#tbl tbody'); tb.innerHTML = ''
   let det = 0, match = 0, aiOnly = 0
   for (const r of rowsAll) { const st = aiCall(r).status; if (r.kind === 'gt' && st !== 'missed') det++; if (st === 'match') match++; if (st === 'ai_only') aiOnly++ }
@@ -367,10 +370,11 @@ function renderTable() {
     const tr = document.createElement('tr')
     tr.className = [a.cls, r.kind === 'fp' ? 'fp' : '', state.selected === r.id ? 'sel' : '', v.verdict ? 'rev' : ''].join(' ')
     tr.dataset.id = r.id
+    const volumeCells = localMode ? `<td class="num">${r.volume_mm3.toFixed(0)} mm³</td>` :
+      `<td class="num">${r.kind === 'fp' ? '–' : r.t0_volume_mm3.toFixed(0)}</td><td class="num">${r.kind === 'fp' ? r.volume_mm3.toFixed(0) : r.t1_volume_mm3.toFixed(0)}</td><td class="num">${fmtDelta(r)}</td>`
     tr.innerHTML = `<td title="${r.region ? regionName(r.region) : t('row.aionly_cand')}"><b>${r.id}</b></td>
       <td>${r.kind === 'fp' ? `<span class="hint">${t('row.noref')}</span>` : typeChip(r.type_code)}</td>
-      <td class="num">${r.kind === 'fp' ? '–' : r.t0_volume_mm3.toFixed(0)}</td><td class="num">${r.kind === 'fp' ? r.volume_mm3.toFixed(0) : r.t1_volume_mm3.toFixed(0)}</td>
-      <td class="num">${fmtDelta(r)}</td><td>${a.html}</td>
+      ${volumeCells}<td>${a.html}</td>
       <td class="rv"><button class="a ${v.verdict === 'agree' ? 'on' : ''}" title="${t('row.agree.title')}">✓</button> <button class="d ${v.verdict === 'disagree' ? 'on' : ''}" title="${t('row.disagree.title')}">✗</button></td>`
     tr.onclick = (e) => {
       const b = e.target.closest('button')
@@ -380,7 +384,7 @@ function renderTable() {
     tb.appendChild(tr)
     if (state.corr === r.id && v.verdict === 'disagree') {
       const c = document.createElement('tr'); c.className = 'corr'; c.dataset.corr = r.id
-      c.innerHTML = `<td colspan="7"><div class="corrbox"><b>${t('corr.label')}</b>${CORR_TYPES.map((k) => `<label class="rt"><input type="radio" name="rt-${r.id}" value="${k}" ${v.reader_type === k ? 'checked' : ''}>${typeName(k)}</label>`).join('')}
+      c.innerHTML = `<td colspan="${columnCount}"><div class="corrbox"><b>${t('corr.label')}</b>${CORR_TYPES.map((k) => `<label class="rt"><input type="radio" name="rt-${r.id}" value="${k}" ${v.reader_type === k ? 'checked' : ''}>${typeName(k)}</label>`).join('')}
         <input class="sc" maxlength="120" placeholder="${t('corr.placeholder')}" value="${(v.comment || '').replace(/"/g, '&quot;')}"><button class="done">${t('corr.done')} ↵</button></div></td>`
       c.onclick = (e) => e.stopPropagation()
       c.querySelectorAll('input[type=radio]').forEach((i) => (i.onchange = () => patchVerdict(r.id, 'reader_type', i.value)))
@@ -390,7 +394,7 @@ function renderTable() {
       tb.appendChild(c)
     }
   }
-  if (!rows.length) tb.innerHTML = `<tr><td colspan="7" class="hint">${t('row.norows')}</td></tr>`
+  if (!rows.length) tb.innerHTML = `<tr><td colspan="${columnCount}" class="hint">${t('row.norows')}</td></tr>`
   renderChips()
   const pos = rows.findIndex((r) => r.id === state.selected)
   $('#navPos').textContent = navText(pos, rows.length)
@@ -831,7 +835,7 @@ function ovLoop() { try { drawOv() } catch (e) { /* tiles not ready yet */ } req
 function pickRepresentative() { // large, clearly enlarged lesion that the AI got right (type + confidence)
   if (!lesions.length) return null
   const cand = lesions.filter((l) => l.type === 'enlarged' && l.ai.detected && l.ai.pred_type === 'enlarged' && l.ai.confidence >= 0.8)
-  cand.sort((a, b) => b.t1_volume_mm3 - a.t1_volume_mm3)
+  cand.sort((a, b) => localMode ? b.volume_mm3 - a.volume_mm3 : b.t1_volume_mm3 - a.t1_volume_mm3)
   return (cand[0] || lesions.find((l) => l.type_code !== 5) || lesions[0]).id
 }
 
