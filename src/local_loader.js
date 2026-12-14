@@ -196,16 +196,13 @@ export function buildLocalDataset({ caseId, hdr, expertImg, aiImg }) {
     } else {
       aiRec = { confidence: 0, pred_type: null, pred_type_code: 0, detected: false }
     }
-    const vol = Math.round(c.volMm3 * 10) / 10
     return {
       id: `L${String(c.index).padStart(2, '0')}`,
       index: c.index,
       region: '',
       type: TYPE_KEYS[c.code] || 'new',
       type_code: c.code,
-      t0_volume_mm3: c.code === 1 ? 0 : vol,
-      t1_volume_mm3: c.code === 4 ? 0 : vol,
-      delta_pct: c.code === 1 ? null : (c.code === 4 ? -100 : 0),
+      volume_mm3: Math.round(c.volMm3 * 10) / 10,
       centroid_vox: c.centroid_vox.map((x) => Math.round(x * 10) / 10),
       centroid_mm: c.centroid_mm.map((x) => Math.round(x * 10) / 10),
       ai: aiRec
