@@ -1,0 +1,1153 @@
+{
+ "schema": "research-review/1.0",
+ "experiment_id": "synthetic-stage2-location",
+ "frozen_run_id": "synthetic_stage2_v1",
+ "protocol_version": "Synthetic-Stage2-v1",
+ "title": "Synthetic Stage 2 — Deep WM vs Periventricular",
+ "question": "Synthetic check: does detection of the same lesion depend on where it is placed?",
+ "handoff_readme": "../README.md",
+ "comparison_mode": "site_comparison",
+ "source_tables": [],
+ "conditions": [
+  {
+   "id": "deep_wm",
+   "label": "Deep WM",
+   "role": "baseline"
+  },
+  {
+   "id": "periventricular",
+   "label": "Periventricular",
+   "role": "comparison"
+  }
+ ],
+ "models": [
+  {
+   "id": "model_alpha",
+   "label": "Model Alpha (synthetic)",
+   "version": "synthetic-1",
+   "confidence_available": false
+  },
+  {
+   "id": "model_beta",
+   "label": "Model Beta (synthetic)",
+   "version": "synthetic-1",
+   "confidence_available": false
+  }
+ ],
+ "size_bins": [
+  {
+   "id": "lt50",
+   "label": "Micro (<50 mm³)",
+   "min_mm3": 0,
+   "max_mm3": 50
+  },
+  {
+   "id": "50_200",
+   "label": "Medium (50–<200 mm³)",
+   "min_mm3": 50,
+   "max_mm3": 200
+  },
+  {
+   "id": "ge200",
+   "label": "Large (≥200 mm³)",
+   "min_mm3": 200,
+   "max_mm3": null
+  }
+ ],
+ "viewing_layout": {
+  "crop_mm": 40,
+  "default_plane": "axial",
+  "shared_window": true,
+  "enable_difference_pane": false,
+  "link_mode": "relative_target_offset",
+  "primary_seed": 0
+ },
+ "metrics": {
+  "detection_rule_id": "overlap_ge_1vox_26conn_voronoi",
+  "min_overlap_vox": 1,
+  "sensitivity_coverages": [
+   0.1,
+   0.25
+  ],
+  "primary_overlap_metric": null,
+  "gate_verdicts": {}
+ },
+ "evidence_coverage": {
+  "per_model_condition": {
+   "model_alpha": {
+    "deep_wm": {
+     "present": 3,
+     "missing": 0,
+     "invalid": 0,
+     "original": 3,
+     "replayed": 0
+    },
+    "periventricular": {
+     "present": 3,
+     "missing": 0,
+     "invalid": 0,
+     "original": 3,
+     "replayed": 0
+    }
+   },
+   "model_beta": {
+    "deep_wm": {
+     "present": 3,
+     "missing": 0,
+     "invalid": 0,
+     "original": 3,
+     "replayed": 0
+    },
+    "periventricular": {
+     "present": 3,
+     "missing": 0,
+     "invalid": 0,
+     "original": 3,
+     "replayed": 0
+    }
+   }
+  }
+ },
+ "request_case": {
+  "supported": true,
+  "read_only": true,
+  "instructions_template": "python3 tools/request_case.py --run {frozen_run_id} --case {scan_id} --lesion {lesion_id} --model {model_id}"
+ },
+ "assets": {
+  "syn_site_01_deep_wm": {
+   "path": "assets/syn_site_01_deep_wm.nii.gz",
+   "role": "image",
+   "sha256": "e5ad39afd278ef4b62d088cf71e84f721558039a4341231c1a31e51a7671bb99",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_01_deep_wm_target": {
+   "path": "assets/syn_site_01_deep_wm_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "4d9ef2aa270c33e215e93ada5f7ccaa0a61bbd3256753be87b0e69d83e951861",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_01_deep_wm_model_alpha": {
+   "path": "assets/syn_site_01_deep_wm_model_alpha.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "f7e78f2fb9404de0e915ecd4e9130d76909d529e70ca085777c38a94f6e44d1f",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_01_deep_wm_model_beta": {
+   "path": "assets/syn_site_01_deep_wm_model_beta.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "a3bc03bdb75f6deff7f50eebf56535d208583f2a41de751b21cf0d7267aa20a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_01_periventricular": {
+   "path": "assets/syn_site_01_periventricular.nii.gz",
+   "role": "image",
+   "sha256": "3d0f9132d6f30516718bd5dad5bf133add66aedbfc642af611d6abe5ca0a28e8",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_01_periventricular_target": {
+   "path": "assets/syn_site_01_periventricular_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "bb51fa2b9b7526bd01bd7b3e6f47f99cf11c881bfda3df29a51f368ca927bfec",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_01_periventricular_model_alpha": {
+   "path": "assets/syn_site_01_periventricular_model_alpha.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "a3bc03bdb75f6deff7f50eebf56535d208583f2a41de751b21cf0d7267aa20a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_01_periventricular_model_beta": {
+   "path": "assets/syn_site_01_periventricular_model_beta.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "a3bc03bdb75f6deff7f50eebf56535d208583f2a41de751b21cf0d7267aa20a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_02_deep_wm": {
+   "path": "assets/syn_site_02_deep_wm.nii.gz",
+   "role": "image",
+   "sha256": "961253148385d936b7281239e76fe400007f212cd7a611b828f3c855fd98c51f",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_02_deep_wm_target": {
+   "path": "assets/syn_site_02_deep_wm_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "b9ae9dc16ca9b0c06d2871088ec97342056eefbd204d802735fc1709cad4b741",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_02_deep_wm_model_alpha": {
+   "path": "assets/syn_site_02_deep_wm_model_alpha.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "c9de5c8926ea81cb74499afcb54e0d309f5ff16263dc7592e1baabcfe34543b2",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_02_deep_wm_model_beta": {
+   "path": "assets/syn_site_02_deep_wm_model_beta.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "c9de5c8926ea81cb74499afcb54e0d309f5ff16263dc7592e1baabcfe34543b2",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_02_periventricular": {
+   "path": "assets/syn_site_02_periventricular.nii.gz",
+   "role": "image",
+   "sha256": "7b05b929414dc32e91614f95f2de50a5b79291618a20ba853a13a614d6d3c2ad",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_02_periventricular_target": {
+   "path": "assets/syn_site_02_periventricular_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "7c05a944664367528dd8abd2835adee23ef7f56802951532adf57047876f639a",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_02_periventricular_model_alpha": {
+   "path": "assets/syn_site_02_periventricular_model_alpha.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "c76e50df6377a04778517fd502837025976ac377c1aa5318c2b2a201bb45a1eb",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_02_periventricular_model_beta": {
+   "path": "assets/syn_site_02_periventricular_model_beta.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "a3bc03bdb75f6deff7f50eebf56535d208583f2a41de751b21cf0d7267aa20a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_03_deep_wm": {
+   "path": "assets/syn_site_03_deep_wm.nii.gz",
+   "role": "image",
+   "sha256": "5611e58a22ab0d8700a181cead5b05f695a9da7ae57ca8affd026d4a81f82b8a",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_03_deep_wm_target": {
+   "path": "assets/syn_site_03_deep_wm_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "470b13fef935d1dcac027f4e6d7a9f473e5d370ab8fb0cd53acd58a83f3528df",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_03_deep_wm_model_alpha": {
+   "path": "assets/syn_site_03_deep_wm_model_alpha.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "df4198acd48833be2393a2f90c44652cfdf1c9be3bef6b8d2cf81496b41052c6",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_03_deep_wm_model_beta": {
+   "path": "assets/syn_site_03_deep_wm_model_beta.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "a3bc03bdb75f6deff7f50eebf56535d208583f2a41de751b21cf0d7267aa20a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_03_periventricular": {
+   "path": "assets/syn_site_03_periventricular.nii.gz",
+   "role": "image",
+   "sha256": "989e26ef7b3e0700c0eda5442744df61eed0e059b56f0cc73e0dffda377774e7",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_03_periventricular_target": {
+   "path": "assets/syn_site_03_periventricular_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "be62ac807e71fa67ee8d5932633e42e96476b9aabc794a9e7a9f35ad42b5b0f0",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_03_periventricular_model_alpha": {
+   "path": "assets/syn_site_03_periventricular_model_alpha.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "105ef0881c679bba52e487e3156075e6d872fd9841f04348bfcd03efe73d10de",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_site_03_periventricular_model_beta": {
+   "path": "assets/syn_site_03_periventricular_model_beta.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "105ef0881c679bba52e487e3156075e6d872fd9841f04348bfcd03efe73d10de",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  }
+ },
+ "rows_file": "rows.json",
+ "rows": [],
+ "synthetic": true
+}

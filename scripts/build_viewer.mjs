@@ -25,7 +25,8 @@ const dataJs = 'window.__LCV_DATA__=' + JSON.stringify(payload) + ';'
 const safe = (s) => s.replace(/<\/script/gi, '<\\/script')
 const tpl = rd('src/template.html').toString()
 const css = rd('src/style.css').toString()
-const header = tpl.replace('/*__CSS__*/', css)
+const researchCss = rd('src/research/research.css').toString()
+const header = tpl.replace('/*__CSS__*/', () => css + '\n' + researchCss)
 fs.writeFileSync(path.join(root, 'assets/app.js'), app)
 fs.writeFileSync(path.join(root, 'assets/data.js'), dataJs)
 
@@ -35,7 +36,8 @@ const inlineHtml = header
   .replace(scriptBlock('APP'), () => `<script>${safe(app)}</script>`)
 // index.html is self-contained for GitHub Pages (keeps Pulse analytics tag from template.html).
 fs.writeFileSync(path.join(root, 'index.html'), inlineHtml)
-// viewer_standalone.html is strictly offline (strips any external analytics script tag).
-const standaloneHtml = inlineHtml.replace(/\n?<script\b[^>]*src="https?:\/\/[^"]+"[^>]*><\/script>/gi, '')
+// viewer_standalone.html is strictly offline: strip every external script tag, and fail the build if one is left.
+const standaloneHtml = inlineHtml.replace(/\n?<script\b[^>]*\bsrc\s*=\s*["']?(?:https?:)?\/\/[^>]*>\s*<\/script>/gi, '')
+if (/<script\b[^>]*\bsrc\s*=/i.test(standaloneHtml)) throw new Error('viewer_standalone.html still loads an external script')
 fs.writeFileSync(path.join(root, 'viewer_standalone.html'), standaloneHtml)
 console.log('built:', ['index.html', 'viewer_standalone.html', 'assets/app.js', 'assets/data.js'].map((f) => `${f} ${(fs.statSync(path.join(root, f)).size / 1e6).toFixed(2)}MB`).join(', '))

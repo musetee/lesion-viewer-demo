@@ -1,0 +1,2576 @@
+[
+ {
+  "pair_id": "syn_scan_01|syn_01|s0",
+  "participant_id": "synthetic_01",
+  "scan_id": "syn_scan_01",
+  "lesion_id": "syn_01",
+  "seed": 0,
+  "size_bin": "lt50",
+  "gt_vol_mm3": 3.0,
+  "change_label": null,
+  "recorded_vol_delta_mm3": null,
+  "fixture_note": "3-voxel target and 3-voxel prediction share one voxel: hit, reference Dice 0.333",
+  "source_row_keys": {
+   "model_alpha": "SYNTHETIC:syn_scan_01:model_alpha:0:syn_01",
+   "model_beta": "SYNTHETIC:syn_scan_01:model_beta:0:syn_01"
+  },
+  "conditions": {
+   "original": {
+    "image_asset_id": "syn_scan_01_original",
+    "target_mask_asset_id": "syn_scan_01_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     15,
+     15,
+     12
+    ],
+    "target_center_mm": [
+     15.0,
+     15.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.0,
+     15.0,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      14,
+      15,
+      12
+     ],
+     [
+      16,
+      15,
+      12
+     ]
+    ]
+   },
+   "reconstructed": {
+    "image_asset_id": "syn_scan_01_reconstructed",
+    "target_mask_asset_id": "syn_scan_01_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     15,
+     15,
+     12
+    ],
+    "target_center_mm": [
+     15.0,
+     15.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.0,
+     15.0,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      14,
+      15,
+      12
+     ],
+     [
+      16,
+      15,
+      12
+     ]
+    ]
+   }
+  },
+  "models": {
+   "model_alpha": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_01_model_alpha_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 1,
+      "ref_dice": 0.333333,
+      "pred_vol_mm3": 3.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_01_model_alpha_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 1,
+      "ref_dice": 0.333333,
+      "pred_vol_mm3": 3.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": true,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 1,
+     "cov25_outcome": "both_hit",
+     "req_vox_25pct": 1
+    },
+    "overlap_3d_dice": {
+     "value": 1.0,
+     "status": "computed",
+     "reason": null,
+     "intersection_vox": 3,
+     "vol_a_vox": 3,
+     "vol_b_vox": 3,
+     "extends_outside_target": true
+    },
+    "discrepancies": []
+   },
+   "model_beta": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_01_model_beta_original",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_01_model_beta_reconstructed",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_miss",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": false,
+     "recon_hit": false,
+     "outcome": "both_miss",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_miss",
+     "req_vox_10pct": 1,
+     "cov25_outcome": "both_miss",
+     "req_vox_25pct": 1
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "ineligible",
+     "reason": "both_miss",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   }
+  }
+ },
+ {
+  "pair_id": "syn_scan_02|syn_02|s0",
+  "participant_id": "synthetic_02",
+  "scan_id": "syn_scan_02",
+  "lesion_id": "syn_02",
+  "seed": 0,
+  "size_bin": "ge200",
+  "gt_vol_mm3": 280.0,
+  "change_label": null,
+  "recorded_vol_delta_mm3": null,
+  "fixture_note": "identical paired predictions: 3D Dice 1",
+  "source_row_keys": {
+   "model_alpha": "SYNTHETIC:syn_scan_02:model_alpha:0:syn_02",
+   "model_beta": "SYNTHETIC:syn_scan_02:model_beta:0:syn_02"
+  },
+  "conditions": {
+   "original": {
+    "image_asset_id": "syn_scan_02_original",
+    "target_mask_asset_id": "syn_scan_02_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     16,
+     15,
+     12
+    ],
+    "target_center_mm": [
+     16.0,
+     15.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.5,
+     15.0,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      12,
+      12,
+      10
+     ],
+     [
+      19,
+      18,
+      14
+     ]
+    ]
+   },
+   "reconstructed": {
+    "image_asset_id": "syn_scan_02_reconstructed",
+    "target_mask_asset_id": "syn_scan_02_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     16,
+     15,
+     12
+    ],
+    "target_center_mm": [
+     16.0,
+     15.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.5,
+     15.0,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      12,
+      12,
+      10
+     ],
+     [
+      19,
+      18,
+      14
+     ]
+    ]
+   }
+  },
+  "models": {
+   "model_alpha": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_02_model_alpha_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 280,
+      "ref_dice": 1.0,
+      "pred_vol_mm3": 280.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_02_model_alpha_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 280,
+      "ref_dice": 1.0,
+      "pred_vol_mm3": 280.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 28,
+     "cov25_outcome": "both_hit",
+     "req_vox_25pct": 70
+    },
+    "overlap_3d_dice": {
+     "value": 1.0,
+     "status": "computed",
+     "reason": null,
+     "intersection_vox": 280,
+     "vol_a_vox": 280,
+     "vol_b_vox": 280,
+     "extends_outside_target": false
+    },
+    "discrepancies": []
+   },
+   "model_beta": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_02_model_beta_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 245,
+      "ref_dice": 0.875,
+      "pred_vol_mm3": 280.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_02_model_beta_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 245,
+      "ref_dice": 0.875,
+      "pred_vol_mm3": 280.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 28,
+     "cov25_outcome": "both_hit",
+     "req_vox_25pct": 70
+    },
+    "overlap_3d_dice": {
+     "value": 0.75,
+     "status": "computed",
+     "reason": null,
+     "intersection_vox": 210,
+     "vol_a_vox": 280,
+     "vol_b_vox": 280,
+     "extends_outside_target": true
+    },
+    "discrepancies": []
+   }
+  }
+ },
+ {
+  "pair_id": "syn_scan_03|syn_03|s0",
+  "participant_id": "synthetic_03",
+  "scan_id": "syn_scan_03",
+  "lesion_id": "syn_03",
+  "seed": 0,
+  "size_bin": "50_200",
+  "gt_vol_mm3": 120.0,
+  "change_label": null,
+  "recorded_vol_delta_mm3": null,
+  "fixture_note": "disjoint paired predictions, both touching the target: 3D Dice 0",
+  "source_row_keys": {
+   "model_alpha": "SYNTHETIC:syn_scan_03:model_alpha:0:syn_03",
+   "model_beta": "SYNTHETIC:syn_scan_03:model_beta:0:syn_03"
+  },
+  "conditions": {
+   "original": {
+    "image_asset_id": "syn_scan_03_original",
+    "target_mask_asset_id": "syn_scan_03_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     16,
+     15,
+     12
+    ],
+    "target_center_mm": [
+     16.0,
+     15.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.5,
+     15.0,
+     11.5
+    ],
+    "target_bbox_vox": [
+     [
+      13,
+      13,
+      10
+     ],
+     [
+      18,
+      17,
+      13
+     ]
+    ]
+   },
+   "reconstructed": {
+    "image_asset_id": "syn_scan_03_reconstructed",
+    "target_mask_asset_id": "syn_scan_03_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     16,
+     15,
+     12
+    ],
+    "target_center_mm": [
+     16.0,
+     15.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.5,
+     15.0,
+     11.5
+    ],
+    "target_bbox_vox": [
+     [
+      13,
+      13,
+      10
+     ],
+     [
+      18,
+      17,
+      13
+     ]
+    ]
+   }
+  },
+  "models": {
+   "model_alpha": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_03_model_alpha_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 40,
+      "ref_dice": 0.5,
+      "pred_vol_mm3": 40.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_03_model_alpha_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 40,
+      "ref_dice": 0.5,
+      "pred_vol_mm3": 40.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 12,
+     "cov25_outcome": "both_hit",
+     "req_vox_25pct": 30
+    },
+    "overlap_3d_dice": {
+     "value": 0.0,
+     "status": "computed",
+     "reason": null,
+     "intersection_vox": 0,
+     "vol_a_vox": 40,
+     "vol_b_vox": 40,
+     "extends_outside_target": false
+    },
+    "discrepancies": []
+   },
+   "model_beta": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_03_model_beta_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 100,
+      "ref_dice": 0.833333,
+      "pred_vol_mm3": 120.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_03_model_beta_reconstructed",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "orig_only",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": false,
+     "outcome": "orig_only",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "orig_only",
+     "req_vox_10pct": 12,
+     "cov25_outcome": "orig_only",
+     "req_vox_25pct": 30
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "ineligible",
+     "reason": "orig_only",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   }
+  }
+ },
+ {
+  "pair_id": "syn_scan_04|syn_04|s0",
+  "participant_id": "synthetic_04",
+  "scan_id": "syn_scan_04",
+  "lesion_id": "syn_04",
+  "seed": 0,
+  "size_bin": "50_200",
+  "gt_vol_mm3": 60.0,
+  "change_label": null,
+  "recorded_vol_delta_mm3": null,
+  "fixture_note": "original-only hit; the 3-seed majority differs from seed 0",
+  "source_row_keys": {
+   "model_alpha": "SYNTHETIC:syn_scan_04:model_alpha:0:syn_04",
+   "model_beta": "SYNTHETIC:syn_scan_04:model_beta:0:syn_04"
+  },
+  "conditions": {
+   "original": {
+    "image_asset_id": "syn_scan_04_original",
+    "target_mask_asset_id": "syn_scan_04_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     15,
+     16,
+     12
+    ],
+    "target_center_mm": [
+     15.0,
+     16.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.0,
+     15.5,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      13,
+      14,
+      11
+     ],
+     [
+      17,
+      17,
+      13
+     ]
+    ]
+   },
+   "reconstructed": {
+    "image_asset_id": "syn_scan_04_reconstructed",
+    "target_mask_asset_id": "syn_scan_04_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     15,
+     16,
+     12
+    ],
+    "target_center_mm": [
+     15.0,
+     16.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.0,
+     15.5,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      13,
+      14,
+      11
+     ],
+     [
+      17,
+      17,
+      13
+     ]
+    ]
+   }
+  },
+  "models": {
+   "model_alpha": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_04_model_alpha_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 48,
+      "ref_dice": 0.8,
+      "pred_vol_mm3": 60.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_04_model_alpha_reconstructed",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "orig_only",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "orig_only",
+     "req_vox_10pct": 6,
+     "cov25_outcome": "orig_only",
+     "req_vox_25pct": 15
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "ineligible",
+     "reason": "orig_only",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   },
+   "model_beta": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_04_model_beta_original",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_04_model_beta_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 48,
+      "ref_dice": 0.8,
+      "pred_vol_mm3": 60.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "recon_only",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": false,
+     "recon_hit": true,
+     "outcome": "recon_only",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "recon_only",
+     "req_vox_10pct": 6,
+     "cov25_outcome": "recon_only",
+     "req_vox_25pct": 15
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "ineligible",
+     "reason": "recon_only",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   }
+  }
+ },
+ {
+  "pair_id": "syn_scan_05|syn_05|s0",
+  "participant_id": "synthetic_05",
+  "scan_id": "syn_scan_05",
+  "lesion_id": "syn_05",
+  "seed": 0,
+  "size_bin": "lt50",
+  "gt_vol_mm3": 27.0,
+  "change_label": null,
+  "recorded_vol_delta_mm3": null,
+  "fixture_note": "reconstruction-only hit",
+  "source_row_keys": {
+   "model_alpha": "SYNTHETIC:syn_scan_05:model_alpha:0:syn_05",
+   "model_beta": "SYNTHETIC:syn_scan_05:model_beta:0:syn_05"
+  },
+  "conditions": {
+   "original": {
+    "image_asset_id": "syn_scan_05_original",
+    "target_mask_asset_id": "syn_scan_05_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     15,
+     15,
+     12
+    ],
+    "target_center_mm": [
+     15.0,
+     15.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.0,
+     15.0,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      14,
+      14,
+      11
+     ],
+     [
+      16,
+      16,
+      13
+     ]
+    ]
+   },
+   "reconstructed": {
+    "image_asset_id": "syn_scan_05_reconstructed",
+    "target_mask_asset_id": "syn_scan_05_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     15,
+     15,
+     12
+    ],
+    "target_center_mm": [
+     15.0,
+     15.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.0,
+     15.0,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      14,
+      14,
+      11
+     ],
+     [
+      16,
+      16,
+      13
+     ]
+    ]
+   }
+  },
+  "models": {
+   "model_alpha": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_05_model_alpha_original",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_05_model_alpha_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 18,
+      "ref_dice": 0.666667,
+      "pred_vol_mm3": 27.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "recon_only",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": false,
+     "recon_hit": true,
+     "outcome": "recon_only",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "recon_only",
+     "req_vox_10pct": 3,
+     "cov25_outcome": "recon_only",
+     "req_vox_25pct": 7
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "ineligible",
+     "reason": "recon_only",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   },
+   "model_beta": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_05_model_beta_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 18,
+      "ref_dice": 0.666667,
+      "pred_vol_mm3": 27.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_05_model_beta_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 18,
+      "ref_dice": 0.666667,
+      "pred_vol_mm3": 27.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 3,
+     "cov25_outcome": "both_hit",
+     "req_vox_25pct": 7
+    },
+    "overlap_3d_dice": {
+     "value": 0.333333,
+     "status": "computed",
+     "reason": null,
+     "intersection_vox": 9,
+     "vol_a_vox": 27,
+     "vol_b_vox": 27,
+     "extends_outside_target": true
+    },
+    "discrepancies": []
+   }
+  }
+ },
+ {
+  "pair_id": "syn_scan_06|syn_06|s0",
+  "participant_id": "synthetic_06",
+  "scan_id": "syn_scan_06",
+  "lesion_id": "syn_06",
+  "seed": 0,
+  "size_bin": "lt50",
+  "gt_vol_mm3": 8.0,
+  "change_label": null,
+  "recorded_vol_delta_mm3": null,
+  "fixture_note": "missed in both",
+  "source_row_keys": {
+   "model_alpha": "SYNTHETIC:syn_scan_06:model_alpha:0:syn_06",
+   "model_beta": "SYNTHETIC:syn_scan_06:model_beta:0:syn_06"
+  },
+  "conditions": {
+   "original": {
+    "image_asset_id": "syn_scan_06_original",
+    "target_mask_asset_id": "syn_scan_06_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     16,
+     16,
+     12
+    ],
+    "target_center_mm": [
+     16.0,
+     16.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.5,
+     15.5,
+     11.5
+    ],
+    "target_bbox_vox": [
+     [
+      15,
+      15,
+      11
+     ],
+     [
+      16,
+      16,
+      12
+     ]
+    ]
+   },
+   "reconstructed": {
+    "image_asset_id": "syn_scan_06_reconstructed",
+    "target_mask_asset_id": "syn_scan_06_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     16,
+     16,
+     12
+    ],
+    "target_center_mm": [
+     16.0,
+     16.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.5,
+     15.5,
+     11.5
+    ],
+    "target_bbox_vox": [
+     [
+      15,
+      15,
+      11
+     ],
+     [
+      16,
+      16,
+      12
+     ]
+    ]
+   }
+  },
+  "models": {
+   "model_alpha": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_06_model_alpha_original",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_06_model_alpha_reconstructed",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_miss",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": false,
+     "recon_hit": false,
+     "outcome": "both_miss",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_miss",
+     "req_vox_10pct": 1,
+     "cov25_outcome": "both_miss",
+     "req_vox_25pct": 2
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "ineligible",
+     "reason": "both_miss",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   },
+   "model_beta": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_06_model_beta_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 4,
+      "ref_dice": 0.5,
+      "pred_vol_mm3": 8.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_06_model_beta_reconstructed",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "orig_only",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": false,
+     "outcome": "orig_only",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "orig_only",
+     "req_vox_10pct": 1,
+     "cov25_outcome": "orig_only",
+     "req_vox_25pct": 2
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "ineligible",
+     "reason": "orig_only",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   }
+  }
+ },
+ {
+  "pair_id": "syn_scan_07|syn_07|s0",
+  "participant_id": "synthetic_07",
+  "scan_id": "syn_scan_07",
+  "lesion_id": "syn_07",
+  "seed": 0,
+  "size_bin": "50_200",
+  "gt_vol_mm3": 180.0,
+  "change_label": null,
+  "recorded_vol_delta_mm3": null,
+  "fixture_note": "paired hit, reconstruction mask missing: 3D Dice unavailable",
+  "source_row_keys": {
+   "model_alpha": "SYNTHETIC:syn_scan_07:model_alpha:0:syn_07",
+   "model_beta": "SYNTHETIC:syn_scan_07:model_beta:0:syn_07"
+  },
+  "conditions": {
+   "original": {
+    "image_asset_id": "syn_scan_07_original",
+    "target_mask_asset_id": "syn_scan_07_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     16,
+     16,
+     12
+    ],
+    "target_center_mm": [
+     16.0,
+     16.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.5,
+     15.5,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      13,
+      13,
+      10
+     ],
+     [
+      18,
+      18,
+      14
+     ]
+    ]
+   },
+   "reconstructed": {
+    "image_asset_id": "syn_scan_07_reconstructed",
+    "target_mask_asset_id": "syn_scan_07_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     16,
+     16,
+     12
+    ],
+    "target_center_mm": [
+     16.0,
+     16.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.5,
+     15.5,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      13,
+      13,
+      10
+     ],
+     [
+      18,
+      18,
+      14
+     ]
+    ]
+   }
+  },
+  "models": {
+   "model_alpha": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_07_model_alpha_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 180,
+      "ref_dice": 1.0,
+      "pred_vol_mm3": 180.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": null,
+      "matched_comp_id": null,
+      "reported_hit": true,
+      "overlap_vox": 150,
+      "ref_dice": 0.833333,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "none",
+      "availability": "missing",
+      "invalid_reason": null,
+      "retrieval_cmd": "python3 tools/request_case.py --run synthetic_stage1_v1 --case syn_scan_07 --lesion syn_07 --model model_alpha --condition reconstructed"
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 18,
+     "cov25_outcome": "both_hit",
+     "req_vox_25pct": 45
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "unavailable",
+     "reason": "missing_mask",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   },
+   "model_beta": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_07_model_beta_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 150,
+      "ref_dice": 0.833333,
+      "pred_vol_mm3": 180.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_07_model_beta_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 150,
+      "ref_dice": 0.833333,
+      "pred_vol_mm3": 180.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 18,
+     "cov25_outcome": "both_hit",
+     "req_vox_25pct": 45
+    },
+    "overlap_3d_dice": {
+     "value": 0.666667,
+     "status": "computed",
+     "reason": null,
+     "intersection_vox": 120,
+     "vol_a_vox": 180,
+     "vol_b_vox": 180,
+     "extends_outside_target": true
+    },
+    "discrepancies": []
+   }
+  }
+ },
+ {
+  "pair_id": "syn_scan_08|syn_08|s0",
+  "participant_id": "synthetic_08",
+  "scan_id": "syn_scan_08",
+  "lesion_id": "syn_08",
+  "seed": 0,
+  "size_bin": "50_200",
+  "gt_vol_mm3": 100.0,
+  "change_label": null,
+  "recorded_vol_delta_mm3": null,
+  "fixture_note": "paired predictions extend outside the target: full 3D Dice differs from target-clipped Dice",
+  "source_row_keys": {
+   "model_alpha": "SYNTHETIC:syn_scan_08:model_alpha:0:syn_08",
+   "model_beta": "SYNTHETIC:syn_scan_08:model_beta:0:syn_08"
+  },
+  "conditions": {
+   "original": {
+    "image_asset_id": "syn_scan_08_original",
+    "target_mask_asset_id": "syn_scan_08_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     15,
+     15,
+     12
+    ],
+    "target_center_mm": [
+     15.0,
+     15.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.0,
+     15.0,
+     11.5
+    ],
+    "target_bbox_vox": [
+     [
+      13,
+      13,
+      10
+     ],
+     [
+      17,
+      17,
+      13
+     ]
+    ]
+   },
+   "reconstructed": {
+    "image_asset_id": "syn_scan_08_reconstructed",
+    "target_mask_asset_id": "syn_scan_08_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     15,
+     15,
+     12
+    ],
+    "target_center_mm": [
+     15.0,
+     15.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.0,
+     15.0,
+     11.5
+    ],
+    "target_bbox_vox": [
+     [
+      13,
+      13,
+      10
+     ],
+     [
+      17,
+      17,
+      13
+     ]
+    ]
+   }
+  },
+  "models": {
+   "model_alpha": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_08_model_alpha_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 100,
+      "ref_dice": 0.714286,
+      "pred_vol_mm3": 180.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_08_model_alpha_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 100,
+      "ref_dice": 0.714286,
+      "pred_vol_mm3": 180.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 10,
+     "cov25_outcome": "both_hit",
+     "req_vox_25pct": 25
+    },
+    "overlap_3d_dice": {
+     "value": 0.555556,
+     "status": "computed",
+     "reason": null,
+     "intersection_vox": 100,
+     "vol_a_vox": 180,
+     "vol_b_vox": 180,
+     "extends_outside_target": true
+    },
+    "discrepancies": []
+   },
+   "model_beta": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_08_model_beta_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 80,
+      "ref_dice": 0.8,
+      "pred_vol_mm3": 100.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_08_model_beta_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 80,
+      "ref_dice": 0.8,
+      "pred_vol_mm3": 100.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 10,
+     "cov25_outcome": "both_hit",
+     "req_vox_25pct": 25
+    },
+    "overlap_3d_dice": {
+     "value": 0.6,
+     "status": "computed",
+     "reason": null,
+     "intersection_vox": 60,
+     "vol_a_vox": 100,
+     "vol_b_vox": 100,
+     "extends_outside_target": true
+    },
+    "discrepancies": []
+   }
+  }
+ },
+ {
+  "pair_id": "syn_scan_09|syn_09|s0",
+  "participant_id": "synthetic_09",
+  "scan_id": "syn_scan_09",
+  "lesion_id": "syn_09",
+  "seed": 0,
+  "size_bin": "lt50",
+  "gt_vol_mm3": 48.0,
+  "change_label": null,
+  "recorded_vol_delta_mm3": null,
+  "fixture_note": "original prediction is one component merged with syn_10, split by physical distance",
+  "source_row_keys": {
+   "model_alpha": "SYNTHETIC:syn_scan_09:model_alpha:0:syn_09",
+   "model_beta": "SYNTHETIC:syn_scan_09:model_beta:0:syn_09"
+  },
+  "conditions": {
+   "original": {
+    "image_asset_id": "syn_scan_09_original",
+    "target_mask_asset_id": "syn_scan_09_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     9,
+     16,
+     12
+    ],
+    "target_center_mm": [
+     9.0,
+     16.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     8.5,
+     15.5,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      7,
+      14,
+      11
+     ],
+     [
+      10,
+      17,
+      13
+     ]
+    ]
+   },
+   "reconstructed": {
+    "image_asset_id": "syn_scan_09_reconstructed",
+    "target_mask_asset_id": "syn_scan_09_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     9,
+     16,
+     12
+    ],
+    "target_center_mm": [
+     9.0,
+     16.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     8.5,
+     15.5,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      7,
+      14,
+      11
+     ],
+     [
+      10,
+      17,
+      13
+     ]
+    ]
+   }
+  },
+  "models": {
+   "model_alpha": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_09_model_alpha_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 6,
+      "ref_dice": 0.2,
+      "pred_vol_mm3": 12.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null,
+      "merged_with_lesions": [
+       "syn_10"
+      ]
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_09_model_alpha_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 36,
+      "ref_dice": 0.75,
+      "pred_vol_mm3": 48.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 5,
+     "cov25_outcome": "recon_only",
+     "req_vox_25pct": 12
+    },
+    "overlap_3d_dice": {
+     "value": 0.266667,
+     "status": "computed",
+     "reason": null,
+     "intersection_vox": 8,
+     "vol_a_vox": 12,
+     "vol_b_vox": 48,
+     "extends_outside_target": true
+    },
+    "discrepancies": []
+   },
+   "model_beta": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_09_model_beta_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 36,
+      "ref_dice": 0.75,
+      "pred_vol_mm3": 48.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_09_model_beta_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 36,
+      "ref_dice": 0.75,
+      "pred_vol_mm3": 48.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 5,
+     "cov25_outcome": "both_hit",
+     "req_vox_25pct": 12
+    },
+    "overlap_3d_dice": {
+     "value": 0.5,
+     "status": "computed",
+     "reason": null,
+     "intersection_vox": 24,
+     "vol_a_vox": 48,
+     "vol_b_vox": 48,
+     "extends_outside_target": true
+    },
+    "discrepancies": []
+   }
+  }
+ },
+ {
+  "pair_id": "syn_scan_09|syn_10|s0",
+  "participant_id": "synthetic_09",
+  "scan_id": "syn_scan_09",
+  "lesion_id": "syn_10",
+  "seed": 0,
+  "size_bin": "50_200",
+  "gt_vol_mm3": 75.0,
+  "change_label": null,
+  "recorded_vol_delta_mm3": null,
+  "fixture_note": "original prediction is one component merged with syn_09, split by physical distance",
+  "source_row_keys": {
+   "model_alpha": "SYNTHETIC:syn_scan_09:model_alpha:0:syn_10",
+   "model_beta": "SYNTHETIC:syn_scan_09:model_beta:0:syn_10"
+  },
+  "conditions": {
+   "original": {
+    "image_asset_id": "syn_scan_09_original",
+    "target_mask_asset_id": "syn_scan_09_target",
+    "target_label_id": 2,
+    "target_center_vox": [
+     19,
+     15,
+     12
+    ],
+    "target_center_mm": [
+     19.0,
+     15.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     19.0,
+     15.0,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      17,
+      13,
+      11
+     ],
+     [
+      21,
+      17,
+      13
+     ]
+    ]
+   },
+   "reconstructed": {
+    "image_asset_id": "syn_scan_09_reconstructed",
+    "target_mask_asset_id": "syn_scan_09_target",
+    "target_label_id": 2,
+    "target_center_vox": [
+     19,
+     15,
+     12
+    ],
+    "target_center_mm": [
+     19.0,
+     15.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     19.0,
+     15.0,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      17,
+      13,
+      11
+     ],
+     [
+      21,
+      17,
+      13
+     ]
+    ]
+   }
+  },
+  "models": {
+   "model_alpha": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_09_model_alpha_original",
+      "matched_comp_id": 2,
+      "reported_hit": true,
+      "overlap_vox": 6,
+      "ref_dice": 0.137931,
+      "pred_vol_mm3": 12.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null,
+      "merged_with_lesions": [
+       "syn_09"
+      ]
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_09_model_alpha_reconstructed",
+      "matched_comp_id": 2,
+      "reported_hit": true,
+      "overlap_vox": 60,
+      "ref_dice": 0.8,
+      "pred_vol_mm3": 75.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "recon_only",
+     "req_vox_10pct": 8,
+     "cov25_outcome": "recon_only",
+     "req_vox_25pct": 19
+    },
+    "overlap_3d_dice": {
+     "value": 0.091954,
+     "status": "computed",
+     "reason": null,
+     "intersection_vox": 4,
+     "vol_a_vox": 12,
+     "vol_b_vox": 75,
+     "extends_outside_target": true
+    },
+    "discrepancies": []
+   },
+   "model_beta": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_09_model_beta_original",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_09_model_beta_reconstructed",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_miss",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": false,
+     "recon_hit": false,
+     "outcome": "both_miss",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_miss",
+     "req_vox_10pct": 8,
+     "cov25_outcome": "both_miss",
+     "req_vox_25pct": 19
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "ineligible",
+     "reason": "both_miss",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   }
+  }
+ },
+ {
+  "pair_id": "syn_scan_11|syn_11|s0",
+  "participant_id": "synthetic_11",
+  "scan_id": "syn_scan_11",
+  "lesion_id": "syn_11",
+  "seed": 0,
+  "size_bin": "ge200",
+  "gt_vol_mm3": 245.0,
+  "change_label": null,
+  "recorded_vol_delta_mm3": null,
+  "fixture_note": "reconstruction mask was replayed, original mask is original",
+  "source_row_keys": {
+   "model_alpha": "SYNTHETIC:syn_scan_11:model_alpha:0:syn_11",
+   "model_beta": "SYNTHETIC:syn_scan_11:model_beta:0:syn_11"
+  },
+  "conditions": {
+   "original": {
+    "image_asset_id": "syn_scan_11_original",
+    "target_mask_asset_id": "syn_scan_11_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     15,
+     15,
+     12
+    ],
+    "target_center_mm": [
+     15.0,
+     15.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.0,
+     15.0,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      12,
+      12,
+      10
+     ],
+     [
+      18,
+      18,
+      14
+     ]
+    ]
+   },
+   "reconstructed": {
+    "image_asset_id": "syn_scan_11_reconstructed",
+    "target_mask_asset_id": "syn_scan_11_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     15,
+     15,
+     12
+    ],
+    "target_center_mm": [
+     15.0,
+     15.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     15.0,
+     15.0,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      12,
+      12,
+      10
+     ],
+     [
+      18,
+      18,
+      14
+     ]
+    ]
+   }
+  },
+  "models": {
+   "model_alpha": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_11_model_alpha_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 245,
+      "ref_dice": 1.0,
+      "pred_vol_mm3": 245.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_11_model_alpha_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 210,
+      "ref_dice": 0.857143,
+      "pred_vol_mm3": 245.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "replayed",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 25,
+     "cov25_outcome": "both_hit",
+     "req_vox_25pct": 62
+    },
+    "overlap_3d_dice": {
+     "value": 0.857143,
+     "status": "computed",
+     "reason": null,
+     "intersection_vox": 210,
+     "vol_a_vox": 245,
+     "vol_b_vox": 245,
+     "extends_outside_target": true
+    },
+    "discrepancies": []
+   },
+   "model_beta": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_11_model_beta_original",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_11_model_beta_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 210,
+      "ref_dice": 0.857143,
+      "pred_vol_mm3": 245.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "replayed",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "recon_only",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": false,
+     "recon_hit": true,
+     "outcome": "recon_only",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "recon_only",
+     "req_vox_10pct": 25,
+     "cov25_outcome": "recon_only",
+     "req_vox_25pct": 62
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "ineligible",
+     "reason": "recon_only",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   }
+  }
+ },
+ {
+  "pair_id": "syn_scan_12|syn_12|s0",
+  "participant_id": "synthetic_12",
+  "scan_id": "syn_scan_12",
+  "lesion_id": "syn_12",
+  "seed": 0,
+  "size_bin": "50_200",
+  "gt_vol_mm3": 75.0,
+  "change_label": "enlarged",
+  "recorded_vol_delta_mm3": -25.0,
+  "fixture_note": "change label says enlarged while the recorded volume change is -25 mm3",
+  "source_row_keys": {
+   "model_alpha": "SYNTHETIC:syn_scan_12:model_alpha:0:syn_12",
+   "model_beta": "SYNTHETIC:syn_scan_12:model_beta:0:syn_12"
+  },
+  "conditions": {
+   "original": {
+    "image_asset_id": "syn_scan_12_original",
+    "target_mask_asset_id": "syn_scan_12_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     15,
+     15,
+     11
+    ],
+    "target_center_mm": [
+     15.0,
+     15.0,
+     11.0
+    ],
+    "target_centroid_vox": [
+     15.0,
+     15.0,
+     11.0
+    ],
+    "target_bbox_vox": [
+     [
+      13,
+      13,
+      10
+     ],
+     [
+      17,
+      17,
+      12
+     ]
+    ]
+   },
+   "reconstructed": {
+    "image_asset_id": "syn_scan_12_reconstructed",
+    "target_mask_asset_id": "syn_scan_12_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     15,
+     15,
+     11
+    ],
+    "target_center_mm": [
+     15.0,
+     15.0,
+     11.0
+    ],
+    "target_centroid_vox": [
+     15.0,
+     15.0,
+     11.0
+    ],
+    "target_bbox_vox": [
+     [
+      13,
+      13,
+      10
+     ],
+     [
+      17,
+      17,
+      12
+     ]
+    ]
+   }
+  },
+  "models": {
+   "model_alpha": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_12_model_alpha_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 75,
+      "ref_dice": 1.0,
+      "pred_vol_mm3": 75.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_12_model_alpha_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 60,
+      "ref_dice": 0.8,
+      "pred_vol_mm3": 75.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 8,
+     "cov25_outcome": "both_hit",
+     "req_vox_25pct": 19
+    },
+    "overlap_3d_dice": {
+     "value": 0.8,
+     "status": "computed",
+     "reason": null,
+     "intersection_vox": 60,
+     "vol_a_vox": 75,
+     "vol_b_vox": 75,
+     "extends_outside_target": true
+    },
+    "discrepancies": []
+   },
+   "model_beta": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "original": {
+      "pred_mask_asset_id": "syn_scan_12_model_beta_original",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 60,
+      "ref_dice": 0.8,
+      "pred_vol_mm3": 75.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "reconstructed": {
+      "pred_mask_asset_id": "syn_scan_12_model_beta_reconstructed",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 60,
+      "ref_dice": 0.8,
+      "pred_vol_mm3": 75.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": true,
+     "recon_hit": true,
+     "outcome": "both_hit",
+     "seeds_used": [
+      0,
+      1,
+      2
+     ],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 8,
+     "cov25_outcome": "both_hit",
+     "req_vox_25pct": 19
+    },
+    "overlap_3d_dice": {
+     "value": 0.6,
+     "status": "computed",
+     "reason": null,
+     "intersection_vox": 45,
+     "vol_a_vox": 75,
+     "vol_b_vox": 75,
+     "extends_outside_target": true
+    },
+    "discrepancies": []
+   }
+  }
+ }
+]

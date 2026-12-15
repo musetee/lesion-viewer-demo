@@ -1,0 +1,3400 @@
+{
+ "schema": "research-review/1.0",
+ "experiment_id": "synthetic-stage1-colocated",
+ "frozen_run_id": "synthetic_stage1_v1",
+ "protocol_version": "Synthetic-Stage1-v1",
+ "title": "Synthetic Stage 1 — Detection & Mask Overlap",
+ "question": "Synthetic check: are detection and 3D mask overlap preserved after reconstruction?",
+ "handoff_readme": "../README.md",
+ "comparison_mode": "co_located",
+ "source_tables": [],
+ "conditions": [
+  {
+   "id": "original",
+   "label": "Original (synthetic)",
+   "role": "baseline"
+  },
+  {
+   "id": "reconstructed",
+   "label": "Reconstructed (synthetic)",
+   "role": "comparison"
+  }
+ ],
+ "models": [
+  {
+   "id": "model_alpha",
+   "label": "Model Alpha (synthetic)",
+   "version": "synthetic-1",
+   "confidence_available": false
+  },
+  {
+   "id": "model_beta",
+   "label": "Model Beta (synthetic)",
+   "version": "synthetic-1",
+   "confidence_available": false
+  }
+ ],
+ "size_bins": [
+  {
+   "id": "lt50",
+   "label": "Micro (<50 mm³)",
+   "min_mm3": 0,
+   "max_mm3": 50
+  },
+  {
+   "id": "50_200",
+   "label": "Medium (50–<200 mm³)",
+   "min_mm3": 50,
+   "max_mm3": 200
+  },
+  {
+   "id": "ge200",
+   "label": "Large (≥200 mm³)",
+   "min_mm3": 200,
+   "max_mm3": null
+  }
+ ],
+ "viewing_layout": {
+  "crop_mm": 40,
+  "default_plane": "axial",
+  "shared_window": true,
+  "enable_difference_pane": true,
+  "link_mode": "same_world_coord",
+  "primary_seed": 0
+ },
+ "metrics": {
+  "detection_rule_id": "overlap_ge_1vox_26conn_voronoi",
+  "min_overlap_vox": 1,
+  "sensitivity_coverages": [
+   0.1,
+   0.25
+  ],
+  "primary_overlap_metric": "3d_dice_pred_vs_pred",
+  "gate_verdicts": {
+   "model_alpha": {
+    "lt50": "QUARANTINE",
+    "50_200": "PASS",
+    "ge200": "PASS"
+   },
+   "model_beta": {
+    "lt50": "QUARANTINE",
+    "50_200": "QUARANTINE",
+    "ge200": "PASS"
+   }
+  }
+ },
+ "evidence_coverage": {
+  "per_model_condition": {
+   "model_alpha": {
+    "original": {
+     "present": 12,
+     "missing": 0,
+     "invalid": 0,
+     "original": 12,
+     "replayed": 0
+    },
+    "reconstructed": {
+     "present": 11,
+     "missing": 1,
+     "invalid": 0,
+     "original": 10,
+     "replayed": 1
+    }
+   },
+   "model_beta": {
+    "original": {
+     "present": 12,
+     "missing": 0,
+     "invalid": 0,
+     "original": 12,
+     "replayed": 0
+    },
+    "reconstructed": {
+     "present": 12,
+     "missing": 0,
+     "invalid": 0,
+     "original": 11,
+     "replayed": 1
+    }
+   }
+  }
+ },
+ "request_case": {
+  "supported": true,
+  "read_only": true,
+  "instructions_template": "python3 tools/request_case.py --run {frozen_run_id} --case {scan_id} --lesion {lesion_id} --model {model_id}"
+ },
+ "assets": {
+  "syn_scan_01_original": {
+   "path": "assets/syn_scan_01_original.nii.gz",
+   "role": "image",
+   "sha256": "2a4414972e929033e0f579e130c448923a31b487c2dff0b3c7024e035948e80f",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_01_reconstructed": {
+   "path": "assets/syn_scan_01_reconstructed.nii.gz",
+   "role": "image",
+   "sha256": "26369a40113099cdfe0eede676a1a841aba25421535ff434b01a975543252234",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_01_target": {
+   "path": "assets/syn_scan_01_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "db48cdb56b809b73b61b51665e189526d89580a4eab5ad311ce4548ccba1bfc6",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_01_model_alpha_original": {
+   "path": "assets/syn_scan_01_model_alpha_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "b74f371676953f6f08636ea96809543fce6b4a7db96a069b632d18e82bdc45f5",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_01_model_alpha_reconstructed": {
+   "path": "assets/syn_scan_01_model_alpha_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "b74f371676953f6f08636ea96809543fce6b4a7db96a069b632d18e82bdc45f5",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_01_model_beta_original": {
+   "path": "assets/syn_scan_01_model_beta_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "a3bc03bdb75f6deff7f50eebf56535d208583f2a41de751b21cf0d7267aa20a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_01_model_beta_reconstructed": {
+   "path": "assets/syn_scan_01_model_beta_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "a3bc03bdb75f6deff7f50eebf56535d208583f2a41de751b21cf0d7267aa20a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_02_original": {
+   "path": "assets/syn_scan_02_original.nii.gz",
+   "role": "image",
+   "sha256": "16adc4c031fc7f52c81caade00c02e43cec4e523b72b303b9c6caa152366bd98",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_02_reconstructed": {
+   "path": "assets/syn_scan_02_reconstructed.nii.gz",
+   "role": "image",
+   "sha256": "8afc70092eb7d33ae15f9f9bfa0d607d67567bcd664b6289c57f14c945904533",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_02_target": {
+   "path": "assets/syn_scan_02_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "8aa243e8ded977611358d250bd1f52f6f2d24d3f0a4393edd353f156e80f8fe9",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_02_model_alpha_original": {
+   "path": "assets/syn_scan_02_model_alpha_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "8aa243e8ded977611358d250bd1f52f6f2d24d3f0a4393edd353f156e80f8fe9",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_02_model_alpha_reconstructed": {
+   "path": "assets/syn_scan_02_model_alpha_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "8aa243e8ded977611358d250bd1f52f6f2d24d3f0a4393edd353f156e80f8fe9",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_02_model_beta_original": {
+   "path": "assets/syn_scan_02_model_beta_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "d660df203731d1edcd2d5497fe437966f806a7577b50a1f9af1a77db0f472ae8",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_02_model_beta_reconstructed": {
+   "path": "assets/syn_scan_02_model_beta_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "bb4de88e7d598463733daa98b2dac71982b3702cc8c420821773fabfadec25df",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_03_original": {
+   "path": "assets/syn_scan_03_original.nii.gz",
+   "role": "image",
+   "sha256": "1f48b48721ef6f71f0c7534e2f1666a5466d1e39774c9c187978f53c5cc693bf",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_03_reconstructed": {
+   "path": "assets/syn_scan_03_reconstructed.nii.gz",
+   "role": "image",
+   "sha256": "54bd32e201980df9bd1c45d7a6a758d556f1a76d66ed832a365bf176abfac0a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_03_target": {
+   "path": "assets/syn_scan_03_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "0ed932616f0f60f4f04954bbe23105d54c76866842bf76bd8bb40be1a68b2cdf",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_03_model_alpha_original": {
+   "path": "assets/syn_scan_03_model_alpha_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "39abf5ef9652369e7094d2419fa72e1479d9b41f1e12a3d337f890a9787fd793",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_03_model_alpha_reconstructed": {
+   "path": "assets/syn_scan_03_model_alpha_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "1b9c01083c404674ceb6fc535bb9f03679ec59eb773b6904ad749db7e1ac9d05",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_03_model_beta_original": {
+   "path": "assets/syn_scan_03_model_beta_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "834bb909dc2d9a91e14b647a76877c1346ea6f6628f6185a8a0a15cfee364197",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_03_model_beta_reconstructed": {
+   "path": "assets/syn_scan_03_model_beta_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "a3bc03bdb75f6deff7f50eebf56535d208583f2a41de751b21cf0d7267aa20a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_04_original": {
+   "path": "assets/syn_scan_04_original.nii.gz",
+   "role": "image",
+   "sha256": "31de4cdbee8c4a9142856bb013dc407c12520eea4fc7f138786237a2dab79ae0",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_04_reconstructed": {
+   "path": "assets/syn_scan_04_reconstructed.nii.gz",
+   "role": "image",
+   "sha256": "69b7d6c6605dbf2cd473400f2f8f7d3e6c5bab4fa5803da5a183ee63d9dcd213",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_04_target": {
+   "path": "assets/syn_scan_04_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "bf8ca5de5ea129f2fc5e475fe2e4bbe4eb9775813c6b6fc5c20df8bb5b0dd480",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_04_model_alpha_original": {
+   "path": "assets/syn_scan_04_model_alpha_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "5e0af24e3492616a22fa26f4e1839a3f21efa05340792943d7c2dd2ea0715fd3",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_04_model_alpha_reconstructed": {
+   "path": "assets/syn_scan_04_model_alpha_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "a3bc03bdb75f6deff7f50eebf56535d208583f2a41de751b21cf0d7267aa20a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_04_model_beta_original": {
+   "path": "assets/syn_scan_04_model_beta_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "a3bc03bdb75f6deff7f50eebf56535d208583f2a41de751b21cf0d7267aa20a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_04_model_beta_reconstructed": {
+   "path": "assets/syn_scan_04_model_beta_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "8241b3ad85b326a040e1dd59ac7dcc89b6c9dd5739a36291ece1d77f4b631e30",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_05_original": {
+   "path": "assets/syn_scan_05_original.nii.gz",
+   "role": "image",
+   "sha256": "54868380b12d5ed4c4f458efee253aa77f0775930a62e618e75482691e6100fd",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_05_reconstructed": {
+   "path": "assets/syn_scan_05_reconstructed.nii.gz",
+   "role": "image",
+   "sha256": "372dc6d5cf55227c05e0bef6e41771293f82293c61ac88ae9b0799430a684ff9",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_05_target": {
+   "path": "assets/syn_scan_05_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "cdbcdf729a89435e1bf4b575f62fceb4f6c57ec20b8fe8688d82feb34c4b38fb",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_05_model_alpha_original": {
+   "path": "assets/syn_scan_05_model_alpha_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "a3bc03bdb75f6deff7f50eebf56535d208583f2a41de751b21cf0d7267aa20a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_05_model_alpha_reconstructed": {
+   "path": "assets/syn_scan_05_model_alpha_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "0276390678a198d3e9b273183ac1685671a2880f2d296b7d4ad019ce818a503a",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_05_model_beta_original": {
+   "path": "assets/syn_scan_05_model_beta_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "0276390678a198d3e9b273183ac1685671a2880f2d296b7d4ad019ce818a503a",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_05_model_beta_reconstructed": {
+   "path": "assets/syn_scan_05_model_beta_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "2846c30e2a5b05703599c94fca874a69058862b5cc09d272b43bdd1b72de3a71",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_06_original": {
+   "path": "assets/syn_scan_06_original.nii.gz",
+   "role": "image",
+   "sha256": "5a6a9f6a8e5b1369ed337fdaecc3bc4100b6301d377a356677306fb7cc5c263a",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_06_reconstructed": {
+   "path": "assets/syn_scan_06_reconstructed.nii.gz",
+   "role": "image",
+   "sha256": "353c031bbe58813d01bfd47f09efb63246e674fcd3519e39c39e6ce9d3643557",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_06_target": {
+   "path": "assets/syn_scan_06_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "4ae3abadc3c3a1fe868795df2d3aa0008ce1e1499b8e04bb4da0566a74a15778",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_06_model_alpha_original": {
+   "path": "assets/syn_scan_06_model_alpha_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "a3bc03bdb75f6deff7f50eebf56535d208583f2a41de751b21cf0d7267aa20a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_06_model_alpha_reconstructed": {
+   "path": "assets/syn_scan_06_model_alpha_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "a3bc03bdb75f6deff7f50eebf56535d208583f2a41de751b21cf0d7267aa20a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_06_model_beta_original": {
+   "path": "assets/syn_scan_06_model_beta_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "874cd4bb6bf7255a48482a63ca915197cc6270d5ad5ea9654c80a5fa11e634f7",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_06_model_beta_reconstructed": {
+   "path": "assets/syn_scan_06_model_beta_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "a3bc03bdb75f6deff7f50eebf56535d208583f2a41de751b21cf0d7267aa20a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_07_original": {
+   "path": "assets/syn_scan_07_original.nii.gz",
+   "role": "image",
+   "sha256": "2a6d4bb5eba86b9447e9b40dabef1c6f6532d1c3d6e43ba348922aba7e8929b7",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_07_reconstructed": {
+   "path": "assets/syn_scan_07_reconstructed.nii.gz",
+   "role": "image",
+   "sha256": "b79c82ac79f08b8d178c5842d1e4676c021c2f9f298e63ba30568ec574a0c9cb",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_07_target": {
+   "path": "assets/syn_scan_07_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "7f71e5933ef8f6fa775d47299b6a2b5cf2b7c4064a6c6c0e456c9de0480e398d",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_07_model_alpha_original": {
+   "path": "assets/syn_scan_07_model_alpha_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "7f71e5933ef8f6fa775d47299b6a2b5cf2b7c4064a6c6c0e456c9de0480e398d",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_07_model_beta_original": {
+   "path": "assets/syn_scan_07_model_beta_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "8e47e4cb2ca44d43179e0d6576ab50629544f9887adfbf54fcb9ef0110659a33",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_07_model_beta_reconstructed": {
+   "path": "assets/syn_scan_07_model_beta_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "7e4a3e365224edd87ed081fef699acf741d01fe757a3c5727b8417c3a5cee34e",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_08_original": {
+   "path": "assets/syn_scan_08_original.nii.gz",
+   "role": "image",
+   "sha256": "6ab8c8517c4445120010d9b8772076bb81d4b2a24e693ccaff9fa5e00f80a9af",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_08_reconstructed": {
+   "path": "assets/syn_scan_08_reconstructed.nii.gz",
+   "role": "image",
+   "sha256": "dab51a450ee950e98b37aed249bda3df8f064de07a4a9b85cc0a7d497267310e",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_08_target": {
+   "path": "assets/syn_scan_08_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "31833fe9bbce77b38080d2a7b7df5631279c5cfa20c96df63228f790010d5b7a",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_08_model_alpha_original": {
+   "path": "assets/syn_scan_08_model_alpha_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "8268014296f12e1abd7d4ed8faeb20729e838fef5d0a7b56bf3cbcc5344da7df",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_08_model_alpha_reconstructed": {
+   "path": "assets/syn_scan_08_model_alpha_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "8e9953fd5c51de53eb69b8e5a777c83e2921863450f30d03dea0019ff01fc607",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_08_model_beta_original": {
+   "path": "assets/syn_scan_08_model_beta_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "6de5f5e4f1d67047072e6629a421da08ee465ca6a463621f2940b539c979441f",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_08_model_beta_reconstructed": {
+   "path": "assets/syn_scan_08_model_beta_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "f3d33c858587a0fa7b265ea279d126197f626b0c0ab29ea865a4475c3a9f9a61",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_09_original": {
+   "path": "assets/syn_scan_09_original.nii.gz",
+   "role": "image",
+   "sha256": "63b66f1a23d21f613ea2ccc26ff122730673b3cbc0bdb3f5075dc486575dacb2",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_09_reconstructed": {
+   "path": "assets/syn_scan_09_reconstructed.nii.gz",
+   "role": "image",
+   "sha256": "626d7850e879b40524ed51d839eb9fbf7cdc550a4711f391ccba6bb59a61e920",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_09_target": {
+   "path": "assets/syn_scan_09_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "7ee3abfdec805b363aa7da1d3037d9616b930cc4e567d7de96b5dc4fbe76b177",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_09_model_alpha_original": {
+   "path": "assets/syn_scan_09_model_alpha_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "c19d22be418c89ff591f7ef95ca7def19f9f85728d32a15d95664ef6599f5809",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_09_model_alpha_reconstructed": {
+   "path": "assets/syn_scan_09_model_alpha_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "29d20c73ef5445ea609d4f8de6b7048f4e4ec97ef3e61f2ce3d353aa2129efe0",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_09_model_beta_original": {
+   "path": "assets/syn_scan_09_model_beta_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "6e213eada912e976cc8dccfa6b3ac1b55ed1921b2f2cf6a6a089b071c08a3539",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_09_model_beta_reconstructed": {
+   "path": "assets/syn_scan_09_model_beta_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "7d26507b154c4c3ef2b3e2d1b902f0c661116504ff50fdfe7b43d89c8a919f56",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_11_original": {
+   "path": "assets/syn_scan_11_original.nii.gz",
+   "role": "image",
+   "sha256": "30966c4dd4bbf800d53f554b6fb3bfaf5e7ee6283286a2f7f10311168f8c900a",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_11_reconstructed": {
+   "path": "assets/syn_scan_11_reconstructed.nii.gz",
+   "role": "image",
+   "sha256": "1ceb4e246603cab644cadfdcd216a52655cd8ef099ec1644378d24ae974dd242",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_11_target": {
+   "path": "assets/syn_scan_11_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "2c754b1060c0c2e4b05b495bcb45221f97fa1848250d05160a38353da6c12fe2",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_11_model_alpha_original": {
+   "path": "assets/syn_scan_11_model_alpha_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "2c754b1060c0c2e4b05b495bcb45221f97fa1848250d05160a38353da6c12fe2",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_11_model_alpha_reconstructed": {
+   "path": "assets/syn_scan_11_model_alpha_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "ffe76a4c4e91614adba5801f036fbcf1a7d34cc3bee731960dedd86f25014be3",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_11_model_beta_original": {
+   "path": "assets/syn_scan_11_model_beta_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "a3bc03bdb75f6deff7f50eebf56535d208583f2a41de751b21cf0d7267aa20a1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_11_model_beta_reconstructed": {
+   "path": "assets/syn_scan_11_model_beta_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "805e8a48dd08e5f5c1439fd29d22f7fa475a54f5113866eb61c6f51d47e8c686",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_12_original": {
+   "path": "assets/syn_scan_12_original.nii.gz",
+   "role": "image",
+   "sha256": "806c8337416581d8b9c5524990480ff573ade97a79aec28973b9e086de9f0f9d",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_12_reconstructed": {
+   "path": "assets/syn_scan_12_reconstructed.nii.gz",
+   "role": "image",
+   "sha256": "881dc0b767a3c0f1d79450f2fd55cf2efec890b8c957c139d41307c1e6b4adee",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_12_target": {
+   "path": "assets/syn_scan_12_target.nii.gz",
+   "role": "target_mask",
+   "sha256": "7c15c31c8c6018abf0327d8ede0aaaefaee6a018ac646167fd046d9cecdafbb1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_12_model_alpha_original": {
+   "path": "assets/syn_scan_12_model_alpha_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "7c15c31c8c6018abf0327d8ede0aaaefaee6a018ac646167fd046d9cecdafbb1",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_12_model_alpha_reconstructed": {
+   "path": "assets/syn_scan_12_model_alpha_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "d2697a141c1a76b52dd1abb5430e373dbf2dfa10325c094cf5bd87b343df1846",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_12_model_beta_original": {
+   "path": "assets/syn_scan_12_model_beta_original.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "2c49b3630dc0e66d54d13949f0fa25092786ce19fea3e6cc9ea5e9494aa3a110",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  },
+  "syn_scan_12_model_beta_reconstructed": {
+   "path": "assets/syn_scan_12_model_beta_reconstructed.nii.gz",
+   "role": "prediction_mask",
+   "sha256": "c2111e6dcd512a15c83fd3fda891575791ee04ef6e2aaf9684101818d61e6bbd",
+   "dims": [
+    32,
+    32,
+    24
+   ],
+   "pixDims": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "affine": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "spatial_units": "mm",
+   "format": "nifti"
+  }
+ },
+ "rows_file": "rows.json",
+ "rows": [],
+ "synthetic": true
+}

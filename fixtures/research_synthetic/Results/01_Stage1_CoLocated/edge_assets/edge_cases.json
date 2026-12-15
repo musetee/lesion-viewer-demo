@@ -1,0 +1,224 @@
+{
+ "reference_affine": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "reference_dims": [
+  32,
+  32,
+  24
+ ],
+ "cases": [
+  {
+   "id": "all_zero_mask",
+   "expected": "all_zero_mask",
+   "asset": {
+    "path": "edge_assets/all_zero_mask.nii.gz",
+    "role": "prediction_mask",
+    "sha256": "cb88891c5f976d3263f7d0b5e49335f60d680f0e909ea327a3827c791416227f",
+    "dims": [
+     32,
+     32,
+     24
+    ],
+    "pixDims": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "affine": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spatial_units": "mm",
+    "format": "nifti"
+   }
+  },
+  {
+   "id": "shifted_affine_mask",
+   "expected": "affine_mismatch",
+   "asset": {
+    "path": "edge_assets/shifted_affine_mask.nii.gz",
+    "role": "prediction_mask",
+    "sha256": "8569d450919cd5f6395668c103c1c9601a378772c52558e332db8077d3231db4",
+    "dims": [
+     32,
+     32,
+     24
+    ],
+    "pixDims": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "affine": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      40.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spatial_units": "mm",
+    "format": "nifti"
+   }
+  },
+  {
+   "id": "changed_hash_mask",
+   "expected": "sha256_mismatch",
+   "asset": {
+    "path": "edge_assets/changed_hash_mask.nii.gz",
+    "role": "prediction_mask",
+    "sha256": "31833fe9bbce77b38080d2a7b7df5631279c5cfa20c96df63228f790010d5b7a",
+    "dims": [
+     32,
+     32,
+     24
+    ],
+    "pixDims": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "affine": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spatial_units": "mm",
+    "format": "nifti"
+   },
+   "actual_sha256": "64eacdf427203dd731c1f83a3d7f868bccef0538224fc7c469f8bcb8eae5833b"
+  },
+  {
+   "id": "many_205_components",
+   "expected": "205_components_not_truncated",
+   "asset": {
+    "path": "edge_assets/many_205_components.nii.gz",
+    "role": "prediction_mask",
+    "sha256": "b61101a700345e65c4c1ce34497ece5691179160d7c9a4122fa26c19b66bac0d",
+    "dims": [
+     32,
+     32,
+     24
+    ],
+    "pixDims": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "affine": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "spatial_units": "mm",
+    "format": "nifti"
+   }
+  }
+ ]
+}

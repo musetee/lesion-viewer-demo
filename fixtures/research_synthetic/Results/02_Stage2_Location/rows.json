@@ -1,0 +1,617 @@
+[
+ {
+  "pair_id": "syn_site_01|deep_wm_vs_periventricular|r0",
+  "participant_id": "synthetic_site_01",
+  "scan_id": "syn_site_01",
+  "lesion_id": "site_01",
+  "seed": 0,
+  "size_bin": "lt50",
+  "gt_vol_mm3": 27.0,
+  "change_label": null,
+  "recorded_vol_delta_mm3": null,
+  "source_row_keys": {
+   "model_alpha": "SYNTHETIC:syn_site_01:model_alpha:r0",
+   "model_beta": "SYNTHETIC:syn_site_01:model_beta:r0"
+  },
+  "conditions": {
+   "deep_wm": {
+    "image_asset_id": "syn_site_01_deep_wm",
+    "target_mask_asset_id": "syn_site_01_deep_wm_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     9,
+     20,
+     12
+    ],
+    "target_center_mm": [
+     9.0,
+     20.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     9.0,
+     20.0,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      8,
+      19,
+      11
+     ],
+     [
+      10,
+      21,
+      13
+     ]
+    ]
+   },
+   "periventricular": {
+    "image_asset_id": "syn_site_01_periventricular",
+    "target_mask_asset_id": "syn_site_01_periventricular_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     18,
+     13,
+     11
+    ],
+    "target_center_mm": [
+     18.0,
+     13.0,
+     11.0
+    ],
+    "target_centroid_vox": [
+     18.0,
+     13.0,
+     11.0
+    ],
+    "target_bbox_vox": [
+     [
+      17,
+      12,
+      10
+     ],
+     [
+      19,
+      14,
+      12
+     ]
+    ]
+   }
+  },
+  "models": {
+   "model_alpha": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "deep_wm": {
+      "pred_mask_asset_id": "syn_site_01_deep_wm_model_alpha",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 18,
+      "ref_dice": 0.666667,
+      "pred_vol_mm3": 27.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "periventricular": {
+      "pred_mask_asset_id": "syn_site_01_periventricular_model_alpha",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "orig_only",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": null,
+     "recon_hit": null,
+     "outcome": "unknown",
+     "seeds_used": [],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "orig_only",
+     "req_vox_10pct": 3,
+     "cov25_outcome": "orig_only",
+     "req_vox_25pct": 7
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "disabled",
+     "reason": "different_physical_sites",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   },
+   "model_beta": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "deep_wm": {
+      "pred_mask_asset_id": "syn_site_01_deep_wm_model_beta",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "periventricular": {
+      "pred_mask_asset_id": "syn_site_01_periventricular_model_beta",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_miss",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": null,
+     "recon_hit": null,
+     "outcome": "unknown",
+     "seeds_used": [],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_miss",
+     "req_vox_10pct": 3,
+     "cov25_outcome": "both_miss",
+     "req_vox_25pct": 7
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "disabled",
+     "reason": "different_physical_sites",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   }
+  }
+ },
+ {
+  "pair_id": "syn_site_02|deep_wm_vs_periventricular|r0",
+  "participant_id": "synthetic_site_02",
+  "scan_id": "syn_site_02",
+  "lesion_id": "site_02",
+  "seed": 0,
+  "size_bin": "50_200",
+  "gt_vol_mm3": 75.0,
+  "change_label": null,
+  "recorded_vol_delta_mm3": null,
+  "source_row_keys": {
+   "model_alpha": "SYNTHETIC:syn_site_02:model_alpha:r0",
+   "model_beta": "SYNTHETIC:syn_site_02:model_beta:r0"
+  },
+  "conditions": {
+   "deep_wm": {
+    "image_asset_id": "syn_site_02_deep_wm",
+    "target_mask_asset_id": "syn_site_02_deep_wm_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     10,
+     21,
+     13
+    ],
+    "target_center_mm": [
+     10.0,
+     21.0,
+     13.0
+    ],
+    "target_centroid_vox": [
+     10.0,
+     21.0,
+     13.0
+    ],
+    "target_bbox_vox": [
+     [
+      8,
+      19,
+      12
+     ],
+     [
+      12,
+      23,
+      14
+     ]
+    ]
+   },
+   "periventricular": {
+    "image_asset_id": "syn_site_02_periventricular",
+    "target_mask_asset_id": "syn_site_02_periventricular_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     19,
+     14,
+     10
+    ],
+    "target_center_mm": [
+     19.0,
+     14.0,
+     10.0
+    ],
+    "target_centroid_vox": [
+     19.0,
+     14.0,
+     10.0
+    ],
+    "target_bbox_vox": [
+     [
+      17,
+      12,
+      9
+     ],
+     [
+      21,
+      16,
+      11
+     ]
+    ]
+   }
+  },
+  "models": {
+   "model_alpha": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "deep_wm": {
+      "pred_mask_asset_id": "syn_site_02_deep_wm_model_alpha",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 60,
+      "ref_dice": 0.8,
+      "pred_vol_mm3": 75.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "periventricular": {
+      "pred_mask_asset_id": "syn_site_02_periventricular_model_alpha",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 60,
+      "ref_dice": 0.8,
+      "pred_vol_mm3": 75.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": null,
+     "recon_hit": null,
+     "outcome": "unknown",
+     "seeds_used": [],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 8,
+     "cov25_outcome": "both_hit",
+     "req_vox_25pct": 19
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "disabled",
+     "reason": "different_physical_sites",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   },
+   "model_beta": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "deep_wm": {
+      "pred_mask_asset_id": "syn_site_02_deep_wm_model_beta",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 60,
+      "ref_dice": 0.8,
+      "pred_vol_mm3": 75.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "periventricular": {
+      "pred_mask_asset_id": "syn_site_02_periventricular_model_beta",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "orig_only",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": null,
+     "recon_hit": null,
+     "outcome": "unknown",
+     "seeds_used": [],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "orig_only",
+     "req_vox_10pct": 8,
+     "cov25_outcome": "orig_only",
+     "req_vox_25pct": 19
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "disabled",
+     "reason": "different_physical_sites",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   }
+  }
+ },
+ {
+  "pair_id": "syn_site_03|deep_wm_vs_periventricular|r0",
+  "participant_id": "synthetic_site_03",
+  "scan_id": "syn_site_03",
+  "lesion_id": "site_03",
+  "seed": 0,
+  "size_bin": "ge200",
+  "gt_vol_mm3": 245.0,
+  "change_label": null,
+  "recorded_vol_delta_mm3": null,
+  "source_row_keys": {
+   "model_alpha": "SYNTHETIC:syn_site_03:model_alpha:r0",
+   "model_beta": "SYNTHETIC:syn_site_03:model_beta:r0"
+  },
+  "conditions": {
+   "deep_wm": {
+    "image_asset_id": "syn_site_03_deep_wm",
+    "target_mask_asset_id": "syn_site_03_deep_wm_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     9,
+     19,
+     12
+    ],
+    "target_center_mm": [
+     9.0,
+     19.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     9.0,
+     19.0,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      6,
+      16,
+      10
+     ],
+     [
+      12,
+      22,
+      14
+     ]
+    ]
+   },
+   "periventricular": {
+    "image_asset_id": "syn_site_03_periventricular",
+    "target_mask_asset_id": "syn_site_03_periventricular_target",
+    "target_label_id": 1,
+    "target_center_vox": [
+     20,
+     12,
+     12
+    ],
+    "target_center_mm": [
+     20.0,
+     12.0,
+     12.0
+    ],
+    "target_centroid_vox": [
+     20.0,
+     12.0,
+     12.0
+    ],
+    "target_bbox_vox": [
+     [
+      17,
+      9,
+      10
+     ],
+     [
+      23,
+      15,
+      14
+     ]
+    ]
+   }
+  },
+  "models": {
+   "model_alpha": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "deep_wm": {
+      "pred_mask_asset_id": "syn_site_03_deep_wm_model_alpha",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 210,
+      "ref_dice": 0.857143,
+      "pred_vol_mm3": 245.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "periventricular": {
+      "pred_mask_asset_id": "syn_site_03_periventricular_model_alpha",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 210,
+      "ref_dice": 0.857143,
+      "pred_vol_mm3": 245.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "both_hit",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": null,
+     "recon_hit": null,
+     "outcome": "unknown",
+     "seeds_used": [],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "both_hit",
+     "req_vox_10pct": 25,
+     "cov25_outcome": "both_hit",
+     "req_vox_25pct": 62
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "disabled",
+     "reason": "different_physical_sites",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   },
+   "model_beta": {
+    "model_version": "synthetic-1",
+    "rule_id": "overlap_ge_1vox_26conn_voronoi",
+    "conditions": {
+     "deep_wm": {
+      "pred_mask_asset_id": "syn_site_03_deep_wm_model_beta",
+      "matched_comp_id": null,
+      "reported_hit": false,
+      "overlap_vox": 0,
+      "ref_dice": 0.0,
+      "pred_vol_mm3": null,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     },
+     "periventricular": {
+      "pred_mask_asset_id": "syn_site_03_periventricular_model_beta",
+      "matched_comp_id": 1,
+      "reported_hit": true,
+      "overlap_vox": 210,
+      "ref_dice": 0.857143,
+      "pred_vol_mm3": 245.0,
+      "confidence_available": false,
+      "max_prob": null,
+      "mean_prob": null,
+      "provenance": "original",
+      "availability": "present",
+      "invalid_reason": null,
+      "retrieval_cmd": null
+     }
+    },
+    "detection_outcome": "recon_only",
+    "single_voxel_hit": false,
+    "majority_3seed_decision": {
+     "orig_hit": null,
+     "recon_hit": null,
+     "outcome": "unknown",
+     "seeds_used": [],
+     "has_single_mask": false
+    },
+    "sensitivity": {
+     "cov10_outcome": "recon_only",
+     "req_vox_10pct": 25,
+     "cov25_outcome": "recon_only",
+     "req_vox_25pct": 62
+    },
+    "overlap_3d_dice": {
+     "value": null,
+     "status": "disabled",
+     "reason": "different_physical_sites",
+     "intersection_vox": null,
+     "vol_a_vox": null,
+     "vol_b_vox": null,
+     "extends_outside_target": null
+    },
+    "discrepancies": []
+   }
+  }
+ }
+]

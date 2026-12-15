@@ -99,12 +99,16 @@ function normalizeLabelCode(rawVal) {
   return r >= 1 && r <= 5 ? r : 1
 }
 
-export function extractConnectedComponents(maskImg, dims, hdr, maxComponents = 200) {
+// Smallest label array that can hold ids up to maxId without wrapping.
+function labelArray(size, maxId) {
+  return maxId <= 255 ? new Uint8Array(size) : maxId <= 65535 ? new Uint16Array(size) : new Int32Array(size)
+}
+
+export function extractConnectedComponents(maskImg, dims, hdr, maxComponents = Infinity) {
   const [nx, ny, nz] = dims
   const sy = nx, sz = nx * ny, N = nx * ny * nz
   const gt = new Uint8Array(N)
-  const lid = new Uint8Array(N)
-  if (!maskImg) return { gt, lid, components: [] }
+  if (!maskImg) return { gt, lid: new Uint8Array(N), components: [], component_count: 0, truncated: false }
 
   const visited = new Uint8Array(N)
   const queue = new Int32Array(Math.min(N, 65536))
@@ -154,6 +158,7 @@ export function extractConnectedComponents(maskImg, dims, hdr, maxComponents = 2
 
   comps.sort((a, b) => b.count - a.count)
   const kept = comps.slice(0, maxComponents)
+  const lid = labelArray(N, kept.length)
   kept.forEach((c, idx) => {
     const idNum = idx + 1
     c.index = idNum
@@ -162,7 +167,7 @@ export function extractConnectedComponents(maskImg, dims, hdr, maxComponents = 2
       lid[vi] = idNum
     }
   })
-  return { gt, lid, components: kept }
+  return { gt, lid, components: kept, component_count: comps.length, truncated: kept.length < comps.length }
 }
 
 export function buildLocalDataset({ caseId, hdr, expertImg, aiImg }) {
@@ -172,7 +177,8 @@ export function buildLocalDataset({ caseId, hdr, expertImg, aiImg }) {
   const ai = extractConnectedComponents(aiImg, dims, hdr)
 
   const prob = new Uint8Array(N)
-  const pid = new Uint8Array(N)
+  // Every AI component is either matched to an expert lesion or listed after them, which bounds the ids.
+  const pid = labelArray(N, exp.components.length + ai.components.length)
   const aiUsed = new Set()
 
   const lesions = exp.components.map((c) => {
@@ -191,10 +197,11 @@ export function buildLocalDataset({ caseId, hdr, expertImg, aiImg }) {
     if (bestAi) {
       aiUsed.add(bestAi.index)
       const dice = (2 * bestOverlap) / (c.count + bestAi.count)
-      for (const vi of bestAi.voxels) { prob[vi] = Math.round(Math.max(0.5, dice) * 100); pid[vi] = c.index }
-      aiRec = { confidence: Math.round(dice * 1000) / 1000, pred_type: TYPE_KEYS[bestAi.code] || 'new', pred_type_code: bestAi.code, detected: true }
+      // A binary mask carries no probability: 100 keeps every predicted voxel above any display threshold.
+      for (const vi of bestAi.voxels) { prob[vi] = 100; pid[vi] = c.index }
+      aiRec = { confidence: null, confidence_available: false, ref_dice: Math.round(dice * 1000) / 1000, pred_type: TYPE_KEYS[bestAi.code] || 'new', pred_type_code: bestAi.code, detected: true }
     } else {
-      aiRec = { confidence: 0, pred_type: null, pred_type_code: 0, detected: false }
+      aiRec = { confidence: null, confidence_available: false, ref_dice: 0, pred_type: null, pred_type_code: 0, detected: false }
     }
     return {
       id: `L${String(c.index).padStart(2, '0')}`,
@@ -212,16 +219,16 @@ export function buildLocalDataset({ caseId, hdr, expertImg, aiImg }) {
   const fps = []
   let nextIdx = lesions.length + 1
   for (const ac of ai.components) {
-    if (aiUsed.has(ac.index) || nextIdx > 250) continue
+    if (aiUsed.has(ac.index)) continue
     const idx = nextIdx++
-    for (const vi of ac.voxels) { prob[vi] = 85; pid[vi] = idx }
+    for (const vi of ac.voxels) { prob[vi] = 100; pid[vi] = idx }
     fps.push({
       id: `AI${String(fps.length + 1).padStart(2, '0')}`,
       index: idx,
       volume_mm3: Math.round(ac.volMm3 * 10) / 10,
       centroid_vox: ac.centroid_vox.map((x) => Math.round(x * 10) / 10),
       centroid_mm: ac.centroid_mm.map((x) => Math.round(x * 10) / 10),
-      ai: { confidence: 0.85, pred_type: TYPE_KEYS[ac.code] || 'new', pred_type_code: ac.code, detected: true }
+      ai: { confidence: null, confidence_available: false, pred_type: TYPE_KEYS[ac.code] || 'new', pred_type_code: ac.code, detected: true }
     })
   }
 

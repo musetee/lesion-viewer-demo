@@ -1,6 +1,9 @@
 // Lesion Change Viewer - SYNTHETIC DEMO. All data is synthetic / public template. Not for clinical use.
 import { t, initLang, setLang, getLang, LANGS, DICTS, HTML_LANG, i18nWarnings } from './i18n.js'
 import { wireLocalLoader } from './local_loader.js'
+import * as researchSchema from './research/schema.js'
+import * as researchImaging from './research/imaging.js'
+import { mountResearchMode } from './research/ui.js'
 import { Niivue, NVImage, NVMesh, SLICE_TYPE, MULTIPLANAR_TYPE, SHOW_RENDER, cmapper } from '@niivue/niivue'
 
 const APP_VERSION = '1.2.0'
@@ -47,7 +50,7 @@ let wlDefault = [0, 135], wlFlairPreset = [22, 112], localMode = false
 const state = {
   mode: 'side', view: 'axial', source: 'ai', style: 'outline', labOp: 0.85, thr: 0.5, selected: null,
   filter: 'all', corr: null, zoomOn: true, zoom: 2, hold: false, radiological: true,
-  tp3d: 'both', brain: 'glass', spin: false, armed: false, flickerOn: true, flickerPhase: 0,
+  tp3d: 'both', brain: 'glass', spin: false, armed: false, flickerOn: true, flickerPhase: 0, researchMode: false,
   verdicts: {}, // id -> {verdict, reader_type, comment}
   missed: [], readerId: '', elapsedBase: 0, sessionStart: new Date()
 }
@@ -89,9 +92,9 @@ async function initViewers() {
 }
 
 // ---------------------------------------------------------------- label composition
-const aiTypeByIndex = new Uint8Array(256)
+let aiTypeByIndex
 function refreshAiTypeMap() {
-  aiTypeByIndex.fill(0)
+  aiTypeByIndex = new Uint8Array(rowsAll.reduce((m, r) => Math.max(m, r.index), 0) + 1) // local cases can exceed 255 ids
   rowsAll.forEach((r) => { aiTypeByIndex[r.index] = r.ai.pred_type_code || 0 })
 }
 refreshAiTypeMap()
@@ -314,7 +317,18 @@ function currentVox() {
 
 // ---------------------------------------------------------------- table
 const typeChip = (code) => `<span class="ty"><s style="background:${rgb(TYPE[code].color)}"></s>${typeName(TYPE[code].key)}</span>`
+// A binary mask has no confidence, so the threshold does not apply: overlap alone decides detected or missed.
+function aiCallBinary(r) {
+  const type = r.ai.pred_type_code ? typeName(TYPE[r.ai.pred_type_code].key) : ''
+  const span = (cls, text) => `<span class="${cls}" title="${t('ai.conf_unavail')}">${text}</span>`
+  if (r.kind === 'fp') return { html: span('ai-fp', t('ai.aionly', { type, c: '' }).trim()), cls: '', status: 'ai_only' }
+  if (!r.ai.detected) return { html: span('ai-miss', `✗ ${t('ai.missed')}`), cls: '', status: 'missed' }
+  const found = t('ai.detected_bin') + (r.ai.ref_dice != null ? ` (ref Dice ${r.ai.ref_dice.toFixed(3)})` : '')
+  if (r.ai.pred_type_code !== r.type_code) return { html: span('ai-warn', `⚠ ${found} · ${t('ai.called', { type, c: '' }).trim()}`), cls: '', status: 'type_mismatch' }
+  return { html: span('ai-ok', `✓ ${found}`), cls: '', status: 'match' }
+}
 function aiCall(r) {
+  if (r.ai.confidence_available === false || r.ai.confidence === null) return aiCallBinary(r)
   const c = r.ai.confidence, th = state.thr
   if (r.kind === 'fp') {
     if (c < th) return { html: `<span class="hint">${t('ai.below', { c: c.toFixed(2) })}</span>`, cls: 'dim', status: 'below_threshold' }
@@ -398,8 +412,11 @@ function renderTable() {
   renderChips()
   const pos = rows.findIndex((r) => r.id === state.selected)
   $('#navPos').textContent = navText(pos, rows.length)
-  $('#thrVal').textContent = state.thr.toFixed(2)
-  $('#thrSummary').innerHTML = t('thr.summary', { thr: `<b>${state.thr.toFixed(2)}</b>`, det: `<b>${det}/${lesions.length}</b>`, match: `<b>${match}</b>`, ai: `<b>${aiOnly}</b>` })
+  const noConf = localMode && rowsAll.some((r) => r.ai.confidence_available === false)
+  const thrText = noConf ? '–' : state.thr.toFixed(2)
+  $('#thr').disabled = noConf
+  $('#thrVal').textContent = thrText
+  $('#thrSummary').innerHTML = (noConf ? `${t('ai.conf_unavail')}<br>` : '') + t('thr.summary', { thr: `<b>${thrText}</b>`, det: `<b>${det}/${lesions.length}</b>`, match: `<b>${match}</b>`, ai: `<b>${aiOnly}</b>` })
 }
 
 function select(id, opts = {}) {
@@ -619,6 +636,7 @@ function wire() {
   const help = $('#help')
   $('#helpBtn').onclick = (e) => { e.currentTarget.focus(); toggleHelp() }
   $('#helpClose').onclick = closeHelp
+  $('#researchBtn').onclick = () => (state.researchMode ? closeResearchMode() : openResearchMode())
   $('#helpBackdrop').onclick = closeHelp
   help.onclick = (e) => {
     if (e.target !== help) return
@@ -672,6 +690,29 @@ function wire() {
   for (const e of ['#stageWrap', '#paneA', '#paneB', '#stage3']) ro.observe($(e))
   setInterval(() => { tickTimer(); syncWL(); updateStatus() }, 250)
 }
+
+// ---------------------------------------------------------------- Research Mode (mounted on first use)
+let research = null
+function showResearch(on) {
+  state.researchMode = on
+  $('main').hidden = on; $('#foot').hidden = on; $('#researchRoot').hidden = !on
+}
+function openResearchMode() {
+  research ??= mountResearchMode({
+    container: $('#researchRoot'), onExitToDemo: closeResearchMode, niivueCtor: Niivue, nvImageCtor: NVImage,
+    deps: { schema: researchSchema, imaging: researchImaging }
+  })
+  setHold(false) // the Space keyup will not reach the demo any more
+  showResearch(true)
+  research.show()
+}
+function closeResearchMode() {
+  if (!state.researchMode) return
+  research.hide()
+  showResearch(false)
+  resizeAll()
+}
+const wantsResearch = () => location.hash === '#research' || new URLSearchParams(location.search).get('mode') === 'research'
 
 // ---------------------------------------------------------------- reader-UX helpers
 function setStyle(st) {
@@ -734,8 +775,9 @@ function toggleHelp() { helpOpen() ? closeHelp() : openHelp() }
 const isTyping = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range' && e.target.type !== 'radio' && e.target.type !== 'checkbox'
 const otherModalOpen = () => $('dialog[open][aria-modal="true"]:not(#help)') ||
   (CSS.supports('selector(:modal)') && $('dialog:modal:not(#help)'))
-function onKeyUp(e) { if (e.code === 'Space') setHold(false) }
+function onKeyUp(e) { if (state.researchMode) return; if (e.code === 'Space') setHold(false) }
 function onKey(e) {
+  if (state.researchMode) return
   if (otherModalOpen()) return
   const k = e.key, isHelpKey = k === '?' || (k === '/' && e.shiftKey)
   if (helpOpen() && k === 'Tab') {
@@ -761,7 +803,7 @@ function onKey(e) {
   else if (lower === 'u') nextUnreviewed()
   else if (lower === 'a' && state.selected) setVerdict(state.selected, 'agree', { auto: true })
   else if (lower === 'd' && state.selected) setVerdict(state.selected, 'disagree', {})
-  else if (k === '[' || k === ']') { const t = Math.max(0, Math.min(1, Math.round((state.thr + (k === ']' ? 0.05 : -0.05)) * 100) / 100)); $('#thr').value = t; $('#thr').dispatchEvent(new Event('input')) }
+  else if ((k === '[' || k === ']') && !$('#thr').disabled) { const t = Math.max(0, Math.min(1, Math.round((state.thr + (k === ']' ? 0.05 : -0.05)) * 100) / 100)); $('#thr').value = t; $('#thr').dispatchEvent(new Event('input')) }
   else if (lower === 'o') setStyle(state.style === 'outline' ? 'fill' : 'outline')
   else if (lower === 'z') { state.zoomOn = !state.zoomOn; applyFocus() }
   else if (lower === 'w') setWL(0, 135)
@@ -856,7 +898,8 @@ async function main() {
   requestAnimationFrame(ovLoop)
   const repId = pickRepresentative()
   if (repId) select(repId, { scroll: getComputedStyle($('main')).flexDirection === 'row' }) // open on a representative changing lesion
-  window.__lcv = { state, nvA, nvB, get nv3() { return nv3 }, setMode, select, rebuildLabels, get rowsAll() { return rowsAll }, buildFeedback, importFeedback, i18n: { t, setLang: (l) => { setLang(l); applyI18n() }, getLang, DICTS, warnings: i18nWarnings, LANGS }, setView, showFrame, step, nextUnreviewed, displayRows, setStyle, setHold, applyFocus, setWL, xhairInfo: () => xh, rep: pickRepresentative, ready: true }
+  window.__lcv = { state, nvA, nvB, get nv3() { return nv3 }, setMode, select, rebuildLabels, get rowsAll() { return rowsAll }, buildFeedback, importFeedback, i18n: { t, setLang: (l) => { setLang(l); applyI18n() }, getLang, DICTS, warnings: i18nWarnings, LANGS }, setView, showFrame, step, nextUnreviewed, displayRows, setStyle, setHold, applyFocus, setWL, xhairInfo: () => xh, rep: pickRepresentative, openResearchMode, closeResearchMode, ready: true }
+  if (wantsResearch()) openResearchMode()
 }
 // ---------------------------------------------------------------- i18n application
 function renderHelp() {
