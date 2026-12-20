@@ -327,6 +327,7 @@ export function filterResearchRows(rows, filters = {}, reviewStore = null, manif
 // ---------------------------------------------------------------- navigation
 
 const idsOf = (rows) => rows.map((r) => (typeof r === 'string' ? r : r.pair_id))
+const canStepTo = (row, modelId) => typeof row === 'string' || !!row.models?.[modelId]
 
 // One plain object per mounted UI. `rows` arguments are the rows currently listed in Batch Review.
 export function createNavigationState(initial = {}) {
@@ -382,8 +383,8 @@ export function createNavigationState(initial = {}) {
     nextUnreviewed(rows, reviewStore, modelId = nav.activeModelId) {
       const ids = idsOf(rows), at = ids.indexOf(nav.activePairId)
       for (let k = 1; k <= ids.length; k++) {
-        const id = ids[(at + k) % ids.length]
-        if (id !== nav.activePairId && !reviewStore.getEntry(id, modelId).reviewed) return nav.select(rows, id)
+        const i = (at + k) % ids.length, id = ids[i]
+        if (id !== nav.activePairId && canStepTo(rows[i], modelId) && !reviewStore.getEntry(id, modelId).reviewed) return nav.select(rows, id)
       }
       return null
     }
@@ -391,8 +392,11 @@ export function createNavigationState(initial = {}) {
   let batchView = null
   function step(rows, d) {
     const ids = idsOf(rows), at = ids.indexOf(nav.activePairId)
-    const next = at < 0 ? (d > 0 ? 0 : ids.length - 1) : at + d
-    return next >= 0 && next < ids.length ? nav.select(rows, ids[next]) : null
+    const start = at < 0 ? (d > 0 ? 0 : ids.length - 1) : at + d
+    for (let i = start; i >= 0 && i < ids.length; i += d) {
+      if (canStepTo(rows[i], nav.activeModelId)) return nav.select(rows, ids[i])
+    }
+    return null
   }
   return nav
 }

@@ -1219,7 +1219,8 @@ export function mountResearchMode({ container, onExitToDemo = () => {}, niivueCt
   }
   const finishMessages = (problems) => problems.forEach((p, i) => setMsg(i, p.join('\n')))
   function prefetchNext(modelId) {
-    const list = ctl.list(), next = list[list.findIndex((r) => r.pair_id === ctl.nav.activePairId) + 1]
+    const list = ctl.list(), at = list.findIndex((r) => r.pair_id === ctl.nav.activePairId)
+    const next = list.find((r, i) => i > at && r.models?.[modelId])
     if (!next) return
     cache.prefetch(conditionPair(ctl.manifest).filter(Boolean).flatMap((c) => [next.conditions?.[c.id]?.image_asset_id, next.conditions?.[c.id]?.target_mask_asset_id, next.models?.[modelId]?.conditions?.[c.id]?.pred_mask_asset_id]))
   }
