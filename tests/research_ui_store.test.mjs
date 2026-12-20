@@ -486,6 +486,28 @@ test('next, previous and next-unreviewed walk the opened list even when a review
   assert.equal(ctl.getBatch().subsetCount, 4)
 })
 
+test('detail navigation skips rows without the selected model before saving a review', () => {
+  const rows = makeRows().slice(0, 4)
+  const [first, gap, last, tail] = rows.map((r) => r.pair_id)
+  delete rows[1].models[B]
+  delete rows[3].models[B]
+  const storage = new MemoryStorage(), ctl = newController({ storage, rows })
+  assert.deepEqual(ids(ctl.getBatch()), [first, gap, last, tail])
+  assert.equal(ctl.openDetail(first, B), true)
+
+  assert.equal(ctl.next(), last)
+  assert.equal(ctl.next(), null)
+  ctl.markReviewed()
+  assert.equal(ctl.prev(), first)
+  assert.equal(ctl.prev(), null)
+  assert.equal(ctl.nextUnreviewed(), null)
+  assert.equal(ctl.setModel(A), true)
+  assert.equal(ctl.next(), gap)
+
+  const reopened = newController({ storage, rows })
+  assert.deepEqual(rows.map((r) => reopened.entry(r.pair_id, B).reviewed), [false, false, true, false])
+})
+
 test('keyboard shortcuts stay out of text fields and browser shortcuts', () => {
   const key = (k, o = {}) => researchKeyAction({ key: k, target: { tagName: 'DIV' }, ...o }, { screen: 'detail' })
   assert.deepEqual(['n', 'P', 'u', ' ', 'Escape'].map((k) => key(k)), ['next', 'prev', 'nextUnreviewed', 'hold', 'back'])
