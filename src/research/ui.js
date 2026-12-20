@@ -1390,7 +1390,8 @@ export function mountResearchMode({ container, onExitToDemo = () => {}, niivueCt
   // Capture on window: while Research Mode is open, the demo viewer's own shortcuts must not fire as well.
   on(window, 'keydown', (ev) => {
     if (!visible()) return
-    const modalOpen = !!document.querySelector('dialog[open],[aria-modal="true"]:not([hidden])')
+    const modals = document.querySelectorAll('dialog[open],[aria-modal="true"]:not(dialog):not([hidden])')
+    const modalOpen = [...modals].some((el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible')
     if (modalOpen) return
     const action = researchKeyAction(ev, { screen: ctl.nav.screen })
     ev.stopImmediatePropagation()
