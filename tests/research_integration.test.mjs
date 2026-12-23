@@ -8,7 +8,7 @@ import { setLang, t } from '../src/i18n.js'
 import { buildLocalDataset } from '../src/local_loader.js'
 import * as schema from '../src/research/schema.js'
 import * as imaging from '../src/research/imaging.js'
-import { createResearchController } from '../src/research/ui.js'
+import { createResearchController, researchKeyAction } from '../src/research/ui.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8')
@@ -153,6 +153,54 @@ test('demo shortcuts are silent while Research Mode is open', () => {
     const ev = { key, code: key === ' ' ? 'Space' : '', target: { tagName: 'BODY' }, preventDefault() { assert.fail('handled') } }
     ctx.onKey(ev); ctx.onKeyUp(ev)
   }
+})
+
+test('Research Mode shortcuts ignore closed dialogs and leave keys to visible modals', () => {
+  const src = read('src/research/ui.js')
+  const start = src.indexOf('  const keyActions ='), end = src.indexOf("  on(window, 'keyup'", start)
+  assert.ok(start !== -1 && end > start, 'could not locate Research Mode keydown listener')
+  const template = read('src/template.html')
+  const dialogs = ['help', 'localDlg'].map((id) => {
+    assert.match(template, new RegExp(`<dialog id="${id}" [^>]*aria-modal="true"[^>]*>`))
+    return { tag: 'dialog', ariaModal: true, open: false, getClientRects() { return this.open ? [{}] : [] } }
+  })
+  const modal = { tag: 'div', ariaModal: true, display: 'none', visibility: 'visible', getClientRects() { return this.display === 'none' ? [] : [{}] } }
+  const querySelectorAll = (selector) => [...dialogs, modal].filter((el) => selector.split(',').some((sel) => {
+    if (sel === 'dialog[open]') return el.tag === 'dialog' && el.open
+    if (sel === '[aria-modal="true"]:not([hidden])') return el.ariaModal && !el.hidden
+    if (sel === '[aria-modal="true"]:not(dialog):not([hidden])') return el.tag !== 'dialog' && el.ariaModal && !el.hidden
+    assert.fail(`Unexpected modal selector: ${sel}`)
+  }))
+  const calls = []
+  const spy = (name) => () => calls.push(name)
+  let keydown
+  vm.runInNewContext(src.slice(start, end), {
+    window: {}, on: (_el, _type, listener) => { keydown = listener }, visible: () => true,
+    document: { querySelectorAll, querySelector: (sel) => querySelectorAll(sel)[0] ?? null },
+    getComputedStyle: (el) => ({ visibility: el.visibility ?? 'visible' }),
+    researchKeyAction, ctl: { nav: { screen: 'detail' } }, flushNote() {},
+    actions: { next: spy('next'), prev: spy('prev'), unrev: spy('unreviewed'), back: spy('back') },
+    setHold: (on) => calls.push(on)
+  })
+  const pressShortcuts = (allowed, scenario) => {
+    calls.length = 0
+    for (const key of ['N', 'p', 'u', 'Escape', ' ']) {
+      let prevented = false, stopped = false
+      keydown({ key, target: { tagName: 'DIV' }, preventDefault() { prevented = true }, stopImmediatePropagation() { stopped = true } })
+      assert.deepEqual([prevented, stopped], [allowed, allowed], `${key}: ${scenario}`)
+    }
+    assert.deepEqual(calls, allowed ? ['next', 'prev', 'unreviewed', 'back', true] : [], scenario)
+  }
+  pressShortcuts(true, 'both template dialogs are closed')
+  for (const dialog of dialogs) {
+    dialog.open = true
+    pressShortcuts(false, 'an open dialog must retain its keys')
+    dialog.open = false
+  }
+  modal.display = 'block'
+  pressShortcuts(false, 'a visible ARIA modal must retain its keys')
+  modal.visibility = 'hidden'
+  pressShortcuts(true, 'a CSS-hidden ARIA modal must not suppress shortcuts')
 })
 
 // ---------------------------------------------------------------- 3. end to end on result folders
